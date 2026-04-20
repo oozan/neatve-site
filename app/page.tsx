@@ -9,7 +9,7 @@ const principles = [
   },
   {
     title: "Commercial by design",
-    body: "The product mix is built around free entry points, sharper premium moments, and routes that make each product feel like a real offer.",
+    body: "The product mix is built around clear launch offers, direct live domains, and premium moments that make each product feel ready to buy.",
   },
   {
     title: "Small team velocity",
@@ -44,16 +44,16 @@ export default function HomePage() {
 
       <section className="hero-frame">
         <div className="hero-copy">
-          <span className="eyebrow">Neatve builds apps that feel commercial from the first screen.</span>
+          <span className="eyebrow">Neatve builds sellable software with direct launch paths.</span>
           <h1>
-            One brand for products people can discover, understand, and pay for
-            fast.
+            One brand for products people can discover, trust, and open live in
+            seconds.
           </h1>
           <p className="lead">
-            Neatve is the home for your launch surface: PromptKick for AI
-            workflows, Content Catalyst for invoice operations, and JuniorDev
-            Lab for developer growth. The site is structured so every product
-            gets a clear route under <code>/app</code>.
+            Neatve is the launch surface for three commercial products: PromptKick for
+            AI workflows, Content Catalyst for invoice operations, and JuniorDev Lab
+            for developer growth. Each product has a dedicated route under <code>/app</code>
+            and a clean handoff to its live domain.
           </p>
 
           <div className="hero-actions">
@@ -70,22 +70,22 @@ export default function HomePage() {
           <div className="stage-panel stage-large">
             <p className="panel-label">Launch surface</p>
             <div className="route-line">
-              <span>neatve.com</span>
+              <span>www.neatve.com</span>
               <span>/app</span>
-              <span>/app/promptkick</span>
+              <span>live handoff</span>
             </div>
             <div className="route-grid">
               <div>
                 <strong>PromptKick</strong>
-                <span>Capture and replay AI workflows</span>
+                <span>Store-led launch for premium AI workflow tooling</span>
               </div>
               <div>
                 <strong>Content Catalyst</strong>
-                <span>Move invoices through real approval flow</span>
+                <span>Live now at content.neatve.com</span>
               </div>
               <div>
                 <strong>JuniorDev Lab</strong>
-                <span>Sell structured learning not random content</span>
+                <span>Live now at learn.neatve.com</span>
               </div>
             </div>
           </div>
@@ -94,12 +94,12 @@ export default function HomePage() {
             <div className="stage-panel">
               <p className="panel-label">Brand system</p>
               <strong>Neatve mark</strong>
-              <span>One visual identity across website, extensions, apps, and launch profiles.</span>
+              <span>One visual identity across the website, extension surfaces, and product launches.</span>
             </div>
             <div className="stage-panel">
               <p className="panel-label">Commercial loop</p>
-              <strong>Discover → route → convert</strong>
-              <span>Traffic lands on one brand then hands off into product-specific app routes.</span>
+              <strong>Discover -&gt; route -&gt; open live app</strong>
+              <span>Traffic lands on one brand, explores the products, and then jumps directly into the live product domain.</span>
             </div>
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function HomePage() {
               </ul>
               <div className="card-actions">
                 <Link className="button button-primary" href={product.route}>
-                  Open {product.name}
+                  View {product.name}
                 </Link>
                 <a
                   className="button button-secondary"
@@ -160,7 +160,7 @@ export default function HomePage() {
         <div className="section-head compact">
           <div>
             <span className="section-kicker">Why Neatve</span>
-            <h2>A site that behaves like a product portfolio, not a static business card.</h2>
+            <h2>A portfolio site that behaves like a real product launch layer.</h2>
           </div>
         </div>
 
@@ -176,13 +176,14 @@ export default function HomePage() {
 
       <section className="section-block cta-band">
         <div>
-          <span className="section-kicker">Route architecture</span>
-          <h2>Everything hands off through one app hub.</h2>
+          <span className="section-kicker">Live product map</span>
+          <h2>Every route ends in a real product domain.</h2>
           <p>
-            Homepage visitors can move into <code>/app</code> and then into
-            product-specific routes like <code>/app/promptkick</code>,{' '}
-            <code>/app/content-catalyst</code>, and{' '}
-            <code>/app/junior-dev-lab</code>.
+            Explore the products on <code>/app</code>, then launch directly into
+            <code> content.neatve.com </code>
+            or
+            <code> learn.neatve.com </code>
+            when you are ready to use the live apps.
           </p>
         </div>
         <Link className="button button-primary" href="/app">

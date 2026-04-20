@@ -156,21 +156,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <section className="section-block detail-grid">
         <article className="detail-card">
-          <span className="section-kicker">Local run</span>
-          <h2>How to open it from your machine</h2>
+          <span className="section-kicker">Live access</span>
+          <h2>Where it opens</h2>
           <div className="command-block">
-            <span>Folder</span>
-            <code>{product.localRun.folder}</code>
+            <span>Primary launch</span>
+            <code>{product.launch.href}</code>
           </div>
           <div className="command-block">
-            <span>Install</span>
-            <code>{product.localRun.install}</code>
+            <span>Neatve route</span>
+            <code>{product.route}</code>
           </div>
-          <div className="command-block">
-            <span>Run</span>
-            <code>{product.localRun.dev}</code>
-          </div>
-          <p className="launch-note">{product.localRun.note}</p>
+          <p className="launch-note">{product.launch.note}</p>
         </article>
 
         <article className="detail-card">

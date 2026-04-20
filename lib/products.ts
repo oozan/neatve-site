@@ -25,21 +25,15 @@ export type Product = {
     external?: boolean;
     pending?: boolean;
   }>;
-  localRun: {
-    folder: string;
-    install: string;
-    dev: string;
-    note: string;
-  };
 };
 
 const promptKickFirefoxUrl =
   process.env.NEXT_PUBLIC_PROMPTKICK_FIREFOX_URL ||
   "https://addons.mozilla.org/en-US/firefox/addon/prompt-saver-pro/";
 const contentCatalystUrl =
-  process.env.NEXT_PUBLIC_CONTENT_CATALYST_URL || "http://localhost:3001";
+  process.env.NEXT_PUBLIC_CONTENT_CATALYST_URL || "https://content.neatve.com";
 const juniorDevUrl =
-  process.env.NEXT_PUBLIC_JUNIOR_DEV_URL || "http://localhost:3002";
+  process.env.NEXT_PUBLIC_JUNIOR_DEV_URL || "https://learn.neatve.com";
 
 export const products: Product[] = [
   {
@@ -54,12 +48,12 @@ export const products: Product[] = [
       "Save prompts, capture context, replay working flows, and keep AI output tied to what actually produced it.",
     audience: "Creators, researchers, operators, and AI-heavy freelancers",
     price: "Free tier + EUR 12 monthly premium",
-    status: "Firefox live. Chrome and Opera rolling through store review.",
+    status: "Firefox live now",
     accent: "var(--accent-lime)",
     availability: [
-      "Firefox live on AMO",
-      "Chrome package submitted",
-      "Opera package uploaded",
+      "Live Firefox listing",
+      "Prompt capture and replay workflows",
+      "Search, folders, backups, and imports",
       "Stripe-backed premium unlock",
     ],
     metrics: [
@@ -77,20 +71,14 @@ export const products: Product[] = [
     launch: {
       label: "Install on Firefox",
       href: promptKickFirefoxUrl,
-      note: "Use the live Firefox listing today. Chrome and Opera listing links can be added once their reviews finish.",
+      note: "PromptKick is currently live through the Firefox listing. Chrome and Opera rollout can be linked in here once those store pages are public.",
     },
     links: [
       { label: "Firefox listing", href: promptKickFirefoxUrl, external: true },
       { label: "Chrome listing", href: "#store-release", pending: true },
       { label: "Opera listing", href: "#store-release", pending: true },
-      { label: "App route", href: "/app/promptkick" },
+      { label: "Product route", href: "/app/promptkick" },
     ],
-    localRun: {
-      folder: "/Users/ozanozayranci/Documents/ww/w/PRs/Neatve/prompt-sidekick",
-      install: "npm install",
-      dev: "Load the packaged extension from dist/chrome-package or dist/opera-package",
-      note: "This product is a browser extension, so the local flow is package and load rather than run one web server.",
-    },
   },
   {
     slug: "content-catalyst",
@@ -104,18 +92,18 @@ export const products: Product[] = [
       "It packages invoice parsing, workflow controls, vendor signals, trust assets, and a clean free-to-Pro upgrade loop.",
     audience: "Operations teams, finance leads, and agencies handling invoice flow",
     price: "Free starter tier + Pro expansion",
-    status: "Web app in the Neatve workspace",
+    status: "Live at content.neatve.com",
     accent: "var(--accent-sea)",
     availability: [
-      "Upload to approval workflow",
-      "Trust center and status surfaces",
+      "Live at content.neatve.com",
+      "Invoice intake to approval workflow",
+      "Trust center and ops visibility",
       "Stripe-backed subscription flow",
-      "Designed for web deployment",
     ],
     metrics: [
       { label: "Surface", value: "Next.js web app" },
       { label: "Promise", value: "Invoice flow with control" },
-      { label: "Angle", value: "Enterprise feel on day one" },
+      { label: "Access", value: "content.neatve.com" },
     ],
     highlights: [
       "Workflow states and approval routing instead of just raw invoice upload",
@@ -125,21 +113,14 @@ export const products: Product[] = [
     ],
     stack: ["Next.js", "Prisma", "Stripe", "Google GenAI"],
     launch: {
-      label: "Open local app",
+      label: "Open live app",
       href: contentCatalystUrl,
-      note: "Default launch target assumes the app is running locally on port 3001. Override with NEXT_PUBLIC_CONTENT_CATALYST_URL when you deploy it.",
+      note: "The live finance workspace now opens directly at content.neatve.com.",
     },
     links: [
       { label: "Product route", href: "/app/content-catalyst" },
-      { label: "Local app target", href: contentCatalystUrl, external: true },
+      { label: "Live app", href: contentCatalystUrl, external: true },
     ],
-    localRun: {
-      folder:
-        "/Users/ozanozayranci/Documents/ww/w/PRs/Neatve/content-catalyst-invoices",
-      install: "npm install",
-      dev: "npm run dev -- --port 3001",
-      note: "Run it on 3001 so the Neatve site can hand off to it cleanly while the brand site stays on 3010.",
-    },
   },
   {
     slug: "junior-dev-lab",
@@ -153,18 +134,18 @@ export const products: Product[] = [
       "It turns technical interview prep into a structured product with lessons, quizzes, readings, gated upgrades, and a softer bridge for early-career developers.",
     audience: "Junior developers, self-taught engineers, and interview switchers",
     price: "Free preview + EUR 60 full unlock",
-    status: "Web app in the Neatve workspace",
+    status: "Live at learn.neatve.com",
     accent: "var(--accent-sky)",
     availability: [
+      "Live at learn.neatve.com",
       "Free preview flow",
-      "JuniorPath bridge",
       "Full lesson workspace",
       "Stripe one-time unlock",
     ],
     metrics: [
       { label: "Surface", value: "Next.js learning app" },
       { label: "Offer", value: "Preview + full unlock" },
-      { label: "Positioning", value: "Calmer serious prep" },
+      { label: "Access", value: "learn.neatve.com" },
     ],
     highlights: [
       "Tracks for JavaScript, TypeScript, React, and interview-style review",
@@ -174,21 +155,14 @@ export const products: Product[] = [
     ],
     stack: ["Next.js", "Prisma", "Auth.js", "Stripe"],
     launch: {
-      label: "Open local app",
+      label: "Open live app",
       href: juniorDevUrl,
-      note: "Default launch target assumes the app is running locally on port 3002. Override with NEXT_PUBLIC_JUNIOR_DEV_URL when you deploy it.",
+      note: "The live learning product now opens directly at learn.neatve.com.",
     },
     links: [
       { label: "Product route", href: "/app/junior-dev-lab" },
-      { label: "Local app target", href: juniorDevUrl, external: true },
+      { label: "Live app", href: juniorDevUrl, external: true },
     ],
-    localRun: {
-      folder:
-        "/Users/ozanozayranci/Documents/ww/w/PRs/Neatve/junior-dev-learning-app",
-      install: "npm install && npm run db:push",
-      dev: "npm run dev -- --port 3002",
-      note: "Run it on 3002 so the Neatve site can link into it without fighting the main brand site port.",
-    },
   },
 ];
 

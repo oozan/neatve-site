@@ -29,11 +29,11 @@ export default function AppHubPage() {
       <section className="hero-frame compact-hero">
         <div className="hero-copy">
           <span className="eyebrow">/app route</span>
-          <h1>Every product lives under one clean route structure.</h1>
+          <h1>One hub for launch pages and live app handoffs.</h1>
           <p className="lead">
-            This hub is the handoff layer between the Neatve brand and the
-            individual product experiences. Click any card to open its dedicated
-            app route.
+            Browse the product positioning here, then jump directly into the live
+            product domain when you are ready to use the app. Content Catalyst and
+            JuniorDev Lab now open on their exact Neatve subdomains.
           </p>
         </div>
       </section>
@@ -64,7 +64,7 @@ export default function AppHubPage() {
 
               <div className="card-actions">
                 <Link className="button button-primary" href={product.route}>
-                  Open route
+                  View launch page
                 </Link>
                 <a
                   className="button button-secondary"
