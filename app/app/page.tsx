@@ -1,30 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
 import { products } from "@/lib/products";
 
 export default function AppHubPage() {
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/app", label: "All apps" },
+    { href: "/contact", label: "Contact" },
+  ];
+
   return (
     <main className="brand-shell">
-      <header className="topbar">
-        <Link href="/" className="brand-lockup">
-          <Image
-            src="/brand/neatve-mark.png"
-            alt="Neatve"
-            width={42}
-            height={42}
-            className="brand-mark"
-          />
-          <div>
-            <span className="brand-name">Neatve</span>
-            <span className="brand-tag">App hub</span>
-          </div>
-        </Link>
-
-        <nav className="topnav">
-          <Link href="/">Home</Link>
-          <Link href="/app">All apps</Link>
-        </nav>
-      </header>
+      <SiteHeader tag="App hub" navLinks={navLinks} />
 
       <section className="hero-frame compact-hero">
         <div className="hero-copy">

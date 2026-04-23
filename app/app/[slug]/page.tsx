@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { SiteHeader } from "@/components/site-header";
 import { getProductBySlug, products } from "@/lib/products";
 
 type ProductPageProps = {
@@ -38,28 +38,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/app", label: "App hub" },
+    { href: "/contact", label: "Contact" },
+  ];
+
   return (
     <main className="brand-shell">
-      <header className="topbar">
-        <Link href="/" className="brand-lockup">
-          <Image
-            src="/brand/neatve-mark.png"
-            alt="Neatve"
-            width={42}
-            height={42}
-            className="brand-mark"
-          />
-          <div>
-            <span className="brand-name">Neatve</span>
-            <span className="brand-tag">{product.name}</span>
-          </div>
-        </Link>
-
-        <nav className="topnav">
-          <Link href="/">Home</Link>
-          <Link href="/app">App hub</Link>
-        </nav>
-      </header>
+      <SiteHeader tag={product.name} navLinks={navLinks} />
 
       <section className="product-hero">
         <div className="product-hero-copy">

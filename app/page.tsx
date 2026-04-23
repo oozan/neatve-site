@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
 import { homeFeatured } from "@/lib/products";
 
 const principles = [
@@ -18,29 +18,16 @@ const principles = [
 ];
 
 export default function HomePage() {
+  const navLinks = [
+    { href: "#products", label: "Products" },
+    { href: "#principles", label: "Why Neatve" },
+    { href: "/app", label: "Open app hub" },
+    { href: "/contact", label: "Contact" },
+  ];
+
   return (
     <main className="brand-shell">
-      <header className="topbar">
-        <Link href="/" className="brand-lockup">
-          <Image
-            src="/brand/neatve-mark.png"
-            alt="Neatve"
-            width={42}
-            height={42}
-            className="brand-mark"
-          />
-          <div>
-            <span className="brand-name">Neatve</span>
-            <span className="brand-tag">Product company</span>
-          </div>
-        </Link>
-
-        <nav className="topnav">
-          <Link href="#products">Products</Link>
-          <Link href="#principles">Why Neatve</Link>
-          <Link href="/app">Open app hub</Link>
-        </nav>
-      </header>
+      <SiteHeader tag="Product company" navLinks={navLinks} />
 
       <section className="hero-frame">
         <div className="hero-copy">
@@ -60,8 +47,8 @@ export default function HomePage() {
             <Link className="button button-primary" href="/app">
               Browse app hub
             </Link>
-            <Link className="button button-secondary" href="#products">
-              See featured products
+            <Link className="button button-secondary" href="/contact">
+              Contact Neatve
             </Link>
           </div>
         </div>
