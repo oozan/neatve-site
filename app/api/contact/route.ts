@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { resolveMx } from "node:dns/promises";
 import nodemailer from "nodemailer";
 
 const FALLBACK_TO_ADDRESS = "oozayranci@gmail.com";
@@ -16,6 +17,25 @@ function getTrimmedValue(value: unknown) {
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+async function hasDeliverableEmailDomain(email: string) {
+  const domain = email.split("@")[1]?.toLowerCase();
+
+  if (!domain) {
+    return false;
+  }
+
+  try {
+    const records = await resolveMx(domain);
+
+    return records.some((record) => {
+      const exchange = record.exchange?.trim();
+      return Boolean(exchange);
+    });
+  } catch {
+    return false;
+  }
 }
 
 export async function POST(request: Request) {
@@ -40,6 +60,13 @@ export async function POST(request: Request) {
     if (!isValidEmail(email)) {
       return NextResponse.json(
         { error: "Please enter a valid email address." },
+        { status: 400 },
+      );
+    }
+
+    if (!(await hasDeliverableEmailDomain(email))) {
+      return NextResponse.json(
+        { error: "Please use a real email address that can receive replies." },
         { status: 400 },
       );
     }
