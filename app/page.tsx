@@ -4,89 +4,88 @@ import { homeFeatured } from "@/lib/products";
 
 const principles = [
   {
-    title: "Focused products",
-    body: "Every Neatve product starts from a painful daily workflow and turns it into a cleaner loop that can actually be sold.",
+    title: "Restraint signals quality",
+    body: "The first impression should feel composed, expensive, and trustworthy before a visitor studies features or pricing.",
   },
   {
-    title: "Commercial by design",
-    body: "The product mix is built around clear launch offers, direct live domains, and premium moments that make each product feel ready to buy.",
+    title: "Live products only",
+    body: "Neatve is not a gallery of concepts. Each route leads toward a working product with an actual commercial purpose behind it.",
   },
   {
-    title: "Small team velocity",
-    body: "One brand, one visual system, and one product hub make it easier to launch repeatedly without every release feeling disconnected.",
+    title: "One house, several revenue lines",
+    body: "A disciplined brand language compounds across launches, so each new product inherits trust instead of rebuilding it from zero.",
   },
 ];
 
 export default function HomePage() {
   const navLinks = [
-    { href: "#products", label: "Products" },
-    { href: "#principles", label: "Why Neatve" },
-    { href: "/app", label: "Open app hub" },
-    { href: "/contact", label: "Contact" },
+    { href: "#products", label: "Collection" },
+    { href: "#principles", label: "Method" },
+    { href: "/app", label: "Portfolio" },
+    { href: "/contact", label: "Inquiries" },
   ];
 
   return (
     <main className="brand-shell">
-      <SiteHeader tag="Product company" navLinks={navLinks} />
+      <SiteHeader tag="Private software house" navLinks={navLinks} />
 
       <section className="hero-frame">
         <div className="hero-copy">
-          <span className="eyebrow">Neatve builds sellable software with direct launch paths.</span>
+          <span className="eyebrow">Neatve curates revenue-minded software with a quieter kind of confidence.</span>
           <h1>
-            One brand for products people can discover, trust, and open live in
-            seconds.
+            Premium software presented with the same care as the product itself.
           </h1>
           <p className="lead">
-            Neatve is the launch surface for three commercial products: PromptKick for
-            AI workflows, Content Catalyst for invoice operations, and JuniorDev Lab
-            for developer growth. Each product has a dedicated route under <code>/app</code>
-            and a clean handoff to its live domain.
+            Neatve is a small digital house building sharp software for AI
+            workflow, operational finance, and technical learning. Every route
+            is written and designed to feel editorial, deliberate, and ready to
+            earn trust before the live product ever asks for a decision.
           </p>
 
           <div className="hero-actions">
             <Link className="button button-primary" href="/app">
-              Browse app hub
+              View the collection
             </Link>
             <Link className="button button-secondary" href="/contact">
-              Contact Neatve
+              Discuss a project
             </Link>
           </div>
         </div>
 
         <div className="hero-stage">
           <div className="stage-panel stage-large">
-            <p className="panel-label">Launch surface</p>
+            <p className="panel-label">House map</p>
             <div className="route-line">
-              <span>www.neatve.com</span>
-              <span>/app</span>
-              <span>live handoff</span>
+              <span>brand signal</span>
+              <span>editorial route</span>
+              <span>live product</span>
             </div>
             <div className="route-grid">
               <div>
                 <strong>PromptKick</strong>
-                <span>Store-led launch for premium AI workflow tooling</span>
+                <span>Archive prompts, context, and repeatable AI systems inside the browser.</span>
               </div>
               <div>
                 <strong>Content Catalyst</strong>
-                <span>Live now at content.neatve.com</span>
+                <span>Operational finance software shaped around calmer invoice handling.</span>
               </div>
               <div>
                 <strong>JuniorDev Lab</strong>
-                <span>Live now at learn.neatve.com</span>
+                <span>Structured technical growth for junior developers who want a cleaner path in.</span>
               </div>
             </div>
           </div>
 
           <div className="stage-stack">
             <div className="stage-panel">
-              <p className="panel-label">Brand system</p>
-              <strong>Neatve mark</strong>
-              <span>One visual identity across the website, extension surfaces, and product launches.</span>
+              <p className="panel-label">Identity discipline</p>
+              <strong>One visual house. Multiple commercial surfaces.</strong>
+              <span>A shared standard across products makes every launch feel connected, intentional, and easier to trust.</span>
             </div>
             <div className="stage-panel">
-              <p className="panel-label">Commercial loop</p>
-              <strong>Discover -&gt; route -&gt; open live app</strong>
-              <span>Traffic lands on one brand, explores the products, and then jumps directly into the live product domain.</span>
+              <p className="panel-label">Conversion path</p>
+              <strong>Discover, qualify, then step directly into live software.</strong>
+              <span>Visitors meet the brand here, understand the collection, and move into the exact product domain when intent becomes real.</span>
             </div>
           </div>
         </div>
@@ -95,11 +94,11 @@ export default function HomePage() {
       <section id="products" className="section-block">
         <div className="section-head">
           <div>
-            <span className="section-kicker">Featured products</span>
-            <h2>Three products. One brand shell.</h2>
+            <span className="section-kicker">Selected products</span>
+            <h2>Three live products with distinct commercial edges.</h2>
           </div>
           <Link className="button button-ghost" href="/app">
-            Open full app hub
+            View the full portfolio
           </Link>
         </div>
 
@@ -146,8 +145,8 @@ export default function HomePage() {
       <section id="principles" className="section-block">
         <div className="section-head compact">
           <div>
-            <span className="section-kicker">Why Neatve</span>
-            <h2>A portfolio site that behaves like a real product launch layer.</h2>
+            <span className="section-kicker">House principles</span>
+            <h2>The site behaves like a luxury portfolio because the products need that level of trust.</h2>
           </div>
         </div>
 
@@ -163,18 +162,15 @@ export default function HomePage() {
 
       <section className="section-block cta-band">
         <div>
-          <span className="section-kicker">Live product map</span>
-          <h2>Every route ends in a real product domain.</h2>
+          <span className="section-kicker">Direct access</span>
+          <h2>The fastest way to evaluate Neatve is to enter a live product.</h2>
           <p>
-            Explore the products on <code>/app</code>, then launch directly into
-            <code> content.neatve.com </code>
-            or
-            <code> learn.neatve.com </code>
-            when you are ready to use the live apps.
+            Browse the collection here, then move straight into the live
+            product environments when you want to test, install, or buy.
           </p>
         </div>
         <Link className="button button-primary" href="/app">
-          Go to app hub
+          Enter the portfolio
         </Link>
       </section>
     </main>

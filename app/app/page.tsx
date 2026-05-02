@@ -5,22 +5,22 @@ import { products } from "@/lib/products";
 export default function AppHubPage() {
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/app", label: "All apps" },
-    { href: "/contact", label: "Contact" },
+    { href: "/app", label: "Portfolio" },
+    { href: "/contact", label: "Inquiries" },
   ];
 
   return (
     <main className="brand-shell">
-      <SiteHeader tag="App hub" navLinks={navLinks} />
+      <SiteHeader tag="Collection room" navLinks={navLinks} />
 
       <section className="hero-frame compact-hero">
         <div className="hero-copy">
-          <span className="eyebrow">/app route</span>
-          <h1>One hub for launch pages and live app handoffs.</h1>
+          <span className="eyebrow">Curated product index</span>
+          <h1>Choose the route that matches the work in front of you.</h1>
           <p className="lead">
-            Browse the product positioning here, then jump directly into the live
-            product domain when you are ready to use the app. Content Catalyst and
-            JuniorDev Lab now open on their exact Neatve subdomains.
+            Each entry below is written like a concise commercial brief rather
+            than a directory card. Read the promise, assess the fit, then step
+            into the exact live product when you want the real surface.
           </p>
         </div>
       </section>
@@ -51,7 +51,7 @@ export default function AppHubPage() {
 
               <div className="card-actions">
                 <Link className="button button-primary" href={product.route}>
-                  View launch page
+                  Read product brief
                 </Link>
                 <a
                   className="button button-secondary"

@@ -40,8 +40,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/app", label: "App hub" },
-    { href: "/contact", label: "Contact" },
+    { href: "/app", label: "Portfolio" },
+    { href: "/contact", label: "Inquiries" },
   ];
 
   return (
@@ -65,7 +65,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.launch.label}
             </a>
             <Link className="button button-secondary" href="/app">
-              Back to app hub
+              Return to collection
             </Link>
           </div>
 
@@ -73,18 +73,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <aside className="product-sidecard">
-          <p className="panel-label">Route</p>
+          <p className="panel-label">Route signature</p>
           <code>{product.route}</code>
           <div className="sidecard-block">
-            <strong>Audience</strong>
+            <strong>Best fit</strong>
             <span>{product.audience}</span>
           </div>
           <div className="sidecard-block">
-            <strong>Commercial model</strong>
+            <strong>Monetisation</strong>
             <span>{product.price}</span>
           </div>
           <div className="sidecard-block">
-            <strong>Status</strong>
+            <strong>Release state</strong>
             <span>{product.status}</span>
           </div>
         </aside>
@@ -92,8 +92,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <section className="section-block detail-grid">
         <article className="detail-card">
-          <span className="section-kicker">What it sells</span>
-          <h2>Commercial positioning</h2>
+          <span className="section-kicker">Offer</span>
+          <h2>What this product is meant to make easier to buy into</h2>
           <p>{product.summary}</p>
 
           <div className="metric-grid">
@@ -108,7 +108,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <article className="detail-card">
           <span className="section-kicker">Availability</span>
-          <h2>Current surface</h2>
+          <h2>Where the product stands today</h2>
           <div className="availability-list">
             {product.availability.map((item) => (
               <div key={item} className="availability-item">
@@ -122,7 +122,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <section className="section-block detail-grid">
         <article className="detail-card">
           <span className="section-kicker">Highlights</span>
-          <h2>What makes it worth clicking</h2>
+          <h2>Why the product deserves a closer look</h2>
           <ul className="detail-list">
             {product.highlights.map((highlight) => (
               <li key={highlight}>{highlight}</li>
@@ -131,8 +131,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </article>
 
         <article className="detail-card">
-          <span className="section-kicker">Stack</span>
-          <h2>Build foundation</h2>
+          <span className="section-kicker">Foundation</span>
+          <h2>The build stack underneath the experience</h2>
           <ul className="stack-list">
             {product.stack.map((item) => (
               <li key={item}>{item}</li>
@@ -143,22 +143,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <section className="section-block detail-grid">
         <article className="detail-card">
-          <span className="section-kicker">Live access</span>
-          <h2>Where it opens</h2>
+          <span className="section-kicker">Live entry</span>
+          <h2>Where the live experience begins</h2>
           <div className="command-block">
-            <span>Primary launch</span>
+            <span>Primary destination</span>
             <code>{product.launch.href}</code>
           </div>
           <div className="command-block">
-            <span>Neatve route</span>
+            <span>Neatve portfolio route</span>
             <code>{product.route}</code>
           </div>
           <p className="launch-note">{product.launch.note}</p>
         </article>
 
         <article className="detail-card">
-          <span className="section-kicker">Links</span>
-          <h2>Route and handoff points</h2>
+          <span className="section-kicker">Entry points</span>
+          <h2>Navigation and handoff routes</h2>
           <div className="link-stack">
             {product.links.map((link) =>
               link.pending ? (

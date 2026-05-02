@@ -5,34 +5,34 @@ import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Contact | Neatve",
   description:
-    "Send a project inquiry to Neatve through the website contact form.",
+    "Send a private inquiry to Neatve about product work, launches, or collaborations.",
 };
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/app", label: "App hub" },
-  { href: "/contact", label: "Contact" },
+  { href: "/app", label: "Portfolio" },
+  { href: "/contact", label: "Inquiries" },
 ];
 
 const contactSignals = [
-  "Product positioning and launch messaging",
-  "AI workflow tooling and browser extension work",
-  "Internal tools and operational product builds",
+  "Premium product positioning and launch presentation",
+  "AI workflow tools, browser products, and private software",
+  "Operational software with commercial clarity and stronger buyer trust",
 ];
 
 export default function ContactPage() {
   return (
     <main className="brand-shell">
-      <SiteHeader tag="Contact" navLinks={navLinks} />
+      <SiteHeader tag="Private line" navLinks={navLinks} />
 
       <section className="contact-shell">
         <section className="contact-intro-card">
-          <span className="eyebrow">Contact Neatve</span>
-          <h1>Tell us what you need and we will get back to you.</h1>
+          <span className="eyebrow">Private inquiries</span>
+          <h1>If the brief matters, send it here.</h1>
           <p className="lead">
-            Use the form for product inquiries, launch work, custom builds, or
-            partnerships around the Neatve product line. Keep it direct. The
-            clearer the context, the faster the reply.
+            Use this line for product collaborations, launch direction, custom
+            software, or portfolio-level conversations. The more specific the
+            ambition, the stronger and faster the reply will be.
           </p>
 
           <div className="contact-signal-list">
@@ -46,16 +46,16 @@ export default function ContactPage() {
           <div className="contact-micro-grid">
             <article className="contact-mini-card">
               <span className="panel-label">Reply style</span>
-              <strong>Direct and practical</strong>
+              <strong>Measured, direct, and actionable</strong>
               <span>
-                Clear next steps instead of vague follow-up loops.
+                Expect honest fit assessment, useful next steps, and no vague loops.
               </span>
             </article>
             <article className="contact-mini-card">
-              <span className="panel-label">Good messages</span>
-              <strong>Scope, timing, constraints</strong>
+              <span className="panel-label">Best briefs</span>
+              <strong>Scope, stakes, and timeline</strong>
               <span>
-                Include the product problem, deadline, and what finished means.
+                Include the commercial goal, constraints, timing, and what a finished result should feel like.
               </span>
             </article>
           </div>

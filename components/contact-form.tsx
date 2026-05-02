@@ -19,11 +19,11 @@ export function ContactForm() {
   const submitLabel = useMemo(() => {
     switch (state) {
       case "submitting":
-        return "Sending...";
+        return "Sending inquiry...";
       case "success":
-        return "Message sent";
+        return "Inquiry sent";
       default:
-        return "Send message";
+        return "Send inquiry";
     }
   }, [state]);
 
@@ -63,18 +63,18 @@ export function ContactForm() {
   if (state === "success") {
     return (
       <div className="contact-success-card" role="status" aria-live="polite">
-        <span className="section-kicker">Message received</span>
-        <h2>Thank you. We will get back to you soon.</h2>
+        <span className="section-kicker">Inquiry received</span>
+        <h2>Your brief has arrived.</h2>
         <p>
-          Your note has been sent to Neatve. If your project is a good fit, you
-          can expect a reply with the next steps.
+          Your message has reached Neatve. If the fit is right, the reply will
+          come back with clarity, direction, and useful next steps.
         </p>
         <button
           type="button"
           className="button button-secondary"
           onClick={() => setState("idle")}
         >
-          Send another message
+          Send another inquiry
         </button>
       </div>
     );
@@ -91,7 +91,7 @@ export function ContactForm() {
             onChange={(event) =>
               setForm((current) => ({ ...current, name: event.target.value }))
             }
-            placeholder="Your name"
+            placeholder="Your name or studio"
             minLength={2}
             maxLength={120}
             required
@@ -126,14 +126,14 @@ export function ContactForm() {
         />
       </label>
 
-      <label className="contact-field">
-        <span>Message</span>
-        <textarea
+        <label className="contact-field">
+          <span>Message</span>
+          <textarea
           value={form.message}
           onChange={(event) =>
             setForm((current) => ({ ...current, message: event.target.value }))
           }
-          placeholder="Tell us what you are building, what you need, and what good looks like."
+          placeholder="Tell us what you are building, what matters commercially, and what an excellent outcome should feel like."
           minLength={12}
           maxLength={4000}
           rows={8}
@@ -143,8 +143,8 @@ export function ContactForm() {
 
       <div className="contact-form-footer">
         <p className="contact-form-note">
-          This form sends your message privately to Neatve. Your browser does
-          not expose the destination email address.
+          Your message is sent privately to Neatve. The destination address is
+          never exposed in the browser.
         </p>
 
         <button
