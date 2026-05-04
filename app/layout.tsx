@@ -15,9 +15,9 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Neatve | A considered portfolio of premium software",
+  title: "Neatve | A considered collection of premium software",
   description:
-    "Neatve presents a tightly curated portfolio of premium software with editorial launch pages and direct live destinations.",
+    "Neatve presents a tightly curated collection of premium software with editorial launch pages and direct live destinations.",
 };
 
 export default function RootLayout({

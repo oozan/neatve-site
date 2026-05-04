@@ -7,7 +7,7 @@ export default function NotFound() {
         <span className="section-kicker">Route unavailable</span>
         <h1>This room is not currently open.</h1>
         <p>
-          Return to the portfolio and step back into one of the live product
+          Return to the collection and step back into one of the live product
           routes from there.
         </p>
         <div className="hero-actions">

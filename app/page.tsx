@@ -21,7 +21,7 @@ export default function HomePage() {
   const navLinks = [
     { href: "#products", label: "Collection" },
     { href: "#principles", label: "Method" },
-    { href: "/app", label: "Portfolio" },
+    { href: "/app", label: "Collection" },
     { href: "/contact", label: "Inquiries" },
   ];
 
@@ -98,7 +98,7 @@ export default function HomePage() {
             <h2>Three live products with distinct commercial edges.</h2>
           </div>
           <Link className="button button-ghost" href="/app">
-            View the full portfolio
+            View the full collection
           </Link>
         </div>
 
@@ -146,7 +146,7 @@ export default function HomePage() {
         <div className="section-head compact">
           <div>
             <span className="section-kicker">House principles</span>
-            <h2>The site behaves like a luxury portfolio because the products need that level of trust.</h2>
+            <h2>The site behaves like a luxury showroom because the products need that level of trust.</h2>
           </div>
         </div>
 
@@ -170,7 +170,7 @@ export default function HomePage() {
           </p>
         </div>
         <Link className="button button-primary" href="/app">
-          Enter the portfolio
+          Enter the collection
         </Link>
       </section>
     </main>

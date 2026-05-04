@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/app", label: "Portfolio" },
+    { href: "/app", label: "Collection" },
     { href: "/contact", label: "Inquiries" },
   ];
 
@@ -150,7 +150,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <code>{product.launch.href}</code>
           </div>
           <div className="command-block">
-            <span>Neatve portfolio route</span>
+            <span>Neatve route</span>
             <code>{product.route}</code>
           </div>
           <p className="launch-note">{product.launch.note}</p>

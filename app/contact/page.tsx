@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/app", label: "Portfolio" },
+  { href: "/app", label: "Collection" },
   { href: "/contact", label: "Inquiries" },
 ];
 
@@ -31,7 +31,7 @@ export default function ContactPage() {
           <h1>If the brief matters, send it here.</h1>
           <p className="lead">
             Use this line for product collaborations, launch direction, custom
-            software, or portfolio-level conversations. The more specific the
+            software, or collection-level conversations. The more specific the
             ambition, the stronger and faster the reply will be.
           </p>
 

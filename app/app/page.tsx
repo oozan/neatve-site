@@ -5,7 +5,7 @@ import { products } from "@/lib/products";
 export default function AppHubPage() {
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/app", label: "Portfolio" },
+    { href: "/app", label: "Collection" },
     { href: "/contact", label: "Inquiries" },
   ];
 
