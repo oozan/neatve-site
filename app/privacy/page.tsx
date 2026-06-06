@@ -65,8 +65,7 @@ export default function PrivacyPage() {
         <span className="section-kicker">Contact</span>
         <p>
           Privacy requests and questions can be sent through the{" "}
-          <Link href="/contact">inquiry page</Link> or directly to{" "}
-          <a href="mailto:hello@neatve.com">hello@neatve.com</a>.
+          <Link href="/contact">inquiry page</Link>.
         </p>
       </section>
     </main>
