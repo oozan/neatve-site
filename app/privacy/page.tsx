@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
@@ -63,8 +64,9 @@ export default function PrivacyPage() {
       <section className="section-block legal-note">
         <span className="section-kicker">Contact</span>
         <p>
-          Privacy requests and questions can be sent through the inquiry page
-          or directly to <a href="mailto:hello@neatve.com">hello@neatve.com</a>.
+          Privacy requests and questions can be sent through the{" "}
+          <Link href="/contact">inquiry page</Link> or directly to{" "}
+          <a href="mailto:hello@neatve.com">hello@neatve.com</a>.
         </p>
       </section>
     </main>
