@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
+
+export const metadata: Metadata = {
+  title: "Company",
+  description:
+    "Neatve is a private software house building focused products for AI workflow, operational finance, and modern learning.",
+  alternates: {
+    canonical: "/company",
+  },
+};
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/app", label: "Collection" },
+  { href: "/company", label: "Company" },
+  { href: "/contact", label: "Inquiries" },
+];
+
+const trustSignals = [
+  "Product-led software house with three active commercial products",
+  "Focused on AI workflow, operational finance, and modern learning",
+  "Direct product handoffs instead of vague concept pages",
+  "Private inquiries handled through a dedicated company line",
+];
+
+export default function CompanyPage() {
+  return (
+    <main className="brand-shell">
+      <SiteHeader tag="Company" navLinks={navLinks} />
+
+      <section className="legal-hero">
+        <span className="eyebrow">Company profile</span>
+        <h1>Neatve builds focused software with a calm commercial edge.</h1>
+        <p className="lead">
+          Neatve is a private software house behind PromptKick, Content
+          Catalyst, and JuniorDev Lab. The company works around a simple
+          standard: useful products, precise positioning, and launch surfaces
+          that make the software easier to trust.
+        </p>
+        <div className="hero-actions">
+          <Link className="button button-primary" href="/app">
+            View products
+          </Link>
+          <Link className="button button-secondary" href="/contact">
+            Contact Neatve
+          </Link>
+        </div>
+      </section>
+
+      <section className="section-block detail-grid">
+        <article className="detail-card">
+          <span className="section-kicker">Identity</span>
+          <h2>One company, multiple product lines</h2>
+          <p>
+            The Neatve site exists as the central trust layer for a compact
+            product portfolio. Each product keeps its own commercial surface,
+            while the company site carries the shared brand, context, and
+            inquiry path.
+          </p>
+        </article>
+        <article className="detail-card">
+          <span className="section-kicker">Contact</span>
+          <h2>Company line</h2>
+          <div className="command-block">
+            <span>Email</span>
+            <code>hello@neatve.com</code>
+          </div>
+          <p>
+            Use the company line for collaborations, product questions, launch
+            work, and software inquiries.
+          </p>
+        </article>
+      </section>
+
+      <section className="section-block">
+        <div className="availability-list">
+          {trustSignals.map((signal) => (
+            <div key={signal} className="availability-item">
+              {signal}
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

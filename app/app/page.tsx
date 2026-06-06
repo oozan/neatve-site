@@ -1,11 +1,22 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { products } from "@/lib/products";
+
+export const metadata: Metadata = {
+  title: "Collection",
+  description:
+    "Browse the Neatve product collection across AI workflow, operational finance, and modern learning.",
+  alternates: {
+    canonical: "/app",
+  },
+};
 
 export default function AppHubPage() {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/app", label: "Collection" },
+    { href: "/company", label: "Company" },
     { href: "/contact", label: "Inquiries" },
   ];
 
@@ -16,7 +27,7 @@ export default function AppHubPage() {
       <section className="hero-frame compact-hero">
         <div className="hero-copy">
           <span className="eyebrow">Curated product index</span>
-          <h1>Choose the route that matches the work in front of you.</h1>
+          <h1>Choose the product that matches the work in front of you.</h1>
           <p className="lead">
             Each entry below is written like a concise commercial brief rather
             than a directory card. Read the promise, assess the fit, then step

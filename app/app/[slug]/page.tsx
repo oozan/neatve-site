@@ -25,8 +25,11 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${product.name} | Neatve`,
+    title: product.name,
     description: product.summary,
+    alternates: {
+      canonical: product.route,
+    },
   };
 }
 
@@ -41,6 +44,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/app", label: "Collection" },
+    { href: "/company", label: "Company" },
     { href: "/contact", label: "Inquiries" },
   ];
 
@@ -73,8 +77,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <aside className="product-sidecard">
-          <p className="panel-label">Route signature</p>
-          <code>{product.route}</code>
+          <p className="panel-label">Product profile</p>
           <div className="sidecard-block">
             <strong>Best fit</strong>
             <span>{product.audience}</span>
@@ -131,10 +134,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </article>
 
         <article className="detail-card">
-          <span className="section-kicker">Foundation</span>
-          <h2>The build stack underneath the experience</h2>
+          <span className="section-kicker">Experience</span>
+          <h2>What the product is designed to feel like</h2>
           <ul className="stack-list">
-            {product.stack.map((item) => (
+            {product.experience.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
@@ -143,28 +146,35 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <section className="section-block detail-grid">
         <article className="detail-card">
-          <span className="section-kicker">Live entry</span>
-          <h2>Where the live experience begins</h2>
-          <div className="command-block">
-            <span>Primary destination</span>
-            <code>{product.launch.href}</code>
-          </div>
-          <div className="command-block">
-            <span>Neatve route</span>
-            <code>{product.route}</code>
-          </div>
+          <span className="section-kicker">Access</span>
+          <h2>Step into the product when the fit is clear</h2>
+          <p>
+            Each product brief keeps the promise focused here, then opens the
+            live product surface when you are ready to evaluate the real
+            experience.
+          </p>
           <p className="launch-note">{product.launch.note}</p>
+          <div className="hero-actions">
+            <a
+              className="button button-primary"
+              href={product.launch.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {product.launch.label}
+            </a>
+          </div>
         </article>
 
         <article className="detail-card">
-          <span className="section-kicker">Entry points</span>
-          <h2>Navigation and handoff routes</h2>
+          <span className="section-kicker">Next steps</span>
+          <h2>Choose the path that matches your intent</h2>
           <div className="link-stack">
             {product.links.map((link) =>
               link.pending ? (
                 <div key={link.label} className="pending-link">
                   <strong>{link.label}</strong>
-                  <span>Pending store or deployment handoff</span>
+                  <span>Planned for a later rollout</span>
                 </div>
               ) : link.external ? (
                 <a
@@ -175,12 +185,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   rel="noreferrer"
                 >
                   <strong>{link.label}</strong>
-                  <span>{link.href}</span>
+                  <span>Open the live product experience</span>
                 </a>
               ) : (
                 <Link key={link.label} className="route-link" href={link.href}>
                   <strong>{link.label}</strong>
-                  <span>{link.href}</span>
+                  <span>Stay inside the Neatve collection</span>
                 </Link>
               ),
             )}

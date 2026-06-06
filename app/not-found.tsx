@@ -8,7 +8,7 @@ export default function NotFound() {
         <h1>This room is not currently open.</h1>
         <p>
           Return to the collection and step back into one of the live product
-          routes from there.
+          experiences from there.
         </p>
         <div className="hero-actions">
           <Link href="/app" className="button button-primary">

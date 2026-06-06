@@ -13,7 +13,7 @@ export type Product = {
   availability: string[];
   metrics: Array<{ label: string; value: string }>;
   highlights: string[];
-  stack: string[];
+  experience: string[];
   launch: {
     label: string;
     href: string;
@@ -48,16 +48,16 @@ export const products: Product[] = [
       "Capture prompts, reusable context, and proven multi-step flows inside the browser so good AI work stops disappearing into old tabs.",
     audience: "Creators, consultants, operators, researchers, and premium AI users",
     price: "Freemium with a monthly premium tier",
-    status: "Firefox live",
+    status: "Live product",
     accent: "var(--accent-gold)",
     availability: [
-      "Firefox listing live today",
+      "Live browser-store access",
       "Prompt capture, context capsules, and replay flows",
       "Folders, search, import, and backup portability",
-      "Premium unlock handled through Stripe",
+      "Premium upgrade path available",
     ],
     metrics: [
-      { label: "Format", value: "Browser extension" },
+      { label: "Product type", value: "AI workflow tool" },
       { label: "Value loop", value: "Capture > refine > replay" },
       { label: "Revenue model", value: "Monthly premium" },
     ],
@@ -65,19 +65,21 @@ export const products: Product[] = [
       "Save prompts and selected ChatGPT outputs without breaking flow",
       "Store the setup behind a result, not only the raw text that produced it",
       "Replay successful AI patterns with structure instead of guesswork",
-      "Extend across Firefox, Chrome, and Opera from one product base",
+      "Designed to expand across the browser workflows where AI users already work",
     ],
-    stack: ["WebExtension", "Firebase", "Stripe", "AI interface scripting"],
+    experience: [
+      "Fast capture from active work sessions",
+      "Portable organization for repeatable prompt systems",
+      "A premium path for people who rely on AI every week",
+    ],
     launch: {
-      label: "Install on Firefox",
+      label: "Open product",
       href: promptKickFirefoxUrl,
-      note: "PromptKick is currently live through the Firefox listing. Chrome and Opera rollout can be linked in here once those store pages are public.",
+      note: "PromptKick is available through its live product listing, with broader availability planned as the rollout expands.",
     },
     links: [
-      { label: "Firefox listing", href: promptKickFirefoxUrl, external: true },
-      { label: "Chrome listing", href: "#store-release", pending: true },
-      { label: "Opera listing", href: "#store-release", pending: true },
-      { label: "Product route", href: "/app/promptkick" },
+      { label: "Open product", href: promptKickFirefoxUrl, external: true },
+      { label: "Neatve brief", href: "/app/promptkick" },
     ],
   },
   {
@@ -89,7 +91,7 @@ export const products: Product[] = [
     summary:
       "Content Catalyst gives finance teams a cleaner way to move invoices from intake to approval with visibility, control, and buyer-ready trust surfaces.",
     pitch:
-      "Upload, review, route, and approve invoices inside a workspace that feels more like an operating system than a form stack.",
+      "Upload, review, and approve invoices inside a workspace that feels more like a calm command room than another administrative form.",
     audience: "Finance leads, operations teams, agencies, and modern back offices",
     price: "Free starter access with Pro expansion",
     status: "Live at content.neatve.com",
@@ -99,10 +101,10 @@ export const products: Product[] = [
       "Invoice intake, review, and approval flow",
       "Vendor context, workspace visibility, and audit shape",
       "Trust, pricing, and billing surfaces included",
-      "Stripe-backed subscription flow",
+      "Subscription-ready commercial flow",
     ],
     metrics: [
-      { label: "Format", value: "Next.js SaaS app" },
+      { label: "Product type", value: "Finance workspace" },
       { label: "Core promise", value: "Invoice flow with control" },
       { label: "Live access", value: "content.neatve.com" },
     ],
@@ -112,28 +114,32 @@ export const products: Product[] = [
       "Subscriptions, billing state, and product access stay in sync",
       "Trust pages are built into the commercial story from day one",
     ],
-    stack: ["Next.js", "Prisma", "Stripe", "AI-assisted extraction"],
+    experience: [
+      "A focused dashboard for moving invoice work forward",
+      "Clear buyer trust surfaces for teams reviewing the product",
+      "A commercial path that supports starter access and Pro expansion",
+    ],
     launch: {
       label: "Open live app",
       href: contentCatalystUrl,
       note: "The live finance workspace now opens directly at content.neatve.com.",
     },
     links: [
-      { label: "Product route", href: "/app/content-catalyst" },
-      { label: "Live app", href: contentCatalystUrl, external: true },
+      { label: "Neatve brief", href: "/app/content-catalyst" },
+      { label: "Open product", href: contentCatalystUrl, external: true },
     ],
   },
   {
     slug: "junior-dev-lab",
     name: "JuniorDev Lab",
-    label: "A more elegant path into technical interviews and core frontend skills",
-    category: "Developer education",
+    label: "A more elegant path into early-career software confidence",
+    category: "Modern learning",
     route: "/app/junior-dev-lab",
     summary:
-      "JuniorDev Lab turns junior-level technical preparation into a structured premium learning experience instead of a scattered content hunt.",
+      "JuniorDev Lab turns early-career preparation into a structured premium learning experience instead of a scattered content hunt.",
     pitch:
-      "Lessons, checkpoints, interview drills, and a softer JuniorPath on-ramp are packaged as one focused product for ambitious early-career developers.",
-    audience: "Junior developers, self-taught engineers, and career switchers",
+      "Lessons, checkpoints, interview drills, and a softer JuniorPath on-ramp are packaged as one focused product for ambitious early-career learners.",
+    audience: "Junior builders, self-taught learners, and career switchers",
     price: "Free preview with one-time full unlock",
     status: "Live at learn.neatve.com",
     accent: "var(--accent-rose)",
@@ -142,28 +148,32 @@ export const products: Product[] = [
       "Free preview entry point",
       "Full lesson and quiz workspace",
       "Progress-aware learning flow",
-      "Stripe one-time unlock",
+      "One-time unlock for the complete experience",
     ],
     metrics: [
-      { label: "Format", value: "Next.js learning app" },
+      { label: "Product type", value: "Learning experience" },
       { label: "Commercial shape", value: "Preview + full unlock" },
       { label: "Live access", value: "learn.neatve.com" },
     ],
     highlights: [
-      "Tracks for JavaScript, TypeScript, React, and interview-style review",
+      "Structured tracks for core skills and opportunity-focused review",
       "JuniorPath lowers the intimidation barrier for earlier learners",
       "Mini challenges, lessons, and checkpoints stay inside one flow",
       "It behaves like a focused education product, not a static article pile",
     ],
-    stack: ["Next.js", "Prisma", "Auth.js", "Stripe"],
+    experience: [
+      "A calmer learning path for people preparing for real opportunities",
+      "Progress-aware lessons that keep momentum visible",
+      "A preview-to-unlock model that makes the offer easy to evaluate",
+    ],
     launch: {
       label: "Open live app",
       href: juniorDevUrl,
       note: "The live learning product now opens directly at learn.neatve.com.",
     },
     links: [
-      { label: "Product route", href: "/app/junior-dev-lab" },
-      { label: "Live app", href: juniorDevUrl, external: true },
+      { label: "Neatve brief", href: "/app/junior-dev-lab" },
+      { label: "Open product", href: juniorDevUrl, external: true },
     ],
   },
 ];

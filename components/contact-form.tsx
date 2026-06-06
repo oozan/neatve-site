@@ -143,8 +143,8 @@ export function ContactForm() {
 
       <div className="contact-form-footer">
         <p className="contact-form-note">
-          Your message is sent privately to Neatve. The destination address is
-          never exposed in the browser.
+          Your message is sent privately to Neatve and delivered to the company
+          inquiry line.
         </p>
 
         <button

@@ -1,6 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { homeFeatured } from "@/lib/products";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const principles = [
   {
@@ -9,7 +16,7 @@ const principles = [
   },
   {
     title: "Live products only",
-    body: "Neatve is not a gallery of concepts. Each route leads toward a working product with an actual commercial purpose behind it.",
+    body: "Neatve is not a gallery of concepts. Each product leads toward a working commercial experience with a clear purpose behind it.",
   },
   {
     title: "One house, several revenue lines",
@@ -19,9 +26,10 @@ const principles = [
 
 export default function HomePage() {
   const navLinks = [
-    { href: "#products", label: "Collection" },
+    { href: "#products", label: "Products" },
     { href: "#principles", label: "Method" },
     { href: "/app", label: "Collection" },
+    { href: "/company", label: "Company" },
     { href: "/contact", label: "Inquiries" },
   ];
 
@@ -37,7 +45,7 @@ export default function HomePage() {
           </h1>
           <p className="lead">
             Neatve is a small digital house building sharp software for AI
-            workflow, operational finance, and technical learning. Every route
+            workflow, operational finance, and focused learning. Every product
             is written and designed to feel editorial, deliberate, and ready to
             earn trust before the live product ever asks for a decision.
           </p>
@@ -57,7 +65,7 @@ export default function HomePage() {
             <p className="panel-label">House map</p>
             <div className="route-line">
               <span>brand signal</span>
-              <span>editorial route</span>
+              <span>editorial brief</span>
               <span>live product</span>
             </div>
             <div className="route-grid">
@@ -71,7 +79,7 @@ export default function HomePage() {
               </div>
               <div>
                 <strong>JuniorDev Lab</strong>
-                <span>Structured technical growth for junior developers who want a cleaner path in.</span>
+                <span>Structured growth for early-career builders who want a cleaner path in.</span>
               </div>
             </div>
           </div>

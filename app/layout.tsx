@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bodoni_Moda, Plus_Jakarta_Sans } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 const display = Bodoni_Moda({
@@ -15,9 +16,49 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Neatve | A considered collection of premium software",
+  metadataBase: new URL("https://neatve.com"),
+  title: {
+    default: "Neatve | Premium software house",
+    template: "%s | Neatve",
+  },
   description:
     "Neatve presents a tightly curated collection of premium software with editorial launch pages and direct live destinations.",
+  applicationName: "Neatve",
+  authors: [{ name: "Neatve" }],
+  creator: "Neatve",
+  publisher: "Neatve",
+  openGraph: {
+    title: "Neatve | Premium software house",
+    description:
+      "A private software house building focused products for AI workflow, operational finance, and modern learning.",
+    url: "https://neatve.com",
+    siteName: "Neatve",
+    images: [
+      {
+        url: "/brand/neatve-mark.png",
+        width: 512,
+        height: 512,
+        alt: "Neatve mark",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Neatve | Premium software house",
+    description:
+      "Focused software products for AI workflow, operational finance, and modern learning.",
+    images: ["/brand/neatve-mark.png"],
+  },
+  icons: {
+    icon: "/brand/neatve-mark.png",
+    apple: "/brand/neatve-mark.png",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -25,7 +66,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${display.variable} ${sans.variable}`}>{children}</body>
+      <body className={`${display.variable} ${sans.variable}`}>
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

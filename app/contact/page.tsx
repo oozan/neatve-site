@@ -3,14 +3,18 @@ import { ContactForm } from "@/components/contact-form";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Contact | Neatve",
+  title: "Contact",
   description:
     "Send a private inquiry to Neatve about product work, launches, or collaborations.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/app", label: "Collection" },
+  { href: "/company", label: "Company" },
   { href: "/contact", label: "Inquiries" },
 ];
 

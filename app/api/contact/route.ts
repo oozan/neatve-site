@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { resolveMx } from "node:dns/promises";
 import nodemailer from "nodemailer";
 
-const FALLBACK_TO_ADDRESS = "oozayranci@gmail.com";
+const FALLBACK_TO_ADDRESS = "hello@neatve.com";
 
 type ContactPayload = {
   name?: string;
