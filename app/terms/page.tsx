@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
@@ -63,8 +64,8 @@ export default function TermsPage() {
       <section className="section-block legal-note">
         <span className="section-kicker">Questions</span>
         <p>
-          Questions about these terms can be sent to{" "}
-          <a href="mailto:hello@neatve.com">hello@neatve.com</a>.
+          Questions about these terms can be sent through the{" "}
+          <Link href="/contact">inquiry page</Link>.
         </p>
       </section>
     </main>

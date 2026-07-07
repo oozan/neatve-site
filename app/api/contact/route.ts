@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { resolveMx } from "node:dns/promises";
 import nodemailer from "nodemailer";
 
-const FALLBACK_TO_ADDRESS = "hello@neatve.com";
-
 type ContactPayload = {
   name?: string;
   email?: string;
@@ -101,7 +99,16 @@ export async function POST(request: Request) {
       },
     });
 
-    const recipient = process.env.CONTACT_FORM_TO || FALLBACK_TO_ADDRESS;
+    const recipient = process.env.CONTACT_FORM_TO;
+
+    if (!recipient) {
+      console.error("Contact form is missing CONTACT_FORM_TO.");
+      return NextResponse.json(
+        { error: "Contact form is not configured yet." },
+        { status: 500 },
+      );
+    }
+
     const fromAddress =
       process.env.CONTACT_FORM_FROM || `Neatve Contact <${smtpUser}>`;
 

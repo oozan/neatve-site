@@ -61,16 +61,17 @@ export default function CompanyPage() {
           </p>
         </article>
         <article className="detail-card">
-          <span className="section-kicker">Contact</span>
-          <h2>Company line</h2>
-          <div className="command-block">
-            <span>Email</span>
-            <code>hello@neatve.com</code>
-          </div>
+          <span className="section-kicker">Inquiry path</span>
+          <h2>Private company line</h2>
           <p>
-            Use the company line for collaborations, product questions, launch
-            work, and software inquiries.
+            Use the inquiry page for collaborations, product questions, launch
+            work, and software conversations that deserve a focused reply.
           </p>
+          <div className="hero-actions">
+            <Link className="button button-primary" href="/contact">
+              Open inquiry page
+            </Link>
+          </div>
         </article>
       </section>
 
