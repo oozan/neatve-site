@@ -179,15 +179,6 @@ export default function HomePage() {
                   <small>Total due</small>
                   <strong>€4,280.00</strong>
                 </div>
-                <div className="detection-box vendor-detection" aria-hidden>
-                  <span>Vendor</span>
-                </div>
-                <div className="detection-box amount-detection" aria-hidden>
-                  <span>Amount</span>
-                </div>
-                <div className="detection-box date-detection" aria-hidden>
-                  <span>Due date</span>
-                </div>
                 <div className="invoice-lines">
                   <span />
                   <span />

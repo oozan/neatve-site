@@ -625,7 +625,6 @@ h3 {
 
 .invoice-upload-tray,
 .invoice-document,
-.detection-box,
 .sync-toast,
 .audit-event,
 .capture-drawer,
@@ -788,57 +787,6 @@ h3 {
   margin-top: 5px;
   font-size: 1.85rem;
   letter-spacing: -0.05em;
-}
-
-.detection-box {
-  position: absolute;
-  z-index: 3;
-  border: 1px solid rgba(73, 197, 54, 0.78);
-  border-radius: 7px;
-  box-shadow:
-    0 0 0 2px rgba(73, 197, 54, 0.08),
-    0 6px 18px rgba(73, 197, 54, 0.12);
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.96);
-  animation: detectionResolve 7.2s ease-in-out infinite;
-}
-
-.detection-box span {
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: -1px;
-  width: max-content;
-  padding: 3px 6px;
-  border-radius: 5px;
-  background: #2f8e24;
-  color: #ffffff;
-  font-size: 0.46rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-}
-
-.amount-detection {
-  top: 118px;
-  left: 19px;
-  width: 152px;
-  height: 55px;
-  animation-delay: 180ms;
-}
-
-.vendor-detection {
-  top: 17px;
-  left: 18px;
-  width: 172px;
-  height: 49px;
-}
-
-.date-detection {
-  right: 18px;
-  bottom: 55px;
-  width: 94px;
-  height: 48px;
-  animation-delay: 360ms;
 }
 
 .invoice-lines {
@@ -2682,24 +2630,6 @@ h3 {
   }
 }
 
-@keyframes detectionResolve {
-  0%,
-  25% {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  34%,
-  58% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  66%,
-  100% {
-    opacity: 0;
-    transform: scale(1);
-  }
-}
-
 @keyframes fieldCheck {
   0%,
   42% {
@@ -3444,23 +3374,55 @@ h3 {
   }
 
   .invoice-scene {
-    min-height: 500px;
+    min-height: 740px;
   }
 
   .invoice-document {
+    top: 40px;
     left: 5%;
-    width: 58%;
+    width: 72%;
     padding: 18px;
   }
 
   .extraction-panel {
+    top: 260px;
     right: 4%;
-    width: 50%;
+    width: 72%;
     padding: 14px;
   }
 
   .audit-event {
-    left: 5%;
+    display: none;
+  }
+
+  .extraction-row {
+    margin-top: 9px;
+    padding: 9px 10px;
+  }
+
+  .confidence-meter {
+    margin-top: 10px;
+    padding: 10px;
+  }
+
+  .approval-button {
+    margin-top: 10px;
+  }
+
+  .invoice-sync-toast {
+    right: 5%;
+    bottom: 84px;
+  }
+
+  .review-timeline {
+    right: 4%;
+    bottom: 18px;
+    left: 4%;
+  }
+
+  .invoice-click,
+  .invoice-cursor {
+    display: none;
   }
 
   .cinema-caption {
