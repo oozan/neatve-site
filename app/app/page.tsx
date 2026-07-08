@@ -33,42 +33,30 @@ export default function AppHubPage() {
             than a directory card. Read the promise, assess the fit, then step
             into the exact live product when you want the real surface.
           </p>
+          <div className="hero-actions">
+            <Link className="button button-primary" href="#collection">
+              Browse products
+            </Link>
+            <Link className="button button-secondary" href="/company">
+              About Neatve
+            </Link>
+          </div>
+        </div>
+        <div className="hub-preview">
+          <span className="section-number">3</span>
+          <strong>Live product routes</strong>
+          <p>AI workflow, operational finance, and modern learning.</p>
         </div>
       </section>
 
-      <section className="section-block product-selector-film" aria-label="Animated product selector">
-        <div className="selector-copy">
-          <span className="section-kicker">Live product routing</span>
-          <h2>Three doors, one operating rhythm.</h2>
-          <p>
-            The collection behaves like a short product selector: identify the
-            work, read the brief, then move into the live environment.
-          </p>
-        </div>
-
-        <div className="selector-stage" aria-hidden="true">
-          <div className="selector-track">
-            {products.map((product) => (
-              <div key={product.slug} className="selector-chip">
-                <span style={{ background: product.accent }} />
-                <strong>{product.name}</strong>
-              </div>
-            ))}
-            {products.map((product) => (
-              <div key={`${product.slug}-loop`} className="selector-chip">
-                <span style={{ background: product.accent }} />
-                <strong>{product.name}</strong>
-              </div>
-            ))}
-          </div>
-          <div className="selector-lens">
-            <span>Fit check</span>
-            <strong>Brief → Live app</strong>
+      <section id="collection" className="section-block">
+        <div className="section-head">
+          <div>
+            <span className="section-number">01</span>
+            <span className="section-kicker">Product collection</span>
+            <h2>Every card explains the fit before the handoff.</h2>
           </div>
         </div>
-      </section>
-
-      <section className="section-block">
         <div className="product-grid">
           {products.map((product) => (
             <article key={product.slug} className="product-card">

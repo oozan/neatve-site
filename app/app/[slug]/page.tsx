@@ -93,38 +93,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </aside>
       </section>
 
-      <section className="section-block product-motion-brief" aria-label={`${product.name} motion brief`}>
-        <div className="product-motion-visual" aria-hidden="true">
-          <div className="motion-node node-a" style={{ background: product.accent }} />
-          <div className="motion-node node-b" />
-          <div className="motion-node node-c" />
-          <div className="motion-route route-a" />
-          <div className="motion-route route-b" />
-          <div className="motion-card card-a">
-            <span>Audience</span>
-            <strong>{product.category}</strong>
-          </div>
-          <div className="motion-card card-b">
-            <span>Promise</span>
-            <strong>{product.metrics[0]?.value}</strong>
-          </div>
-          <div className="motion-card card-c">
-            <span>Action</span>
-            <strong>{product.launch.label}</strong>
-          </div>
-        </div>
-
-        <div className="product-motion-copy">
-          <span className="section-kicker">Motion brief</span>
-          <h2>{product.name} moves from context to action without clutter.</h2>
-          <p>
-            The visual rhythm mirrors the product story: understand the fit,
-            trust the offer, and continue into the live experience only when the
-            next step feels obvious.
-          </p>
-        </div>
-      </section>
-
       <section className="section-block detail-grid">
         <article className="detail-card">
           <span className="section-kicker">Offer</span>

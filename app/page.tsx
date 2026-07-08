@@ -9,44 +9,59 @@ export const metadata: Metadata = {
   },
 };
 
-const principles = [
+const featureCards = [
   {
-    title: "Restraint signals quality",
-    body: "The first impression should feel composed, expensive, and trustworthy before a visitor studies features or pricing.",
+    number: "01",
+    title: "A curated product house, not a random app shelf",
+    body: "Neatve presents each product with the same commercial clarity: what it does, who it serves, and where to enter the live experience.",
   },
   {
-    title: "Live products only",
-    body: "Neatve is not a gallery of concepts. Each product leads toward a working commercial experience with a clear purpose behind it.",
+    number: "02",
+    title: "Three active paths into useful software",
+    body: "AI workflow, operational finance, and early-career learning all stay connected through one premium company layer.",
   },
   {
-    title: "One house, several revenue lines",
-    body: "A disciplined brand language compounds across launches, so each new product inherits trust instead of rebuilding it from zero.",
+    number: "03",
+    title: "Trust before transaction",
+    body: "The site is designed to make the visitor feel oriented before any product asks them to test, install, subscribe, or buy.",
+  },
+  {
+    number: "04",
+    title: "Fast, direct product handoff",
+    body: "Each route moves from brand context to a focused product brief, then into the real destination when intent becomes clear.",
   },
 ];
 
-const motionFrames = [
+const benefitCards = [
+  { value: "3", label: "Live product lines", text: "A focused portfolio instead of one crowded product." },
+  { value: "0", label: "Concept-only pages", text: "Every featured product points toward a real software surface." },
+  { value: "1", label: "Shared house standard", text: "One brand system compounds trust across launches." },
+  { value: "24/7", label: "Self-guided access", text: "Visitors can explore, qualify, and enter products independently." },
+];
+
+const faqItems = [
   {
-    label: "01 / Signal",
-    title: "Attention lands",
-    body: "A quiet brand surface makes the product feel serious before the visitor reads details.",
+    question: "What is Neatve?",
+    answer:
+      "Neatve is a private software house building focused commercial products across AI workflow, finance operations, and modern learning.",
   },
   {
-    label: "02 / Brief",
-    title: "Value clarifies",
-    body: "The page moves from atmosphere into a sharper commercial reason to keep going.",
+    question: "Are the products live?",
+    answer:
+      "Yes. The site is designed around live product destinations rather than a portfolio of concepts.",
   },
   {
-    label: "03 / Product",
-    title: "Intent transfers",
-    body: "The visitor leaves the showroom and enters the live software with confidence.",
+    question: "How should visitors choose a product?",
+    answer:
+      "Start from the collection, read the brief that matches the problem, then open the live product when the fit is clear.",
   },
 ];
 
 export default function HomePage() {
   const navLinks = [
+    { href: "#features", label: "Features" },
     { href: "#products", label: "Products" },
-    { href: "#principles", label: "Method" },
-    { href: "/app", label: "Collection" },
+    { href: "#benefits", label: "Benefits" },
     { href: "/company", label: "Company" },
     { href: "/contact", label: "Inquiries" },
   ];
@@ -55,121 +70,117 @@ export default function HomePage() {
     <main className="brand-shell">
       <SiteHeader tag="Private software house" navLinks={navLinks} />
 
-      <section className="hero-frame">
+      <section className="saas-hero">
         <div className="hero-copy">
-          <span className="eyebrow">Neatve curates revenue-minded software with a quieter kind of confidence.</span>
-          <h1>
-            Premium software presented with the same care as the product itself.
-          </h1>
+          <span className="eyebrow">Welcome to Neatve</span>
+          <h1>Focused software products with one calm company layer.</h1>
           <p className="lead">
-            Neatve is a small digital house building sharp software for AI
-            workflow, operational finance, and focused learning. Every product
-            is written and designed to feel editorial, deliberate, and ready to
-            earn trust before the live product ever asks for a decision.
+            Neatve builds and presents sharp software for AI workflow,
+            operational finance, and early-career learning. Each product gets a
+            clear brief, a trustworthy surface, and a direct path into the live
+            experience.
           </p>
-
           <div className="hero-actions">
             <Link className="button button-primary" href="/app">
-              View the collection
+              Explore products
             </Link>
             <Link className="button button-secondary" href="/contact">
-              Discuss a project
+              Send inquiry
             </Link>
           </div>
         </div>
 
-        <div className="hero-stage">
-          <div className="stage-panel stage-large">
-            <p className="panel-label">House map</p>
-            <div className="route-line">
-              <span>brand signal</span>
-              <span>editorial brief</span>
-              <span>live product</span>
-            </div>
-            <div className="route-grid">
-              <div>
-                <strong>PromptKick</strong>
-                <span>Archive prompts, context, and repeatable AI systems inside the browser.</span>
-              </div>
-              <div>
-                <strong>Content Catalyst</strong>
-                <span>Operational finance software shaped around calmer invoice handling.</span>
-              </div>
-              <div>
-                <strong>JuniorDev Lab</strong>
-                <span>Structured growth for early-career builders who want a cleaner path in.</span>
-              </div>
-            </div>
+        <div className="dashboard-preview" aria-label="Neatve product overview">
+          <div className="dashboard-topline">
+            <span>Portfolio OS</span>
+            <strong>Live collection</strong>
           </div>
-
-          <div className="stage-stack">
-            <div className="stage-panel">
-              <p className="panel-label">Identity discipline</p>
-              <strong>One visual house. Multiple commercial surfaces.</strong>
-              <span>A shared standard across products makes every launch feel connected, intentional, and easier to trust.</span>
-            </div>
-            <div className="stage-panel">
-              <p className="panel-label">Conversion path</p>
-              <strong>Discover, qualify, then step directly into live software.</strong>
-              <span>Visitors meet the brand here, understand the collection, and move into the exact product domain when intent becomes real.</span>
-            </div>
+          <div className="dashboard-graph">
+            <span className="graph-bar bar-one" />
+            <span className="graph-bar bar-two" />
+            <span className="graph-bar bar-three" />
+            <span className="graph-bar bar-four" />
           </div>
-        </div>
-      </section>
-
-      <section className="section-block motion-cinema" aria-label="Neatve motion sequence">
-        <div className="cinema-reel" aria-hidden="true">
-          <div className="cinema-frame frame-one">
-            <span>Brand signal</span>
-            <strong>Neatve</strong>
-          </div>
-          <div className="cinema-frame frame-two">
-            <span>Commercial brief</span>
-            <strong>Focused fit</strong>
-          </div>
-          <div className="cinema-frame frame-three">
-            <span>Live handoff</span>
-            <strong>Open product</strong>
-          </div>
-          <div className="cinema-scanline" />
-          <div className="cinema-pulse pulse-one" />
-          <div className="cinema-pulse pulse-two" />
-        </div>
-
-        <div className="cinema-copy">
-          <span className="section-kicker">Short motion system</span>
-          <h2>Every page should feel like a controlled product trailer.</h2>
-          <div className="motion-frame-grid">
-            {motionFrames.map((frame) => (
-              <article key={frame.label} className="motion-frame-card">
-                <span>{frame.label}</span>
-                <strong>{frame.title}</strong>
-                <p>{frame.body}</p>
-              </article>
+          <div className="dashboard-cards">
+            {homeFeatured.map((product) => (
+              <Link key={product.slug} href={product.route} className="dashboard-card">
+                <span style={{ background: product.accent }} />
+                <strong>{product.name}</strong>
+                <small>{product.category}</small>
+              </Link>
             ))}
           </div>
+          <div className="rating-strip">
+            <strong>Premium software house</strong>
+            <span>Clear briefs · Live handoffs · Commercial focus</span>
+          </div>
         </div>
       </section>
 
-      <section id="products" className="section-block">
+      <section className="logo-strip" aria-label="Neatve product categories">
+        {["AI Workflow", "Finance Operations", "Modern Learning", "Product Launch", "Commercial Clarity"].map((item) => (
+          <span key={item}>{item}</span>
+        ))}
+      </section>
+
+      <section id="features" className="section-block split-section">
+        <div className="section-intro">
+          <span className="section-number">01</span>
+          <span className="section-kicker">Features</span>
+          <h2>Everything feels organized before the visitor ever leaves Neatve.</h2>
+          <p>
+            The company site works like a central product command layer: simple
+            enough to understand quickly, polished enough to trust, and direct
+            enough to move visitors into action.
+          </p>
+        </div>
+        <div className="feature-grid">
+          {featureCards.map((card) => (
+            <article key={card.title} className="feature-card">
+              <span>{card.number}</span>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="benefits" className="section-block benefits-section">
         <div className="section-head">
           <div>
-            <span className="section-kicker">Selected products</span>
-            <h2>Three live products with distinct commercial edges.</h2>
+            <span className="section-number">02</span>
+            <span className="section-kicker">Benefits</span>
+            <h2>Why the Neatve layer matters.</h2>
           </div>
-          <Link className="button button-ghost" href="/app">
-            View the full collection
+          <Link className="button button-ghost" href="/company">
+            Read company profile
           </Link>
         </div>
+        <div className="benefit-grid">
+          {benefitCards.map((benefit) => (
+            <article key={benefit.label} className="benefit-card">
+              <strong>{benefit.value}</strong>
+              <span>{benefit.label}</span>
+              <p>{benefit.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
+      <section id="products" className="section-block products-showcase">
+        <div className="section-intro centered">
+          <span className="section-number">03</span>
+          <span className="section-kicker">Products</span>
+          <h2>Three product routes. One coherent house.</h2>
+          <p>
+            Browse the collection here, then continue into the live product
+            environment when the use case matches the work in front of you.
+          </p>
+        </div>
         <div className="product-grid">
           {homeFeatured.map((product) => (
             <article key={product.slug} className="product-card">
-              <span
-                className="product-signal"
-                style={{ background: product.accent }}
-                aria-hidden
-              />
+              <span className="product-signal" style={{ background: product.accent }} aria-hidden />
               <p className="product-meta">
                 {product.category} <span>{product.status}</span>
               </p>
@@ -186,15 +197,10 @@ export default function HomePage() {
               </ul>
               <div className="card-actions">
                 <Link className="button button-primary" href={product.route}>
-                  View {product.name}
+                  View brief
                 </Link>
-                <a
-                  className="button button-secondary"
-                  href={product.launch.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {product.launch.label}
+                <a className="button button-secondary" href={product.launch.href} target="_blank" rel="noreferrer">
+                  Open product
                 </a>
               </div>
             </article>
@@ -202,19 +208,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="principles" className="section-block">
-        <div className="section-head compact">
-          <div>
-            <span className="section-kicker">House principles</span>
-            <h2>The site behaves like a luxury showroom because the products need that level of trust.</h2>
+      <section className="section-block why-section">
+        <div className="why-panel">
+          <span className="section-number">04</span>
+          <span className="section-kicker">Why Neatve</span>
+          <h2>More clarity. Less friction. Better product handoffs.</h2>
+          <p>
+            Neatve exists to make commercial software feel easier to evaluate.
+            The site does not overload visitors with noise; it frames each
+            product, explains the promise, and hands off to the real app.
+          </p>
+          <div className="check-list">
+            <span>Premium first impression</span>
+            <span>Clear collection structure</span>
+            <span>Direct live product access</span>
           </div>
         </div>
+        <div className="story-panel">
+          <h3>Designed for focused commercial products</h3>
+          <p>
+            The portfolio can grow without losing trust because every product
+            inherits the same company-level language, design discipline, and
+            route into action.
+          </p>
+          <Link className="button button-secondary" href="/app">
+            Browse collection
+          </Link>
+        </div>
+      </section>
 
-        <div className="principle-grid">
-          {principles.map((principle) => (
-            <article key={principle.title} className="principle-card">
-              <h3>{principle.title}</h3>
-              <p>{principle.body}</p>
+      <section className="section-block faq-section">
+        <div className="section-intro">
+          <span className="section-number">05</span>
+          <span className="section-kicker">FAQ</span>
+          <h2>Everything you need to know upfront.</h2>
+        </div>
+        <div className="faq-list">
+          {faqItems.map((item) => (
+            <article key={item.question} className="faq-item">
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
             </article>
           ))}
         </div>
@@ -222,11 +255,11 @@ export default function HomePage() {
 
       <section className="section-block cta-band">
         <div>
-          <span className="section-kicker">Direct access</span>
-          <h2>The fastest way to evaluate Neatve is to enter a live product.</h2>
+          <span className="section-kicker">Get started</span>
+          <h2>Ready to choose the product that matches your next move?</h2>
           <p>
-            Browse the collection here, then move straight into the live
-            product environments when you want to test, install, or buy.
+            Start from the collection, evaluate the brief, then enter the live
+            product when the fit is obvious.
           </p>
         </div>
         <Link className="button button-primary" href="/app">
