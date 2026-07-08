@@ -16,8 +16,8 @@
   --accent-cyan: #48d5ff;
   --ink: #061014;
   --paper: #f8fff9;
-  --shadow: 0 34px 120px rgba(2, 14, 18, 0.24);
-  --shadow-soft: 0 16px 52px rgba(2, 14, 18, 0.14);
+  --shadow: 0 22px 70px rgba(2, 14, 18, 0.14);
+  --shadow-soft: 0 10px 30px rgba(2, 14, 18, 0.1);
   --anchor-offset: 128px;
 }
 
@@ -46,29 +46,15 @@ body {
 body::before,
 body::after {
   content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
+  display: none;
 }
 
 body::before {
-  background:
-    linear-gradient(90deg, rgba(6, 16, 20, 0.035) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(6, 16, 20, 0.025) 1px, transparent 1px);
-  background-size: 84px 84px;
-  mask-image: linear-gradient(to bottom, black, transparent 80%);
-  opacity: 0.7;
-  animation: gridDrift 24s linear infinite;
+  background: none;
 }
 
 body::after {
-  background:
-    conic-gradient(from 120deg at 20% 22%, transparent, rgba(57, 217, 138, 0.18), transparent 28%),
-    conic-gradient(from 260deg at 82% 18%, transparent, rgba(72, 213, 255, 0.18), transparent 30%),
-    radial-gradient(circle at 50% 0%, rgba(246, 201, 111, 0.14), transparent 42%);
-  filter: blur(22px) saturate(1.25);
-  animation: auroraSpin 18s ease-in-out infinite alternate;
+  background: none;
 }
 
 a {
@@ -89,7 +75,6 @@ code {
   width: min(1220px, calc(100% - 40px));
   margin: 0 auto;
   padding-bottom: 96px;
-  animation: shellArrival 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .site-footer {
@@ -154,8 +139,7 @@ code {
     linear-gradient(120deg, rgba(255, 255, 255, 0.74), rgba(235, 255, 246, 0.58)),
     rgba(255, 255, 255, 0.5);
   border-bottom: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 16px 60px rgba(2, 14, 18, 0.08);
-  backdrop-filter: blur(24px) saturate(1.18);
+  box-shadow: 0 8px 28px rgba(2, 14, 18, 0.06);
   animation: headerDrop 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
@@ -173,12 +157,10 @@ code {
     0 16px 36px rgba(57, 217, 138, 0.18),
     0 0 0 8px rgba(57, 217, 138, 0.08);
   transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
-  animation: markPulse 4.8s ease-in-out infinite;
 }
 
 .brand-lockup:hover .brand-mark {
   transform: translateY(-2px) rotate(-3deg) scale(1.07);
-  filter: saturate(1.16);
   box-shadow:
     0 24px 52px rgba(57, 217, 138, 0.3),
     0 0 0 10px rgba(57, 217, 138, 0.12);
@@ -258,7 +240,6 @@ code {
     linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(226, 255, 242, 0.54) 46%, rgba(235, 249, 255, 0.62)),
     var(--surface);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(22px) saturate(1.18);
   isolation: isolate;
 }
 
@@ -272,9 +253,7 @@ code {
   height: 280px;
   border-radius: 999px;
   background: radial-gradient(circle, rgba(56, 189, 248, 0.2), transparent 68%);
-  filter: blur(8px);
   pointer-events: none;
-  animation: orbRoam 13s ease-in-out infinite;
 }
 
 .hero-frame::after,
@@ -287,7 +266,6 @@ code {
   border-radius: 999px;
   background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 70%);
   pointer-events: none;
-  animation: orbRoam 16s ease-in-out infinite reverse;
 }
 
 .hero-frame {
@@ -371,7 +349,6 @@ h1 {
   background-size: 180% 100%;
   color: transparent;
   background-clip: text;
-  animation: titleSheen 7s ease-in-out infinite;
 }
 
 h2 {
@@ -478,7 +455,6 @@ h3 {
   display: grid;
   gap: 18px;
   perspective: 1200px;
-  animation: floatStage 10s ease-in-out infinite;
 }
 
 .stage-large,
@@ -498,7 +474,6 @@ h3 {
     linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(234, 255, 246, 0.55)),
     var(--surface);
   box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(18px) saturate(1.1);
   transform-style: preserve-3d;
   transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease,
     background 260ms ease;
@@ -580,6 +555,8 @@ h3 {
 
 .section-block {
   padding-top: 42px;
+  content-visibility: auto;
+  contain-intrinsic-size: 640px;
 }
 
 .section-block[id] {
@@ -681,7 +658,6 @@ h3 {
   width: 100%;
   height: 4px;
   box-shadow: 0 0 24px currentColor;
-  animation: signalSweep 3.6s ease-in-out infinite;
 }
 
 .product-meta {
@@ -879,7 +855,6 @@ h3 {
     linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(226, 255, 242, 0.64)),
     var(--surface);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(18px) saturate(1.12);
   animation: heroReveal 860ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -901,7 +876,6 @@ h3 {
   border-radius: 28px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
 }
 
 .legal-note p {
@@ -1074,7 +1048,7 @@ h3 {
     radial-gradient(circle at 86% 18%, rgba(72, 213, 255, 0.16), transparent 32%),
     linear-gradient(140deg, rgba(255, 255, 255, 0.84), rgba(231, 255, 246, 0.58));
   box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(20px) saturate(1.16);
+  contain: layout paint;
 }
 
 .motion-cinema {
@@ -1095,7 +1069,8 @@ h3 {
     var(--ink);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 26px 70px rgba(2, 14, 18, 0.22);
+    0 16px 36px rgba(2, 14, 18, 0.16);
+  contain: layout paint;
 }
 
 .cinema-reel::before,
@@ -1109,7 +1084,6 @@ h3 {
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 34px 34px;
   opacity: 0.45;
-  animation: gridDrift 18s linear infinite;
 }
 
 .cinema-reel::after,
@@ -1118,9 +1092,7 @@ h3 {
   content: "";
   position: absolute;
   inset: -40% -20%;
-  background: conic-gradient(from 90deg, transparent, rgba(57, 217, 138, 0.22), transparent 34%);
-  filter: blur(18px);
-  animation: reelGlow 7.5s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 50% 50%, rgba(57, 217, 138, 0.18), transparent 56%);
 }
 
 .cinema-frame {
@@ -1132,7 +1104,6 @@ h3 {
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.08);
   color: white;
-  backdrop-filter: blur(14px);
   animation: frameCycle 7.2s ease-in-out infinite;
 }
 
@@ -1178,6 +1149,7 @@ h3 {
   height: 28%;
   animation: scanDown 4.8s linear infinite;
   mix-blend-mode: screen;
+  will-change: transform;
 }
 
 .cinema-pulse,
@@ -1187,7 +1159,7 @@ h3 {
   background: var(--accent-emerald);
   box-shadow:
     0 0 0 10px rgba(57, 217, 138, 0.12),
-    0 0 42px rgba(57, 217, 138, 0.52);
+    0 0 18px rgba(57, 217, 138, 0.32);
 }
 
 .cinema-pulse {
@@ -1284,6 +1256,7 @@ h3 {
   width: max-content;
   transform: translateY(-50%);
   animation: productTicker 15s linear infinite;
+  will-change: transform;
 }
 
 .selector-chip {
@@ -1296,15 +1269,14 @@ h3 {
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.08);
   color: white;
-  box-shadow: 0 18px 42px rgba(2, 14, 18, 0.22);
-  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 22px rgba(2, 14, 18, 0.16);
 }
 
 .selector-chip span {
   width: 12px;
   height: 12px;
   border-radius: 999px;
-  box-shadow: 0 0 24px currentColor;
+  box-shadow: 0 0 12px currentColor;
 }
 
 .selector-lens {
@@ -1319,8 +1291,7 @@ h3 {
   transform: translate(-50%, -50%);
   box-shadow:
     0 0 0 999px rgba(6, 16, 20, 0.18),
-    0 24px 70px rgba(57, 217, 138, 0.16);
-  backdrop-filter: blur(18px);
+    0 14px 32px rgba(57, 217, 138, 0.12);
 }
 
 .product-motion-visual {
@@ -1386,7 +1357,6 @@ h3 {
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.08);
   color: white;
-  backdrop-filter: blur(14px);
   animation: motionCardFloat 5.6s ease-in-out infinite;
 }
 
@@ -1524,10 +1494,10 @@ h3 {
 @keyframes signalSweep {
   0%,
   100% {
-    filter: saturate(1) brightness(1);
+    opacity: 0.72;
   }
   50% {
-    filter: saturate(1.35) brightness(1.12);
+    opacity: 1;
   }
 }
 
@@ -1619,11 +1589,9 @@ h3 {
   0%,
   100% {
     opacity: 0.35;
-    filter: blur(0);
   }
   50% {
     opacity: 1;
-    filter: blur(0.4px);
   }
 }
 
@@ -1646,9 +1614,7 @@ h3 {
 .contact-success-card,
 .product-sidecard,
 .legal-note {
-  animation: sectionRise 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 26%;
+  contain: layout paint;
 }
 
 .product-card:nth-child(2),
