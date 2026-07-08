@@ -13,7 +13,7 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ tag, navLinks }: SiteHeaderProps) {
   return (
-    <>
+    <div className="topbar-shell">
       <header className="topbar">
         <Link href="/" className="brand-lockup">
           <Image
@@ -37,6 +37,6 @@ export function SiteHeader({ tag, navLinks }: SiteHeaderProps) {
           ))}
         </nav>
       </header>
-    </>
+    </div>
   );
 }
