@@ -175,6 +175,9 @@ export default function HomePage() {
                   <small>Total due</small>
                   <strong>€4,280.00</strong>
                 </div>
+                <div className="detection-box amount-detection" aria-hidden>
+                  <span>Amount detected</span>
+                </div>
                 <div className="invoice-lines">
                   <span />
                   <span />
@@ -195,7 +198,13 @@ export default function HomePage() {
               </div>
 
               <div className="extraction-panel">
-                <span className="scene-label">Extracted details</span>
+                <div className="extraction-heading">
+                  <div>
+                    <span className="scene-label">Extracted details</span>
+                    <small>Checked moments ago</small>
+                  </div>
+                  <span className="reviewer-avatar" aria-hidden>MK</span>
+                </div>
                 <div className="extraction-row row-vendor">
                   <span>Vendor</span>
                   <strong>Northstar Studio</strong>
@@ -221,6 +230,13 @@ export default function HomePage() {
                 </div>
               </div>
 
+              <div className="sync-toast invoice-sync-toast" aria-hidden>
+                <span className="sync-toast-icon">✓</span>
+                <div>
+                  <strong>Approval synced</strong>
+                  <small>Finance workspace · now</small>
+                </div>
+              </div>
               <div className="review-timeline" aria-hidden>
                 <span />
                 <strong>Received</strong>
@@ -259,12 +275,17 @@ export default function HomePage() {
                 </div>
                 <span className="scene-label">AI workspace</span>
                 <div className="prompt-message">
-                  Turn these research notes into a clear launch brief…
+                  Turn these <mark>research notes</mark> into a clear launch brief…
                 </div>
                 <div className="prompt-response">
                   <span />
                   <span />
                   <span />
+                </div>
+                <div className="response-meta" aria-hidden>
+                  <span className="workspace-avatar">N</span>
+                  <small>Drafted in 3.2 seconds</small>
+                  <kbd>⌘ ↵</kbd>
                 </div>
                 <div className="source-card" aria-hidden>
                   <span>3 notes attached</span>
@@ -282,6 +303,13 @@ export default function HomePage() {
                   <span>High signal</span>
                 </div>
                 <span className="saved-state">Saved</span>
+              </div>
+              <div className="sync-toast prompt-sync-toast" aria-hidden>
+                <span className="sync-toast-icon">✓</span>
+                <div>
+                  <strong>Added to PromptKick</strong>
+                  <small>Private collection · now</small>
+                </div>
               </div>
               <span className="click-ring prompt-click" aria-hidden />
               <span className="scene-cursor prompt-cursor" aria-hidden />
@@ -319,12 +347,20 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="code-card">
+                <div className="editor-toolbar" aria-hidden>
+                  <span className="editor-dot" />
+                  <strong>progress.ts</strong>
+                  <small>● saved</small>
+                </div>
                 <span className="scene-label">Challenge</span>
                 <div className="code-line code-line-one"><i>const</i> progress =</div>
                 <div className="code-line code-line-two">practice.map(build);</div>
                 <div className="test-result">
                   <span>✓</span>
-                  All checks passed
+                  <div>
+                    <strong>All checks passed</strong>
+                    <small>3 tests · 0.8s</small>
+                  </div>
                 </div>
               </div>
               <div className="progress-toast">
