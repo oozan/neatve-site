@@ -24,6 +24,24 @@ const principles = [
   },
 ];
 
+const motionFrames = [
+  {
+    label: "01 / Signal",
+    title: "Attention lands",
+    body: "A quiet brand surface makes the product feel serious before the visitor reads details.",
+  },
+  {
+    label: "02 / Brief",
+    title: "Value clarifies",
+    body: "The page moves from atmosphere into a sharper commercial reason to keep going.",
+  },
+  {
+    label: "03 / Product",
+    title: "Intent transfers",
+    body: "The visitor leaves the showroom and enters the live software with confidence.",
+  },
+];
+
 export default function HomePage() {
   const navLinks = [
     { href: "#products", label: "Products" },
@@ -95,6 +113,40 @@ export default function HomePage() {
               <strong>Discover, qualify, then step directly into live software.</strong>
               <span>Visitors meet the brand here, understand the collection, and move into the exact product domain when intent becomes real.</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-block motion-cinema" aria-label="Neatve motion sequence">
+        <div className="cinema-reel" aria-hidden="true">
+          <div className="cinema-frame frame-one">
+            <span>Brand signal</span>
+            <strong>Neatve</strong>
+          </div>
+          <div className="cinema-frame frame-two">
+            <span>Commercial brief</span>
+            <strong>Focused fit</strong>
+          </div>
+          <div className="cinema-frame frame-three">
+            <span>Live handoff</span>
+            <strong>Open product</strong>
+          </div>
+          <div className="cinema-scanline" />
+          <div className="cinema-pulse pulse-one" />
+          <div className="cinema-pulse pulse-two" />
+        </div>
+
+        <div className="cinema-copy">
+          <span className="section-kicker">Short motion system</span>
+          <h2>Every page should feel like a controlled product trailer.</h2>
+          <div className="motion-frame-grid">
+            {motionFrames.map((frame) => (
+              <article key={frame.label} className="motion-frame-card">
+                <span>{frame.label}</span>
+                <strong>{frame.title}</strong>
+                <p>{frame.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

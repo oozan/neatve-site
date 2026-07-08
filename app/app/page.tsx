@@ -36,6 +36,38 @@ export default function AppHubPage() {
         </div>
       </section>
 
+      <section className="section-block product-selector-film" aria-label="Animated product selector">
+        <div className="selector-copy">
+          <span className="section-kicker">Live product routing</span>
+          <h2>Three doors, one operating rhythm.</h2>
+          <p>
+            The collection behaves like a short product selector: identify the
+            work, read the brief, then move into the live environment.
+          </p>
+        </div>
+
+        <div className="selector-stage" aria-hidden="true">
+          <div className="selector-track">
+            {products.map((product) => (
+              <div key={product.slug} className="selector-chip">
+                <span style={{ background: product.accent }} />
+                <strong>{product.name}</strong>
+              </div>
+            ))}
+            {products.map((product) => (
+              <div key={`${product.slug}-loop`} className="selector-chip">
+                <span style={{ background: product.accent }} />
+                <strong>{product.name}</strong>
+              </div>
+            ))}
+          </div>
+          <div className="selector-lens">
+            <span>Fit check</span>
+            <strong>Brief → Live app</strong>
+          </div>
+        </div>
+      </section>
+
       <section className="section-block">
         <div className="product-grid">
           {products.map((product) => (
