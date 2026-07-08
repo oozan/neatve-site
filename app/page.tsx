@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CountUpNumber } from "@/components/count-up-number";
 import { SiteHeader } from "@/components/site-header";
 import { homeFeatured } from "@/lib/products";
 
@@ -33,10 +34,10 @@ const featureCards = [
 ];
 
 const benefitCards = [
-  { value: "3", label: "Live product lines", text: "A focused portfolio instead of one crowded product." },
-  { value: "0", label: "Concept-only pages", text: "Every featured product points toward a real software surface." },
-  { value: "1", label: "Shared house standard", text: "One brand system compounds trust across launches." },
-  { value: "24/7", label: "Self-guided access", text: "Visitors can explore, qualify, and enter products independently." },
+  { value: 3, label: "Live product lines", text: "A focused portfolio instead of one crowded product." },
+  { value: 0, label: "Concept-only pages", text: "Every featured product points toward a real software surface." },
+  { value: 1, label: "Shared house standard", text: "One brand system compounds trust across launches." },
+  { value: 24, suffix: "/7", label: "Self-guided access", text: "Visitors can explore, qualify, and enter products independently." },
 ];
 
 const faqItems = [
@@ -123,6 +124,60 @@ export default function HomePage() {
         ))}
       </section>
 
+      <section className="section-block video-showcase" aria-label="Animated Neatve product flow">
+        <div className="section-intro">
+          <span className="section-number">00</span>
+          <span className="section-kicker">Live motion preview</span>
+          <h2>Short product-story animations without slowing the site down.</h2>
+          <p>
+            These lightweight motion panels behave like short videos: they show
+            how Neatve moves visitors from brand confidence to product clarity
+            and then into a live destination.
+          </p>
+        </div>
+
+        <div className="video-panel-grid">
+          <article className="video-card video-card-large" aria-label="Animated product handoff preview">
+            <div className="video-topbar">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="video-stage">
+              <div className="video-product product-a">Brand signal</div>
+              <div className="video-product product-b">Product brief</div>
+              <div className="video-product product-c">Live app</div>
+              <div className="video-path path-a" />
+              <div className="video-path path-b" />
+              <div className="video-playhead" />
+            </div>
+            <p>Visitor journey: trust → fit → product access.</p>
+          </article>
+
+          <article className="video-card">
+            <div className="mini-dashboard">
+              <span className="mini-line line-one" />
+              <span className="mini-line line-two" />
+              <span className="mini-line line-three" />
+              <span className="mini-dot dot-one" />
+              <span className="mini-dot dot-two" />
+            </div>
+            <h3>Briefs stay readable</h3>
+            <p>Small animated signals guide attention without overwhelming the page.</p>
+          </article>
+
+          <article className="video-card">
+            <div className="mini-orbit">
+              <span />
+              <span />
+              <span />
+            </div>
+            <h3>Products feel connected</h3>
+            <p>The portfolio has movement, but every route still feels calm and deliberate.</p>
+          </article>
+        </div>
+      </section>
+
       <section id="features" className="section-block split-section">
         <div className="section-intro">
           <span className="section-number">01</span>
@@ -159,7 +214,9 @@ export default function HomePage() {
         <div className="benefit-grid">
           {benefitCards.map((benefit) => (
             <article key={benefit.label} className="benefit-card">
-              <strong>{benefit.value}</strong>
+              <strong>
+                <CountUpNumber end={benefit.value} suffix={benefit.suffix} />
+              </strong>
               <span>{benefit.label}</span>
               <p>{benefit.text}</p>
             </article>
