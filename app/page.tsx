@@ -59,6 +59,12 @@ const faqItems = [
   },
 ];
 
+const liveProductStates = [
+  { event: "Prompt captured", time: "Now" },
+  { event: "Invoice approved", time: "2m" },
+  { event: "Lesson completed", time: "5m" },
+];
+
 export default function HomePage() {
   const navLinks = [
     { href: "#features", label: "Features" },
@@ -73,7 +79,7 @@ export default function HomePage() {
       <MotionObserver />
       <SiteHeader tag="Private software house" navLinks={navLinks} />
 
-      <section className="saas-hero" data-reveal>
+      <section className="saas-hero" data-reveal data-motion-scene>
         <div className="hero-copy">
           <span className="eyebrow">Welcome to Neatve</span>
           <h1>Focused software products with one calm company layer.</h1>
@@ -95,27 +101,92 @@ export default function HomePage() {
 
         <div className="dashboard-preview" aria-label="Neatve product overview">
           <div className="dashboard-topline">
-            <span>Portfolio OS</span>
-            <strong>Live collection</strong>
+            <div className="dashboard-identity">
+              <span className="dashboard-beacon" aria-hidden />
+              <div>
+                <small>Neatve live</small>
+                <strong>Product activity</strong>
+              </div>
+            </div>
+            <span className="live-collection-pill">
+              <i aria-hidden />
+              Live collection
+            </span>
           </div>
-          <div className="dashboard-graph">
-            <span className="graph-bar bar-one" />
-            <span className="graph-bar bar-two" />
-            <span className="graph-bar bar-three" />
-            <span className="graph-bar bar-four" />
+
+          <div className="command-stage" aria-hidden>
+            <span className="command-aurora" />
+            <span className="signal-route route-prompt"><i /></span>
+            <span className="signal-route route-catalyst"><i /></span>
+            <span className="signal-route route-learning"><i /></span>
+
+            <div className="command-core">
+              <i />
+              <b />
+              <span>N</span>
+              <small>Neatve</small>
+            </div>
+
+            <div className="product-node node-prompt">
+              <span className="node-mark">P</span>
+              <div>
+                <strong>PromptKick</strong>
+                <small>Brief captured</small>
+              </div>
+            </div>
+            <div className="product-node node-catalyst">
+              <span className="node-mark">C</span>
+              <div>
+                <strong>Content Catalyst</strong>
+                <small>Approval synced</small>
+              </div>
+            </div>
+            <div className="product-node node-learning">
+              <span className="node-mark">J</span>
+              <div>
+                <strong>JuniorDev Lab</strong>
+                <small>Progress saved</small>
+              </div>
+            </div>
+
+            <div className="handoff-toast">
+              <span>✓</span>
+              <div>
+                <strong>Live handoff complete</strong>
+                <small>Neatve → product workspace</small>
+              </div>
+            </div>
           </div>
+
           <div className="dashboard-cards">
-            {homeFeatured.map((product) => (
-              <Link key={product.slug} href={product.route} className="dashboard-card">
-                <span style={{ background: product.accent }} />
-                <strong>{product.name}</strong>
-                <small>{product.category}</small>
+            {homeFeatured.map((product, index) => (
+              <Link
+                key={product.slug}
+                href={product.route}
+                className={`dashboard-card dashboard-card-${index + 1}`}
+              >
+                <span className="dashboard-card-signal" style={{ background: product.accent }} />
+                <div className="dashboard-card-copy">
+                  <strong>{product.name}</strong>
+                  <small>{product.category}</small>
+                </div>
+                <div className="dashboard-card-event">
+                  <strong>{liveProductStates[index]?.event}</strong>
+                  <small>{liveProductStates[index]?.time}</small>
+                </div>
               </Link>
             ))}
           </div>
+
           <div className="rating-strip">
-            <strong>Premium software house</strong>
-            <span>Clear briefs · Live handoffs · Commercial focus</span>
+            <span className="stream-label"><i /> Product stream</span>
+            <div className="stream-track" aria-hidden>
+              <span>Prompt saved</span>
+              <b>→</b>
+              <span>Invoice cleared</span>
+              <b>→</b>
+              <span>Lesson passed</span>
+            </div>
           </div>
         </div>
       </section>
