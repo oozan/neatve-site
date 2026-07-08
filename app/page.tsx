@@ -218,12 +218,18 @@ export default function HomePage() {
                   <span>Due date</span>
                   <strong>28 Jun</strong>
                 </div>
-                <div className="confidence-meter">
-                  <div>
-                    <span>Review confidence</span>
-                    <strong>98%</strong>
+                <div className="review-verdict">
+                  <div className="confidence-orbit" aria-hidden>
+                    <i />
+                    <strong>98</strong>
+                    <small>%</small>
                   </div>
-                  <i aria-hidden />
+                  <div className="verdict-copy">
+                    <span>Review complete</span>
+                    <strong>Ready for approval</strong>
+                    <small>3 fields matched · no duplicates</small>
+                  </div>
+                  <span className="verdict-pulse" aria-hidden />
                 </div>
                 <div className="approval-button">
                   <span className="approval-check">✓</span>
