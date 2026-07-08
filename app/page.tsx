@@ -155,7 +155,15 @@ export default function HomePage() {
               <span className="scene-live-badge">Live</span>
             </div>
             <div className="invoice-scene">
+              <div className="invoice-upload-tray" aria-hidden>
+                <span className="upload-thumb" />
+                <div>
+                  <strong>Invoice_1048.pdf</strong>
+                  <small>2 pages · ready to review</small>
+                </div>
+              </div>
               <div className="invoice-document">
+                <span className="paper-corner" aria-hidden />
                 <div className="invoice-brand-row">
                   <span className="invoice-logo">N</span>
                   <div>
@@ -172,7 +180,18 @@ export default function HomePage() {
                   <span />
                   <span />
                 </div>
+                <div className="invoice-meta-grid">
+                  <span>VAT</span>
+                  <strong>€856</strong>
+                  <span>Terms</span>
+                  <strong>Net 14</strong>
+                </div>
+                <div className="invoice-signature">
+                  <span />
+                  <small>Matched to purchase order</small>
+                </div>
                 <div className="invoice-scanline" aria-hidden />
+                <div className="invoice-stamp" aria-hidden>Matched</div>
               </div>
 
               <div className="extraction-panel">
@@ -189,12 +208,28 @@ export default function HomePage() {
                   <span>Due date</span>
                   <strong>28 Jun</strong>
                 </div>
+                <div className="confidence-meter">
+                  <div>
+                    <span>Review confidence</span>
+                    <strong>98%</strong>
+                  </div>
+                  <i aria-hidden />
+                </div>
                 <div className="approval-button">
                   <span className="approval-check">✓</span>
                   Approved
                 </div>
               </div>
 
+              <div className="review-timeline" aria-hidden>
+                <span />
+                <strong>Received</strong>
+                <span />
+                <strong>Checked</strong>
+                <span />
+                <strong>Approved</strong>
+              </div>
+              <span className="click-ring invoice-click" aria-hidden />
               <span className="scene-cursor invoice-cursor" aria-hidden />
             </div>
             <div className="cinema-caption">
@@ -217,6 +252,11 @@ export default function HomePage() {
             </div>
             <div className="prompt-scene">
               <div className="prompt-workspace">
+                <div className="prompt-toolbar" aria-hidden>
+                  <span />
+                  <strong>Launch brief draft</strong>
+                  <small>Today</small>
+                </div>
                 <span className="scene-label">AI workspace</span>
                 <div className="prompt-message">
                   Turn these research notes into a clear launch brief…
@@ -226,6 +266,10 @@ export default function HomePage() {
                   <span />
                   <span />
                 </div>
+                <div className="source-card" aria-hidden>
+                  <span>3 notes attached</span>
+                  <strong>Research, pricing, audience</strong>
+                </div>
               </div>
               <div className="capture-drawer">
                 <span className="capture-icon">↗</span>
@@ -233,8 +277,13 @@ export default function HomePage() {
                   <strong>Save useful prompt</strong>
                   <small>Launch research / Briefs</small>
                 </div>
+                <div className="drawer-tags" aria-hidden>
+                  <span>Reusable</span>
+                  <span>High signal</span>
+                </div>
                 <span className="saved-state">Saved</span>
               </div>
+              <span className="click-ring prompt-click" aria-hidden />
               <span className="scene-cursor prompt-cursor" aria-hidden />
             </div>
             <div className="cinema-caption compact">
@@ -262,6 +311,13 @@ export default function HomePage() {
                 <span className="lesson-rail" />
                 <span className="lesson-step">3</span>
               </div>
+              <div className="lesson-coach-card" aria-hidden>
+                <span className="coach-avatar">N</span>
+                <div>
+                  <strong>Nice structure</strong>
+                  <small>One small cleanup left</small>
+                </div>
+              </div>
               <div className="code-card">
                 <span className="scene-label">Challenge</span>
                 <div className="code-line code-line-one"><i>const</i> progress =</div>
@@ -278,6 +334,7 @@ export default function HomePage() {
                   <small>Your progress is saved</small>
                 </div>
               </div>
+              <span className="click-ring learning-click" aria-hidden />
               <span className="scene-cursor learning-cursor" aria-hidden />
             </div>
             <div className="cinema-caption compact">
