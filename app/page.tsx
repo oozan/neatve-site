@@ -155,12 +155,16 @@ export default function HomePage() {
               <span className="scene-live-badge">Live</span>
             </div>
             <div className="invoice-scene">
+              <div className="scene-ambient-glow" aria-hidden />
               <div className="invoice-upload-tray" aria-hidden>
                 <span className="upload-thumb" />
                 <div>
                   <strong>Invoice_1048.pdf</strong>
                   <small>2 pages · ready to review</small>
                 </div>
+                <span className="upload-progress">
+                  <i />
+                </span>
               </div>
               <div className="invoice-document">
                 <span className="paper-corner" aria-hidden />
@@ -175,8 +179,14 @@ export default function HomePage() {
                   <small>Total due</small>
                   <strong>€4,280.00</strong>
                 </div>
+                <div className="detection-box vendor-detection" aria-hidden>
+                  <span>Vendor</span>
+                </div>
                 <div className="detection-box amount-detection" aria-hidden>
-                  <span>Amount detected</span>
+                  <span>Amount</span>
+                </div>
+                <div className="detection-box date-detection" aria-hidden>
+                  <span>Due date</span>
                 </div>
                 <div className="invoice-lines">
                   <span />
@@ -226,7 +236,10 @@ export default function HomePage() {
                 </div>
                 <div className="approval-button">
                   <span className="approval-check">✓</span>
-                  Approved
+                  <span className="approval-copy">
+                    <span className="approval-ready">Approve invoice</span>
+                    <span className="approval-done">Approved</span>
+                  </span>
                 </div>
               </div>
 
@@ -235,6 +248,13 @@ export default function HomePage() {
                 <div>
                   <strong>Approval synced</strong>
                   <small>Finance workspace · now</small>
+                </div>
+              </div>
+              <div className="audit-event" aria-hidden>
+                <span className="audit-avatar">MK</span>
+                <div>
+                  <strong>Mika approved this invoice</strong>
+                  <small>Audit trail updated · 09:42</small>
                 </div>
               </div>
               <div className="review-timeline" aria-hidden>
@@ -267,6 +287,7 @@ export default function HomePage() {
               <span className="scene-window-title">PromptKick · Capture</span>
             </div>
             <div className="prompt-scene">
+              <div className="scene-ambient-glow" aria-hidden />
               <div className="prompt-workspace">
                 <div className="prompt-toolbar" aria-hidden>
                   <span />
@@ -275,12 +296,21 @@ export default function HomePage() {
                 </div>
                 <span className="scene-label">AI workspace</span>
                 <div className="prompt-message">
-                  Turn these <mark>research notes</mark> into a clear launch brief…
+                  Turn these <mark>research notes</mark> into a clear launch brief
+                  <span className="prompt-caret" aria-hidden />
                 </div>
                 <div className="prompt-response">
-                  <span />
-                  <span />
-                  <span />
+                  <span className="response-line response-line-one">
+                    Lead with the operational win.
+                  </span>
+                  <span className="response-line response-line-two">
+                    Make calm approvals the story.
+                  </span>
+                  <span className="response-thinking" aria-hidden>
+                    <i />
+                    <i />
+                    <i />
+                  </span>
                 </div>
                 <div className="response-meta" aria-hidden>
                   <span className="workspace-avatar">N</span>
@@ -302,7 +332,11 @@ export default function HomePage() {
                   <span>Reusable</span>
                   <span>High signal</span>
                 </div>
-                <span className="saved-state">Saved</span>
+                <div className="capture-action" aria-hidden>
+                  <span>⌘ S</span>
+                  <strong>Save prompt</strong>
+                </div>
+                <span className="saved-state">✓ Saved</span>
               </div>
               <div className="sync-toast prompt-sync-toast" aria-hidden>
                 <span className="sync-toast-icon">✓</span>
@@ -332,6 +366,7 @@ export default function HomePage() {
               <span className="scene-window-title">JuniorDev Lab · Lesson</span>
             </div>
             <div className="learning-scene">
+              <div className="scene-ambient-glow" aria-hidden />
               <div className="lesson-sidebar">
                 <span className="lesson-step step-complete">✓</span>
                 <span className="lesson-rail" />
@@ -353,8 +388,16 @@ export default function HomePage() {
                   <small>● saved</small>
                 </div>
                 <span className="scene-label">Challenge</span>
-                <div className="code-line code-line-one"><i>const</i> progress =</div>
-                <div className="code-line code-line-two">practice.map(build);</div>
+                <div className="editor-lines" aria-hidden>
+                  <div className="editor-line editor-line-one">
+                    <span>12</span>
+                    <p><i>const</i> progress = practice</p>
+                  </div>
+                  <div className="editor-line editor-line-two">
+                    <span>13</span>
+                    <p>&nbsp;&nbsp;.map(build)<b>;</b><em /></p>
+                  </div>
+                </div>
                 <div className="test-result">
                   <span>✓</span>
                   <div>
@@ -362,6 +405,14 @@ export default function HomePage() {
                     <small>3 tests · 0.8s</small>
                   </div>
                 </div>
+              </div>
+              <div className="success-burst" aria-hidden>
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
               </div>
               <div className="progress-toast">
                 <span className="progress-ring">72%</span>
