@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { CountUpNumber } from "@/components/count-up-number";
+import { MotionObserver } from "@/components/motion-observer";
 import { SiteHeader } from "@/components/site-header";
 import { homeFeatured } from "@/lib/products";
 
@@ -69,9 +70,10 @@ export default function HomePage() {
 
   return (
     <main className="brand-shell">
+      <MotionObserver />
       <SiteHeader tag="Private software house" navLinks={navLinks} />
 
-      <section className="saas-hero">
+      <section className="saas-hero" data-reveal>
         <div className="hero-copy">
           <span className="eyebrow">Welcome to Neatve</span>
           <h1>Focused software products with one calm company layer.</h1>
@@ -118,67 +120,177 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="logo-strip" aria-label="Neatve product categories">
+      <section className="logo-strip" aria-label="Neatve product categories" data-reveal>
         {["AI Workflow", "Finance Operations", "Modern Learning", "Product Launch", "Commercial Clarity"].map((item) => (
           <span key={item}>{item}</span>
         ))}
       </section>
 
-      <section className="section-block video-showcase" aria-label="Animated Neatve product flow">
+      <section
+        className="section-block product-cinema"
+        aria-label="Animated Neatve product experiences"
+        data-reveal
+        data-motion-scene
+      >
         <div className="section-intro">
           <span className="section-number">00</span>
-          <span className="section-kicker">Live motion preview</span>
-          <h2>Short product-story animations without slowing the site down.</h2>
+          <span className="section-kicker">Products in motion</span>
+          <h2>See useful work move from open to done.</h2>
           <p>
-            These lightweight motion panels behave like short videos: they show
-            how Neatve moves visitors from brand confidence to product clarity
-            and then into a live destination.
+            Each scene mirrors a real product moment: an invoice becomes ready
+            for approval, a valuable prompt gets captured, and a learner sees
+            progress turn into confidence.
           </p>
         </div>
 
-        <div className="video-panel-grid">
-          <article className="video-card video-card-large" aria-label="Animated product handoff preview">
-            <div className="video-topbar">
-              <span />
-              <span />
-              <span />
+        <div className="cinema-grid">
+          <article className="cinema-card cinema-card-featured" aria-label="Animated invoice approval workflow">
+            <div className="scene-window-bar">
+              <div className="scene-window-dots" aria-hidden>
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="scene-window-title">Content Catalyst · Invoice review</span>
+              <span className="scene-live-badge">Live</span>
             </div>
-            <div className="video-stage">
-              <div className="video-product product-a">Brand signal</div>
-              <div className="video-product product-b">Product brief</div>
-              <div className="video-product product-c">Live app</div>
-              <div className="video-path path-a" />
-              <div className="video-path path-b" />
-              <div className="video-playhead" />
+            <div className="invoice-scene">
+              <div className="invoice-document">
+                <div className="invoice-brand-row">
+                  <span className="invoice-logo">N</span>
+                  <div>
+                    <strong>Northstar Studio</strong>
+                    <small>Invoice #1048</small>
+                  </div>
+                </div>
+                <div className="invoice-total">
+                  <small>Total due</small>
+                  <strong>€4,280.00</strong>
+                </div>
+                <div className="invoice-lines">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="invoice-scanline" aria-hidden />
+              </div>
+
+              <div className="extraction-panel">
+                <span className="scene-label">Extracted details</span>
+                <div className="extraction-row row-vendor">
+                  <span>Vendor</span>
+                  <strong>Northstar Studio</strong>
+                </div>
+                <div className="extraction-row row-amount">
+                  <span>Amount</span>
+                  <strong>€4,280.00</strong>
+                </div>
+                <div className="extraction-row row-date">
+                  <span>Due date</span>
+                  <strong>28 Jun</strong>
+                </div>
+                <div className="approval-button">
+                  <span className="approval-check">✓</span>
+                  Approved
+                </div>
+              </div>
+
+              <span className="scene-cursor invoice-cursor" aria-hidden />
             </div>
-            <p>Visitor journey: trust → fit → product access.</p>
+            <div className="cinema-caption">
+              <div>
+                <span>Operational finance</span>
+                <h3>From document to decision.</h3>
+              </div>
+              <p>Details surface, checks resolve, and approval lands in one calm flow.</p>
+            </div>
           </article>
 
-          <article className="video-card">
-            <div className="mini-dashboard">
-              <span className="mini-line line-one" />
-              <span className="mini-line line-two" />
-              <span className="mini-line line-three" />
-              <span className="mini-dot dot-one" />
-              <span className="mini-dot dot-two" />
+          <article className="cinema-card" aria-label="Animated prompt capture workflow">
+            <div className="scene-window-bar">
+              <div className="scene-window-dots" aria-hidden>
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="scene-window-title">PromptKick · Capture</span>
             </div>
-            <h3>Briefs stay readable</h3>
-            <p>Small animated signals guide attention without overwhelming the page.</p>
+            <div className="prompt-scene">
+              <div className="prompt-workspace">
+                <span className="scene-label">AI workspace</span>
+                <div className="prompt-message">
+                  Turn these research notes into a clear launch brief…
+                </div>
+                <div className="prompt-response">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+              <div className="capture-drawer">
+                <span className="capture-icon">↗</span>
+                <div>
+                  <strong>Save useful prompt</strong>
+                  <small>Launch research / Briefs</small>
+                </div>
+                <span className="saved-state">Saved</span>
+              </div>
+              <span className="scene-cursor prompt-cursor" aria-hidden />
+            </div>
+            <div className="cinema-caption compact">
+              <div>
+                <span>AI workflow</span>
+                <h3>Keep the work worth repeating.</h3>
+              </div>
+            </div>
           </article>
 
-          <article className="video-card">
-            <div className="mini-orbit">
-              <span />
-              <span />
-              <span />
+          <article className="cinema-card" aria-label="Animated learning progress workflow">
+            <div className="scene-window-bar">
+              <div className="scene-window-dots" aria-hidden>
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="scene-window-title">JuniorDev Lab · Lesson</span>
             </div>
-            <h3>Products feel connected</h3>
-            <p>The portfolio has movement, but every route still feels calm and deliberate.</p>
+            <div className="learning-scene">
+              <div className="lesson-sidebar">
+                <span className="lesson-step step-complete">✓</span>
+                <span className="lesson-rail" />
+                <span className="lesson-step step-active">2</span>
+                <span className="lesson-rail" />
+                <span className="lesson-step">3</span>
+              </div>
+              <div className="code-card">
+                <span className="scene-label">Challenge</span>
+                <div className="code-line code-line-one"><i>const</i> progress =</div>
+                <div className="code-line code-line-two">practice.map(build);</div>
+                <div className="test-result">
+                  <span>✓</span>
+                  All checks passed
+                </div>
+              </div>
+              <div className="progress-toast">
+                <span className="progress-ring">72%</span>
+                <div>
+                  <strong>Lesson complete</strong>
+                  <small>Your progress is saved</small>
+                </div>
+              </div>
+              <span className="scene-cursor learning-cursor" aria-hidden />
+            </div>
+            <div className="cinema-caption compact">
+              <div>
+                <span>Modern learning</span>
+                <h3>Make progress feel visible.</h3>
+              </div>
+            </div>
           </article>
         </div>
       </section>
 
-      <section id="features" className="section-block split-section">
+      <section id="features" className="section-block split-section" data-reveal>
         <div className="section-intro">
           <span className="section-number">01</span>
           <span className="section-kicker">Features</span>
@@ -200,7 +312,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="benefits" className="section-block benefits-section">
+      <section id="benefits" className="section-block benefits-section" data-reveal>
         <div className="section-head">
           <div>
             <span className="section-number">02</span>
@@ -224,7 +336,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="products" className="section-block products-showcase">
+      <section id="products" className="section-block products-showcase" data-reveal>
         <div className="section-intro centered">
           <span className="section-number">03</span>
           <span className="section-kicker">Products</span>
@@ -265,7 +377,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section-block why-section">
+      <section className="section-block why-section" data-reveal>
         <div className="why-panel">
           <span className="section-number">04</span>
           <span className="section-kicker">Why Neatve</span>
@@ -294,7 +406,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section-block faq-section">
+      <section className="section-block faq-section" data-reveal>
         <div className="section-intro">
           <span className="section-number">05</span>
           <span className="section-kicker">FAQ</span>
@@ -310,7 +422,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section-block cta-band">
+      <section className="section-block cta-band" data-reveal>
         <div>
           <span className="section-kicker">Get started</span>
           <h2>Ready to choose the product that matches your next move?</h2>
