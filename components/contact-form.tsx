@@ -81,7 +81,11 @@ export function ContactForm() {
   }
 
   return (
-    <form className="contact-form-card" onSubmit={handleSubmit}>
+    <form
+      className="contact-form-card"
+      onSubmit={handleSubmit}
+      autoComplete="off"
+    >
       <div className="contact-form-grid">
         <label className="contact-field">
           <span>Name</span>
@@ -91,7 +95,7 @@ export function ContactForm() {
             onChange={(event) =>
               setForm((current) => ({ ...current, name: event.target.value }))
             }
-            placeholder="Your name or studio"
+            autoComplete="off"
             minLength={2}
             maxLength={120}
             required
@@ -106,7 +110,7 @@ export function ContactForm() {
             onChange={(event) =>
               setForm((current) => ({ ...current, email: event.target.value }))
             }
-            placeholder="you@company.com"
+            autoComplete="off"
             maxLength={160}
             required
           />
