@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CountUpNumber } from "@/components/count-up-number";
 import { MotionObserver } from "@/components/motion-observer";
 import { SiteHeader } from "@/components/site-header";
+import { freeApis } from "@/lib/free-apis";
 import { homeFeatured } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -659,8 +660,8 @@ export default function HomePage() {
           </p>
         </div>
         <div className="developer-mini-console" aria-hidden>
-          <span>neatve apis add pokeapi open-meteo</span>
-          <strong>8 free API sources ready</strong>
+          <span>neatve apis list --free</span>
+          <strong>{freeApis.length} free/free-tier APIs ready</strong>
         </div>
         <Link className="button button-primary" href="/dev">
           Open developer guide

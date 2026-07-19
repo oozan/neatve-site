@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
+import { freeApis } from "@/lib/free-apis";
 
 export const metadata: Metadata = {
   title: "Developer Guide",
@@ -38,76 +39,6 @@ const cliSteps = [
     title: "Run",
     detail: "Launch the local surface and keep the generated docs beside your code.",
     command: "neatve dev",
-  },
-];
-
-const freeApis = [
-  {
-    name: "PokeAPI",
-    type: "Games and education",
-    auth: "No key",
-    endpoint: "https://pokeapi.co/api/v2/pokemon/pikachu",
-    bestFor: "Pokémon data, sprites, abilities, moves, and beginner-friendly demos.",
-    href: "https://pokeapi.co/docs/v2",
-  },
-  {
-    name: "Open-Meteo",
-    type: "Weather",
-    auth: "No key for public usage",
-    endpoint:
-      "https://api.open-meteo.com/v1/forecast?latitude=60.17&longitude=24.94&current=temperature_2m",
-    bestFor: "Forecasts, current weather, geocoding, and climate-backed prototypes.",
-    href: "https://open-meteo.com/en/docs",
-  },
-  {
-    name: "NASA Open APIs",
-    type: "Space data",
-    auth: "Free API key or DEMO_KEY",
-    endpoint: "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY",
-    bestFor: "Astronomy pictures, Mars rover photos, asteroid feeds, and space education.",
-    href: "https://api.nasa.gov/",
-  },
-  {
-    name: "Open Library",
-    type: "Books",
-    auth: "No key",
-    endpoint: "https://openlibrary.org/search.json?q=clean+code",
-    bestFor: "Book search, authors, covers, subjects, ISBN lookup, and reading tools.",
-    href: "https://openlibrary.org/developers/api",
-  },
-  {
-    name: "World Bank API",
-    type: "Public indicators",
-    auth: "No key",
-    endpoint:
-      "https://api.worldbank.org/v2/country/FI/indicator/SP.POP.TOTL?format=json",
-    bestFor: "Economic, population, country, and development indicator dashboards.",
-    href: "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information",
-  },
-  {
-    name: "USGS Earthquake API",
-    type: "Geoscience",
-    auth: "No key",
-    endpoint:
-      "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson",
-    bestFor: "Earthquake feeds, maps, safety monitors, and live geospatial demos.",
-    href: "https://earthquake.usgs.gov/fdsnws/event/1/",
-  },
-  {
-    name: "REST Countries",
-    type: "Country data",
-    auth: "Free public access",
-    endpoint: "https://restcountries.com/v3.1/name/finland",
-    bestFor: "Country profiles, flags, currencies, languages, and region filters.",
-    href: "https://restcountries.com/",
-  },
-  {
-    name: "GitHub REST API",
-    type: "Developer data",
-    auth: "No key for low-volume public data",
-    endpoint: "https://api.github.com/repos/vercel/next.js",
-    bestFor: "Repository metadata, issues, releases, contributors, and developer tooling.",
-    href: "https://docs.github.com/en/rest",
   },
 ];
 
@@ -161,7 +92,7 @@ $ neatve dev
 
 ✓ project shell created
 ✓ .env.example generated
-✓ typed connectors ready`}</code>
+✓ ${freeApis.length} free/free-tier APIs indexed`}</code>
           </pre>
         </div>
       </section>
@@ -194,7 +125,7 @@ $ neatve dev
           <div>
             <span className="section-number">02</span>
             <span className="section-kicker">Free API shelf</span>
-            <h2>Useful data sources developers can test today.</h2>
+            <h2>{freeApis.length} useful data sources developers can test today.</h2>
           </div>
           <p className="docs-note">
             Free APIs still have rate limits and terms. For production, verify
@@ -203,10 +134,12 @@ $ neatve dev
         </div>
 
         <div className="api-card-grid">
-          {freeApis.map((api) => (
+          {freeApis.map((api, index) => (
             <article key={api.name} className="api-card">
               <div className="api-card-top">
-                <span>{api.type}</span>
+                <span>
+                  {String(index + 1).padStart(2, "0")} · {api.type}
+                </span>
                 <strong>{api.auth}</strong>
               </div>
               <h3>{api.name}</h3>
