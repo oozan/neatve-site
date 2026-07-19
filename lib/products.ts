@@ -32,8 +32,7 @@ const promptKickFirefoxUrl =
   "https://addons.mozilla.org/en-US/firefox/addon/prompt-saver-pro/";
 const contentCatalystUrl =
   process.env.NEXT_PUBLIC_CONTENT_CATALYST_URL || "https://content.neatve.com";
-const juniorDevUrl =
-  process.env.NEXT_PUBLIC_JUNIOR_DEV_URL || "https://learn.neatve.com";
+const devLabUrl = process.env.NEXT_PUBLIC_DEV_LAB_URL || "https://learn.neatve.com";
 
 export const products: Product[] = [
   {
@@ -130,16 +129,16 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "junior-dev-lab",
-    name: "JuniorDev Lab",
+    slug: "dev-lab",
+    name: "Dev Lab",
     label: "A more elegant path into early-career software confidence",
     category: "Modern learning",
-    route: "/app/junior-dev-lab",
+    route: "/app/dev-lab",
     summary:
-      "JuniorDev Lab turns early-career preparation into a structured premium learning experience instead of a scattered content hunt.",
+      "Dev Lab turns career preparation into a structured premium learning experience instead of a scattered content hunt.",
     pitch:
-      "Lessons, checkpoints, interview drills, and a softer JuniorPath on-ramp are packaged as one focused product for ambitious early-career learners.",
-    audience: "Junior builders, self-taught learners, and career switchers",
+      "Lessons, checkpoints, interview drills, and a softer Dev Path on-ramp are packaged as one focused product for ambitious learners.",
+    audience: "Self-taught learners, career switchers, and developers building confidence",
     price: "Free preview with one-time full unlock",
     status: "Live at learn.neatve.com",
     accent: "var(--accent-rose)",
@@ -157,7 +156,7 @@ export const products: Product[] = [
     ],
     highlights: [
       "Structured tracks for core skills and opportunity-focused review",
-      "JuniorPath lowers the intimidation barrier for earlier learners",
+      "Dev Path lowers the intimidation barrier for earlier learners",
       "Mini challenges, lessons, and checkpoints stay inside one flow",
       "It behaves like a focused education product, not a static article pile",
     ],
@@ -168,12 +167,12 @@ export const products: Product[] = [
     ],
     launch: {
       label: "Open live app",
-      href: juniorDevUrl,
+      href: devLabUrl,
       note: "The live learning product now opens directly at learn.neatve.com.",
     },
     links: [
-      { label: "Neatve brief", href: "/app/junior-dev-lab" },
-      { label: "Open product", href: juniorDevUrl, external: true },
+      { label: "Neatve brief", href: "/app/dev-lab" },
+      { label: "Open product", href: devLabUrl, external: true },
     ],
   },
 ];

@@ -143,9 +143,9 @@ export default function HomePage() {
               </div>
             </div>
             <div className="product-node node-learning">
-              <span className="node-mark">J</span>
+              <span className="node-mark">D</span>
               <div>
-                <strong>JuniorDev Lab</strong>
+                <strong>Dev Lab</strong>
                 <small>Progress saved</small>
               </div>
             </div>
@@ -432,7 +432,7 @@ export default function HomePage() {
                 <span />
                 <span />
               </div>
-              <span className="scene-window-title">JuniorDev Lab · Lesson</span>
+              <span className="scene-window-title">Dev Lab · Lesson</span>
             </div>
             <div className="learning-scene">
               <div className="scene-ambient-glow" aria-hidden />

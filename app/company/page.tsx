@@ -35,7 +35,7 @@ export default function CompanyPage() {
         <h1>Neatve builds focused software with a calm commercial edge.</h1>
         <p className="lead">
           Neatve is a private software house behind PromptKick, Content
-          Catalyst, and JuniorDev Lab. The company works around a simple
+          Catalyst, and Dev Lab. The company works around a simple
           standard: useful products, precise positioning, and launch surfaces
           that make the software easier to trust.
         </p>
