@@ -3,6 +3,7 @@ import Link from "next/link";
 const footerLinks = [
   { href: "/company", label: "Company" },
   { href: "/app", label: "Products" },
+  { href: "https://dev.neatve.com", label: "Developer Guide", external: true },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
@@ -17,9 +18,15 @@ export function SiteFooter() {
       </div>
       <nav aria-label="Footer">
         {footerLinks.map((link) => (
-          <Link key={link.href} href={link.href}>
-            {link.label}
-          </Link>
+          link.external ? (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ) : (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          )
         ))}
       </nav>
     </footer>

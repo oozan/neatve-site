@@ -647,6 +647,25 @@ export default function HomePage() {
           Enter the collection
         </Link>
       </section>
+
+      <section className="section-block developer-guide-band" data-reveal>
+        <div>
+          <span className="section-kicker">Developer Guide</span>
+          <h2>Free APIs, CLI setup, and clean developer starting points.</h2>
+          <p>
+            Open the developer documentation for the Neatve CLI preview, API
+            connector ideas, and a curated shelf of free public data sources
+            developers can use in demos and product experiments.
+          </p>
+        </div>
+        <div className="developer-mini-console" aria-hidden>
+          <span>neatve apis add pokeapi open-meteo</span>
+          <strong>8 free API sources ready</strong>
+        </div>
+        <a className="button button-primary" href="https://dev.neatve.com">
+          Open dev.neatve.com
+        </a>
+      </section>
     </main>
   );
 }
