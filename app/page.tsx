@@ -662,9 +662,9 @@ export default function HomePage() {
           <span>neatve apis add pokeapi open-meteo</span>
           <strong>8 free API sources ready</strong>
         </div>
-        <a className="button button-primary" href="https://dev.neatve.com">
-          Open dev.neatve.com
-        </a>
+        <Link className="button button-primary" href="/dev">
+          Open developer guide
+        </Link>
       </section>
     </main>
   );

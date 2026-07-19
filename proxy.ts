@@ -8,7 +8,7 @@ export function proxy(request: NextRequest) {
     request.nextUrl.pathname === "/"
   ) {
     const url = request.nextUrl.clone();
-    url.pathname = "/developer-guide";
+    url.pathname = "/dev";
     return NextResponse.rewrite(url);
   }
 
