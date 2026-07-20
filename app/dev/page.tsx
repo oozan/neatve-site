@@ -5,7 +5,7 @@ import { freeApis } from "@/lib/free-apis";
 export const metadata: Metadata = {
   title: "Developer Guide",
   description:
-    "Explore a curated shelf of free APIs for developers and follow the Neatve CLI preview notes before the package is published.",
+    "Explore the Neatve CLI package source, publishing flow, and a curated shelf of free APIs for developers.",
   alternates: {
     canonical: "/dev",
   },
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "#cli", label: "CLI Preview" },
+  { href: "#cli", label: "CLI Package" },
   { href: "#apis", label: "Free APIs" },
   { href: "#recipes", label: "Recipes" },
   { href: "/contact", label: "Inquiries" },
@@ -21,24 +21,24 @@ const navLinks = [
 
 const cliSteps = [
   {
-    title: "Status",
-    detail: "The public npm package is not published yet, so do not run npm install for @neatve/cli today.",
-    command: "@neatve/cli is coming soon",
+    title: "Source ready",
+    detail: "The real @neatve/cli source now lives in packages/cli with a dependency-free Node binary and API catalog data.",
+    command: "cd packages/cli",
   },
   {
-    title: "Planned create",
-    detail: "When the CLI ships, it will scaffold product rooms with TypeScript defaults, env examples, and API-ready folders.",
-    command: "planned after npm publish",
+    title: "Dry run",
+    detail: "Check exactly what npm will publish before sending the package to the public registry.",
+    command: "npm pack --dry-run",
   },
   {
-    title: "Planned connect",
-    detail: "The future connector command will attach starter APIs and generate typed request helpers.",
-    command: "planned connector workflow",
+    title: "Publish",
+    detail: "Because this is a scoped public package, publish it with public access from the CLI package folder.",
+    command: "npm publish --access public",
   },
   {
-    title: "For now",
-    detail: "Use the API catalog below directly in your app while the CLI package is being prepared.",
-    command: "copy an endpoint and fetch it",
+    title: "Install",
+    detail: "After npm accepts the package, the global install command will work from any terminal.",
+    command: "npm install -g @neatve/cli",
   },
 ];
 
@@ -61,8 +61,8 @@ export default function DeveloperGuidePage() {
           <h1>Build faster with a cleaner developer shelf.</h1>
           <p className="lead">
             A practical developer shelf for exploring reliable free APIs today,
-            plus a transparent CLI preview note so nobody tries to install
-            a package before it is published.
+            plus the real CLI package flow so publishing and installing it
+            does not depend on mystery folders.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#cli">
@@ -74,24 +74,26 @@ export default function DeveloperGuidePage() {
           </div>
         </div>
 
-        <div className="developer-console" aria-label="Neatve CLI package status">
+        <div className="developer-console" aria-label="Neatve CLI package publishing flow">
           <div className="scene-window-bar">
             <div className="scene-window-dots" aria-hidden>
               <span />
               <span />
               <span />
             </div>
-            <span className="scene-window-title">neatve cli status</span>
-            <span className="scene-live-badge">Preview</span>
+            <span className="scene-window-title">neatve cli package</span>
+            <span className="scene-live-badge">Ready</span>
           </div>
           <pre className="docs-code">
             <code>{`Neatve CLI
 
-status: not published on npm yet
-use today: copy endpoints from this catalog
-next: publish package, then enable install docs
+source: packages/cli
+catalog: 100 APIs included
+check: npm --prefix packages/cli run check
+publish: cd packages/cli && npm publish --access public
+install after publish: npm install -g @neatve/cli
 
-✓ ${freeApis.length} free/free-tier APIs indexed`}</code>
+✓ package folder is real now`}</code>
           </pre>
         </div>
       </section>
@@ -99,12 +101,10 @@ next: publish package, then enable install docs
       <section id="cli" className="section-block docs-panel" data-reveal>
         <div className="section-intro">
           <span className="section-number">01</span>
-          <span className="section-kicker">CLI preview status</span>
-          <h2>No broken install commands before the package is live.</h2>
+          <span className="section-kicker">CLI package status</span>
+          <h2>A real package folder, a safe dry run, then the public publish.</h2>
           <p>
-            The Neatve CLI is planned, but @neatve/cli is not published on npm yet.
-            Until it is released, this page should be used as the API catalog
-            and implementation reference, not as an installable CLI guide.
+            The CLI source now exists in packages/cli. Run the dry pack check first, publish from that folder, then the global npm install command will work normally.
           </p>
         </div>
 

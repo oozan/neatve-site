@@ -6,7 +6,9 @@
     "dev": "next dev --port 3010",
     "build": "next build",
     "start": "next start --port 3010",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cli:check": "npm --prefix packages/cli run check",
+    "cli:pack": "npm --prefix packages/cli run pack:dry"
   },
   "dependencies": {
     "next": "^16.2.7",
