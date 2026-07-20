@@ -5,7 +5,7 @@ import { freeApis } from "@/lib/free-apis";
 export const metadata: Metadata = {
   title: "Developer Guide",
   description:
-    "Install the Neatve CLI preview, scaffold product experiments, and explore a curated shelf of free APIs for developers.",
+    "Explore a curated shelf of free APIs for developers and follow the Neatve CLI preview notes before the package is published.",
   alternates: {
     canonical: "/dev",
   },
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "#cli", label: "CLI" },
+  { href: "#cli", label: "CLI Preview" },
   { href: "#apis", label: "Free APIs" },
   { href: "#recipes", label: "Recipes" },
   { href: "/contact", label: "Inquiries" },
@@ -21,24 +21,24 @@ const navLinks = [
 
 const cliSteps = [
   {
-    title: "Install",
-    detail: "Add the Neatve CLI preview globally so every prototype starts with the same clean project shell.",
-    command: "npm install -g @neatve/cli",
+    title: "Status",
+    detail: "The public npm package is not published yet, so do not run npm install for @neatve/cli today.",
+    command: "@neatve/cli is coming soon",
   },
   {
-    title: "Create",
-    detail: "Scaffold a new product room with TypeScript defaults, env examples, and API-ready folders.",
-    command: "neatve init vendor-intake",
+    title: "Planned create",
+    detail: "When the CLI ships, it will scaffold product rooms with TypeScript defaults, env examples, and API-ready folders.",
+    command: "planned after npm publish",
   },
   {
-    title: "Connect",
-    detail: "Attach a starter API connector and generate a typed request helper.",
-    command: "neatve apis add open-meteo",
+    title: "Planned connect",
+    detail: "The future connector command will attach starter APIs and generate typed request helpers.",
+    command: "planned connector workflow",
   },
   {
-    title: "Run",
-    detail: "Launch the local surface and keep the generated docs beside your code.",
-    command: "neatve dev",
+    title: "For now",
+    detail: "Use the API catalog below directly in your app while the CLI package is being prepared.",
+    command: "copy an endpoint and fetch it",
   },
 ];
 
@@ -60,13 +60,13 @@ export default function DeveloperGuidePage() {
           <span className="eyebrow">neatve.com/dev</span>
           <h1>Build faster with a cleaner developer shelf.</h1>
           <p className="lead">
-            A practical guide for installing the Neatve CLI preview, starting
-            product experiments, and connecting reliable free APIs without
-            wasting a day hunting for clean data.
+            A practical developer shelf for exploring reliable free APIs today,
+            plus a transparent CLI preview note so nobody tries to install
+            a package before it is published.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#cli">
-              Install CLI
+              CLI status
             </a>
             <a className="button button-secondary" href="#apis">
               Browse APIs
@@ -74,24 +74,23 @@ export default function DeveloperGuidePage() {
           </div>
         </div>
 
-        <div className="developer-console" aria-label="Neatve CLI preview">
+        <div className="developer-console" aria-label="Neatve CLI package status">
           <div className="scene-window-bar">
             <div className="scene-window-dots" aria-hidden>
               <span />
               <span />
               <span />
             </div>
-            <span className="scene-window-title">neatve terminal</span>
+            <span className="scene-window-title">neatve cli status</span>
             <span className="scene-live-badge">Preview</span>
           </div>
           <pre className="docs-code">
-            <code>{`$ npm install -g @neatve/cli
-$ neatve init api-lab
-$ neatve apis add pokeapi open-meteo
-$ neatve dev
+            <code>{`Neatve CLI
 
-✓ project shell created
-✓ .env.example generated
+status: not published on npm yet
+use today: copy endpoints from this catalog
+next: publish package, then enable install docs
+
 ✓ ${freeApis.length} free/free-tier APIs indexed`}</code>
           </pre>
         </div>
@@ -100,12 +99,12 @@ $ neatve dev
       <section id="cli" className="section-block docs-panel" data-reveal>
         <div className="section-intro">
           <span className="section-number">01</span>
-          <span className="section-kicker">CLI quickstart</span>
-          <h2>One command path from idea to working prototype.</h2>
+          <span className="section-kicker">CLI preview status</span>
+          <h2>No broken install commands before the package is live.</h2>
           <p>
-            The CLI is documented as the public developer interface for Neatve.
-            Use it to create product rooms, attach API connectors, and keep
-            repeatable setup notes beside the code.
+            The Neatve CLI is planned, but @neatve/cli is not published on npm yet.
+            Until it is released, this page should be used as the API catalog
+            and implementation reference, not as an installable CLI guide.
           </p>
         </div>
 
