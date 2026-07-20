@@ -1,5 +1,5 @@
 {
-  "name": "@neatve/cli",
+  "name": "neatve",
   "version": "0.1.0",
   "description": "Neatve developer CLI for product setup and free API discovery.",
   "type": "module",
@@ -13,9 +13,6 @@
   ],
   "engines": {
     "node": ">=18"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "scripts": {
     "check": "node ./bin/neatve.js --help && node ./bin/neatve.js apis list --limit 3 && node ./bin/neatve.js apis search weather --limit 3 && node ./bin/neatve.js apis show PokeAPI",

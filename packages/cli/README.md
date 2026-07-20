@@ -1,4 +1,4 @@
-# @neatve/cli
+# neatve
 
 Developer command line toolkit for Neatve product setup and free API discovery.
 
@@ -8,15 +8,15 @@ Developer command line toolkit for Neatve product setup and free API discovery.
 cd packages/cli
 npm whoami
 npm pack --dry-run
-npm publish --access public
+npm publish
 ```
 
-The first public scoped publish must use `--access public`.
+This unscoped package publishes under your npm account without creating an npm organization.
 
 ## Install after publish
 
 ```bash
-npm install -g @neatve/cli
+npm install -g neatve
 neatve --help
 ```
 

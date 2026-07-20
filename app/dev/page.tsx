@@ -22,7 +22,7 @@ const navLinks = [
 const cliSteps = [
   {
     title: "Source ready",
-    detail: "The real @neatve/cli source now lives in packages/cli with a dependency-free Node binary and API catalog data.",
+    detail: "The real Neatve CLI source now lives in packages/cli with a dependency-free Node binary and API catalog data.",
     command: "cd packages/cli",
   },
   {
@@ -32,13 +32,13 @@ const cliSteps = [
   },
   {
     title: "Publish",
-    detail: "Because this is a scoped public package, publish it with public access from the CLI package folder.",
-    command: "npm publish --access public",
+    detail: "Because this is now unscoped, publish it directly from the CLI package folder without npm org setup.",
+    command: "npm publish",
   },
   {
     title: "Install",
     detail: "After npm accepts the package, the global install command will work from any terminal.",
-    command: "npm install -g @neatve/cli",
+    command: "npm install -g neatve",
   },
 ];
 
@@ -90,8 +90,8 @@ export default function DeveloperGuidePage() {
 source: packages/cli
 catalog: 100 APIs included
 check: npm --prefix packages/cli run check
-publish: cd packages/cli && npm publish --access public
-install after publish: npm install -g @neatve/cli
+publish: cd packages/cli && npm publish
+install after publish: npm install -g neatve
 
 ✓ package folder is real now`}</code>
           </pre>
@@ -104,7 +104,7 @@ install after publish: npm install -g @neatve/cli
           <span className="section-kicker">CLI package status</span>
           <h2>A real package folder, a safe dry run, then the public publish.</h2>
           <p>
-            The CLI source now exists in packages/cli. Run the dry pack check first, publish from that folder, then the global npm install command will work normally.
+            The CLI source exists in packages/cli and now uses the unscoped npm package name neatve. Run the dry pack check first, publish from that folder, then install globally with npm install -g neatve.
           </p>
         </div>
 

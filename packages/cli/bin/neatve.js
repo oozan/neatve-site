@@ -230,7 +230,7 @@ async function initProject(values) {
   const files = [
     {
       path: join(targetDirectory, 'neatve.config.json'),
-      content: `${JSON.stringify({ product: 'neatve-product', apiCatalog: 'free', createdBy: '@neatve/cli' }, null, 2)}\n`,
+      content: `${JSON.stringify({ product: 'neatve-product', apiCatalog: 'free', createdBy: 'neatve' }, null, 2)}\n`,
     },
     {
       path: join(targetDirectory, '.env.example'),
