@@ -654,9 +654,9 @@ export default function HomePage() {
           <span className="section-kicker">Developer Guide</span>
           <h2>Free APIs and clean developer starting points.</h2>
           <p>
-            Open the developer documentation for a curated shelf of free public
-            data sources developers can use in demos and product experiments.
-            The CLI notes are marked as preview until the npm package is live.
+            Open the developer documentation for the Neatve CLI, animated API
+            picker, live JSON fetching, and a curated shelf of free public data
+            sources developers can use in demos and product experiments.
           </p>
         </div>
         <div className="developer-mini-console" aria-hidden>
