@@ -814,4 +814,404 @@ export const freeApis: FreeApi[] = [
     bestFor: "Artwork search, museum collections, images, and culture experiences.",
     href: "https://api.artic.edu/docs/",
   },
+  {
+    "name": "Metropolitan Museum of Art",
+    "type": "Art and culture",
+    "auth": "No key",
+    "endpoint": "https://collectionapi.metmuseum.org/public/collection/v1/search?q=vangogh",
+    "bestFor": "Museum collection search, artwork object IDs, culture apps, and art discovery.",
+    "href": "https://metmuseum.github.io/"
+  },
+  {
+    "name": "Library of Congress JSON API",
+    "type": "Books and culture",
+    "auth": "No key",
+    "endpoint": "https://www.loc.gov/books/?fo=json&q=python",
+    "bestFor": "Library records, public collections, search interfaces, and culture datasets.",
+    "href": "https://www.loc.gov/apis/"
+  },
+  {
+    "name": "OpenAlex Works",
+    "type": "Research data",
+    "auth": "No key for basic usage",
+    "endpoint": "https://api.openalex.org/works?search=machine%20learning&per-page=1",
+    "bestFor": "Scholarly works, authors, institutions, citations, and research discovery tools.",
+    "href": "https://docs.openalex.org/"
+  },
+  {
+    "name": "Crossref Works",
+    "type": "Research data",
+    "auth": "No key",
+    "endpoint": "https://api.crossref.org/works?query=climate&rows=1",
+    "bestFor": "DOI metadata, academic search, journals, publishers, and citation workflows.",
+    "href": "https://api.crossref.org/swagger-ui/index.html"
+  },
+  {
+    "name": "Semantic Scholar Search",
+    "type": "Research data",
+    "auth": "No key for basic usage",
+    "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search?query=machine%20learning&limit=1&fields=title,authors,year",
+    "bestFor": "Paper search, author metadata, citation graphs, and research assistants.",
+    "href": "https://api.semanticscholar.org/api-docs/"
+  },
+  {
+    "name": "DOAJ Articles",
+    "type": "Research data",
+    "auth": "No key",
+    "endpoint": "https://doaj.org/api/search/articles/climate?page=1&pageSize=1",
+    "bestFor": "Open-access journal article search, academic catalogs, and content discovery.",
+    "href": "https://doaj.org/api/v3/docs"
+  },
+  {
+    "name": "PLOS Search",
+    "type": "Research data",
+    "auth": "No key",
+    "endpoint": "https://api.plos.org/search?q=title:DNA&rows=1&wt=json",
+    "bestFor": "PLOS articles, science search, metadata enrichment, and research demos.",
+    "href": "https://api.plos.org/"
+  },
+  {
+    "name": "PubChem PUG REST",
+    "type": "Science data",
+    "auth": "No key",
+    "endpoint": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin/JSON",
+    "bestFor": "Chemical compounds, substances, assays, identifiers, and science education.",
+    "href": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest"
+  },
+  {
+    "name": "ClinicalTrials.gov v2",
+    "type": "Health data",
+    "auth": "No key",
+    "endpoint": "https://clinicaltrials.gov/api/v2/studies?query.term=diabetes&pageSize=1",
+    "bestFor": "Clinical trial search, study metadata, health research, and medical dashboards.",
+    "href": "https://clinicaltrials.gov/data-api/about-api"
+  },
+  {
+    "name": "USGS Earthquake GeoJSON",
+    "type": "Earth data",
+    "auth": "No key",
+    "endpoint": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=5&orderby=time",
+    "bestFor": "Recent earthquakes, GeoJSON maps, seismic alerts, and geospatial demos.",
+    "href": "https://earthquake.usgs.gov/fdsnws/event/1/"
+  },
+  {
+    "name": "USGS Water Services",
+    "type": "Environment data",
+    "auth": "No key",
+    "endpoint": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060",
+    "bestFor": "Water levels, flow data, station telemetry, and environmental dashboards.",
+    "href": "https://waterservices.usgs.gov/"
+  },
+  {
+    "name": "NOAA Tides and Currents",
+    "type": "Ocean data",
+    "auth": "No key",
+    "endpoint": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=9414290&product=water_level&datum=MLLW&time_zone=gmt&units=metric&format=json",
+    "bestFor": "Tide gauges, water levels, marine data, and coastal monitoring tools.",
+    "href": "https://api.tidesandcurrents.noaa.gov/api/prod/"
+  },
+  {
+    "name": "SpaceX Latest Launch",
+    "type": "Space data",
+    "auth": "No key",
+    "endpoint": "https://api.spacexdata.com/v5/launches/latest",
+    "bestFor": "Launch data, rockets, missions, payloads, and space dashboards.",
+    "href": "https://github.com/r-spacex/SpaceX-API"
+  },
+  {
+    "name": "Launch Library Upcoming",
+    "type": "Space data",
+    "auth": "No key",
+    "endpoint": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=1",
+    "bestFor": "Upcoming launches, agencies, launch pads, and mission countdown products.",
+    "href": "https://thespacedevs.com/llapi"
+  },
+  {
+    "name": "CoinPaprika",
+    "type": "Crypto market data",
+    "auth": "No key",
+    "endpoint": "https://api.coinpaprika.com/v1/tickers/btc-bitcoin",
+    "bestFor": "Crypto tickers, market caps, exchange data, and price widgets.",
+    "href": "https://api.coinpaprika.com/"
+  },
+  {
+    "name": "OpenDota Heroes",
+    "type": "Gaming data",
+    "auth": "No key",
+    "endpoint": "https://api.opendota.com/api/heroes",
+    "bestFor": "Dota heroes, esports experiments, game analytics, and fan tools.",
+    "href": "https://docs.opendota.com/"
+  },
+  {
+    "name": "Chess.com Player Stats",
+    "type": "Gaming data",
+    "auth": "No key",
+    "endpoint": "https://api.chess.com/pub/player/hikaru/stats",
+    "bestFor": "Chess player stats, leaderboards, profile widgets, and game dashboards.",
+    "href": "https://www.chess.com/news/view/published-data-api"
+  },
+  {
+    "name": "Scryfall Cards",
+    "type": "Gaming data",
+    "auth": "No key",
+    "endpoint": "https://api.scryfall.com/cards/named?fuzzy=black%20lotus",
+    "bestFor": "Magic card search, deck tools, card images, and collection apps.",
+    "href": "https://scryfall.com/docs/api"
+  },
+  {
+    "name": "YGOProDeck Card API",
+    "type": "Gaming data",
+    "auth": "No key",
+    "endpoint": "https://db.ygoprodeck.com/api/v7/cardinfo.php?name=Dark%20Magician",
+    "bestFor": "Yu-Gi-Oh card data, archetypes, deck builders, and card search.",
+    "href": "https://ygoprodeck.com/api-guide/"
+  },
+  {
+    "name": "xkcd JSON",
+    "type": "Comics and media",
+    "auth": "No key",
+    "endpoint": "https://xkcd.com/info.0.json",
+    "bestFor": "Comic metadata, daily content widgets, and playful developer demos.",
+    "href": "https://xkcd.com/json.html"
+  },
+  {
+    "name": "iTunes Search",
+    "type": "Music and media",
+    "auth": "No key",
+    "endpoint": "https://itunes.apple.com/search?term=daft%20punk&entity=song&limit=1",
+    "bestFor": "Music, podcasts, apps, media search, previews, and catalog examples.",
+    "href": "https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/"
+  },
+  {
+    "name": "MusicBrainz Artist Search",
+    "type": "Music data",
+    "auth": "No key",
+    "endpoint": "https://musicbrainz.org/ws/2/artist/?query=artist:radiohead&fmt=json",
+    "bestFor": "Music metadata, artist lookup, releases, recordings, and catalog enrichment.",
+    "href": "https://musicbrainz.org/doc/MusicBrainz_API"
+  },
+  {
+    "name": "Open Brewery DB",
+    "type": "Food and places",
+    "auth": "No key",
+    "endpoint": "https://api.openbrewerydb.org/v1/breweries?by_city=san_diego&per_page=3",
+    "bestFor": "Brewery search, local discovery, maps, and place-based product demos.",
+    "href": "https://www.openbrewerydb.org/documentation"
+  },
+  {
+    "name": "TheMealDB",
+    "type": "Food data",
+    "auth": "No key for test key",
+    "endpoint": "https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata",
+    "bestFor": "Recipes, meal categories, ingredients, cooking apps, and food discovery.",
+    "href": "https://www.themealdb.com/api.php"
+  },
+  {
+    "name": "TheCocktailDB",
+    "type": "Food data",
+    "auth": "No key for test key",
+    "endpoint": "https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita",
+    "bestFor": "Cocktails, recipes, ingredients, menus, and nightlife demos.",
+    "href": "https://www.thecocktaildb.com/api.php"
+  },
+  {
+    "name": "Fake Store API",
+    "type": "Commerce demo data",
+    "auth": "No key",
+    "endpoint": "https://fakestoreapi.com/products?limit=5",
+    "bestFor": "Ecommerce mockups, product cards, carts, checkout demos, and UI testing.",
+    "href": "https://fakestoreapi.com/docs"
+  },
+  {
+    "name": "DummyJSON Products",
+    "type": "Commerce demo data",
+    "auth": "No key",
+    "endpoint": "https://dummyjson.com/products?limit=5",
+    "bestFor": "Products, carts, users, recipes, posts, and realistic prototype data.",
+    "href": "https://dummyjson.com/docs"
+  },
+  {
+    "name": "Platzi Fake Store",
+    "type": "Commerce demo data",
+    "auth": "No key",
+    "endpoint": "https://api.escuelajs.co/api/v1/products?offset=0&limit=5",
+    "bestFor": "Product grids, ecommerce prototypes, images, categories, and admin demos.",
+    "href": "https://fakeapi.platzi.com/"
+  },
+  {
+    "name": "Lorem Picsum List",
+    "type": "Image data",
+    "auth": "No key",
+    "endpoint": "https://picsum.photos/v2/list?page=1&limit=5",
+    "bestFor": "Placeholder images, galleries, cards, and visual prototyping.",
+    "href": "https://picsum.photos/"
+  },
+  {
+    "name": "WorldTimeAPI",
+    "type": "Time data",
+    "auth": "No key",
+    "endpoint": "https://worldtimeapi.org/api/timezone/Europe/Helsinki",
+    "bestFor": "Timezone data, current time, scheduling tools, and date-time experiments.",
+    "href": "https://worldtimeapi.org/"
+  },
+  {
+    "name": "ipify",
+    "type": "Network utility",
+    "auth": "No key",
+    "endpoint": "https://api.ipify.org?format=json",
+    "bestFor": "Public IP lookup, diagnostics, network widgets, and connectivity tests.",
+    "href": "https://www.ipify.org/"
+  },
+  {
+    "name": "ipwho.is",
+    "type": "Network utility",
+    "auth": "No key",
+    "endpoint": "https://ipwho.is/",
+    "bestFor": "IP geolocation, timezone hints, country lookup, and lightweight network demos.",
+    "href": "https://ipwhois.io/documentation"
+  },
+  {
+    "name": "Google DNS over HTTPS",
+    "type": "Network utility",
+    "auth": "No key",
+    "endpoint": "https://dns.google/resolve?name=neatve.com&type=A",
+    "bestFor": "DNS lookups, domain diagnostics, network teaching tools, and status panels.",
+    "href": "https://developers.google.com/speed/public-dns/docs/doh"
+  },
+  {
+    "name": "npm Downloads API",
+    "type": "Package data",
+    "auth": "No key",
+    "endpoint": "https://api.npmjs.org/downloads/point/last-week/react",
+    "bestFor": "npm package download charts, package popularity, and developer dashboards.",
+    "href": "https://github.com/npm/registry/blob/main/docs/download-counts.md"
+  },
+  {
+    "name": "npms.io Search",
+    "type": "Package data",
+    "auth": "No key",
+    "endpoint": "https://api.npms.io/v2/search?q=react&size=1",
+    "bestFor": "npm package search, scoring, discovery, and open-source tooling.",
+    "href": "https://api-docs.npms.io/"
+  },
+  {
+    "name": "Bundlephobia Size API",
+    "type": "Package data",
+    "auth": "No key",
+    "endpoint": "https://bundlephobia.com/api/size?package=react@latest",
+    "bestFor": "Bundle size checks, frontend performance tools, and dependency reviews.",
+    "href": "https://bundlephobia.com/api/size"
+  },
+  {
+    "name": "Shields.io npm Badge JSON",
+    "type": "Developer utility",
+    "auth": "No key",
+    "endpoint": "https://img.shields.io/npm/v/neatve.json",
+    "bestFor": "Badge metadata, version widgets, package status, and README tooling.",
+    "href": "https://shields.io/badges/npm-version"
+  },
+  {
+    "name": "Homebrew Formula API",
+    "type": "Package data",
+    "auth": "No key",
+    "endpoint": "https://formulae.brew.sh/api/formula/node.json",
+    "bestFor": "Homebrew package metadata, versions, analytics, and developer dashboards.",
+    "href": "https://formulae.brew.sh/docs/api/"
+  },
+  {
+    "name": "Repology Project API",
+    "type": "Package data",
+    "auth": "No key",
+    "endpoint": "https://repology.org/api/v1/project/python",
+    "bestFor": "Cross-distro package versions, release tracking, and dependency intelligence.",
+    "href": "https://repology.org/api"
+  },
+  {
+    "name": "Ecosyste.ms Package Lookup",
+    "type": "Package data",
+    "auth": "No key",
+    "endpoint": "https://packages.ecosyste.ms/api/v1/packages/lookup?ecosystem=npm&name=react",
+    "bestFor": "Package metadata across ecosystems, repositories, and dependency graphs.",
+    "href": "https://packages.ecosyste.ms/docs/index.html"
+  },
+  {
+    "name": "HNPWA News API",
+    "type": "News and communities",
+    "auth": "No key",
+    "endpoint": "https://api.hnpwa.com/v0/news/1.json",
+    "bestFor": "Hacker News-style feeds, story cards, discussion UIs, and reading apps.",
+    "href": "https://github.com/tastejs/hacker-news-pwas/blob/master/docs/api.md"
+  },
+  {
+    "name": "DEV Community Articles",
+    "type": "News and communities",
+    "auth": "No key",
+    "endpoint": "https://dev.to/api/articles?top=1",
+    "bestFor": "Developer articles, community content, blog discovery, and content feeds.",
+    "href": "https://developers.forem.com/api"
+  },
+  {
+    "name": "Bored API",
+    "type": "Lifestyle data",
+    "auth": "No key",
+    "endpoint": "https://bored.api.lewagon.com/api/activity",
+    "bestFor": "Activity ideas, playful apps, onboarding empty states, and random suggestions.",
+    "href": "https://bored.api.lewagon.com/"
+  },
+  {
+    "name": "Numbers API",
+    "type": "Trivia data",
+    "auth": "No key",
+    "endpoint": "http://numbersapi.com/42/trivia?json",
+    "bestFor": "Number facts, trivia widgets, education cards, and daily content snippets.",
+    "href": "http://numbersapi.com/"
+  },
+  {
+    "name": "Deck of Cards API",
+    "type": "Games and education",
+    "auth": "No key",
+    "endpoint": "https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=1",
+    "bestFor": "Card games, probability lessons, blackjack demos, and game prototypes.",
+    "href": "https://deckofcardsapi.com/"
+  },
+  {
+    "name": "University Domains API",
+    "type": "Education data",
+    "auth": "No key",
+    "endpoint": "http://universities.hipolabs.com/search?country=Finland",
+    "bestFor": "University search, domain data, education apps, and school directories.",
+    "href": "https://github.com/Hipo/university-domains-list-api"
+  },
+  {
+    "name": "Digitraffic Finland Rail",
+    "type": "Transport data",
+    "auth": "No key",
+    "endpoint": "https://rata.digitraffic.fi/api/v1/live-trains/station/HKI?departing_trains=5",
+    "bestFor": "Finnish train departures, live transport boards, and mobility dashboards.",
+    "href": "https://www.digitraffic.fi/en/railway-traffic/"
+  },
+  {
+    "name": "Transport for London Status",
+    "type": "Transport data",
+    "auth": "No key for basic usage",
+    "endpoint": "https://api.tfl.gov.uk/Line/Mode/tube/Status",
+    "bestFor": "Tube line status, London mobility apps, transit alerts, and dashboards.",
+    "href": "https://api.tfl.gov.uk/"
+  },
+  {
+    "name": "Citi Bike GBFS Status",
+    "type": "Transport data",
+    "auth": "No key",
+    "endpoint": "https://gbfs.citibikenyc.com/gbfs/en/station_status.json",
+    "bestFor": "Bike-share station status, mobility maps, availability widgets, and GBFS demos.",
+    "href": "https://github.com/MobilityData/gbfs"
+  },
+  {
+    "name": "OpenSky Network States",
+    "type": "Transport data",
+    "auth": "No key for public endpoint",
+    "endpoint": "https://opensky-network.org/api/states/all",
+    "bestFor": "Aircraft state vectors, live flight maps, aviation dashboards, and geospatial demos.",
+    "href": "https://openskynetwork.github.io/opensky-api/"
+  }
 ];

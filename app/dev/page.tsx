@@ -5,7 +5,7 @@ import { freeApis } from "@/lib/free-apis";
 export const metadata: Metadata = {
   title: "Developer Guide",
   description:
-    "Explore the Neatve CLI package source, publishing flow, and a curated shelf of free APIs for developers.",
+    "Install the Neatve CLI, pull live JSON from free APIs, and generate clean API packs for developer projects.",
   alternates: {
     canonical: "/dev",
   },
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "#cli", label: "CLI Package" },
+  { href: "#cli", label: "Install CLI" },
   { href: "#apis", label: "Free APIs" },
   { href: "#recipes", label: "Recipes" },
   { href: "/contact", label: "Inquiries" },
@@ -21,24 +21,24 @@ const navLinks = [
 
 const cliSteps = [
   {
-    title: "Source ready",
-    detail: "The real Neatve CLI source now lives in packages/cli with a dependency-free Node binary and API catalog data.",
-    command: "cd packages/cli",
-  },
-  {
-    title: "Dry run",
-    detail: "Check exactly what npm will publish before sending the package to the public registry.",
-    command: "npm pack --dry-run",
-  },
-  {
-    title: "Publish",
-    detail: "Because this is now unscoped, publish it directly from the CLI package folder without npm org setup.",
-    command: "npm publish",
-  },
-  {
-    title: "Install",
-    detail: "After npm accepts the package, the global install command will work from any terminal.",
+    title: "Install CLI",
+    detail: "Install the public Neatve CLI once, then use the neatve command from any project folder.",
     command: "npm install -g neatve",
+  },
+  {
+    title: "Interactive pack",
+    detail: "Run the installer and choose Enter for all APIs, a number, a range like 10-25, or a name like pokemon.",
+    command: "neatve install",
+  },
+  {
+    title: "Target one API",
+    detail: "Install only the matching API definition and optionally save a live JSON sample for the project.",
+    command: "neatve install pokemon --fetch",
+  },
+  {
+    title: "Fetch live JSON",
+    detail: "Use API shortcuts or the fetch command to retrieve real JSON directly in the terminal.",
+    command: "neatve pokemon",
   },
 ];
 
@@ -60,9 +60,8 @@ export default function DeveloperGuidePage() {
           <span className="eyebrow">neatve.com/dev</span>
           <h1>Build faster with a cleaner developer shelf.</h1>
           <p className="lead">
-            A practical developer shelf for exploring reliable free APIs today,
-            plus the real CLI package flow so publishing and installing it
-            does not depend on mystery folders.
+            A practical developer shelf for installing API packs, fetching real JSON,
+            and moving from idea to prototype without hunting through docs.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#cli">
@@ -74,26 +73,26 @@ export default function DeveloperGuidePage() {
           </div>
         </div>
 
-        <div className="developer-console" aria-label="Neatve CLI package publishing flow">
+        <div className="developer-console" aria-label="Neatve CLI install and API fetch flow">
           <div className="scene-window-bar">
             <div className="scene-window-dots" aria-hidden>
               <span />
               <span />
               <span />
             </div>
-            <span className="scene-window-title">neatve cli package</span>
+            <span className="scene-window-title">neatve cli devex</span>
             <span className="scene-live-badge">Ready</span>
           </div>
           <pre className="docs-code">
             <code>{`Neatve CLI
 
-source: packages/cli
-catalog: 100 APIs included
-check: npm --prefix packages/cli run check
-publish: cd packages/cli && npm publish
-install after publish: npm install -g neatve
+install: npm install -g neatve
+catalog: ${freeApis.length} APIs included
+interactive: neatve install
+pokemon only: neatve install pokemon --fetch
+live JSON: neatve pokemon
 
-✓ package folder is real now`}</code>
+✓ zero setup after npm install`}</code>
           </pre>
         </div>
       </section>
@@ -101,10 +100,10 @@ install after publish: npm install -g neatve
       <section id="cli" className="section-block docs-panel" data-reveal>
         <div className="section-intro">
           <span className="section-number">01</span>
-          <span className="section-kicker">CLI package status</span>
-          <h2>A real package folder, a safe dry run, then the public publish.</h2>
+          <span className="section-kicker">CLI install guide</span>
+          <h2>One install command, then choose exactly the API data you want.</h2>
           <p>
-            The CLI source exists in packages/cli and now uses the unscoped npm package name neatve. Run the dry pack check first, publish from that folder, then install globally with npm install -g neatve.
+            Install Neatve globally, then run neatve install. The prompt accepts Enter for the full catalog, a number for the first N APIs, a range like 10-25, or a name like pokemon. For live data, run neatve pokemon or neatve apis fetch weather.
           </p>
         </div>
 
