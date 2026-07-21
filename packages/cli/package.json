@@ -1,7 +1,7 @@
 {
   "name": "neatve",
-  "version": "0.2.0",
-  "description": "Neatve developer CLI for product setup and free API discovery.",
+  "version": "0.3.0",
+  "description": "Neatve developer CLI with guided API install menus, live JSON fetching, and free API discovery.",
   "type": "module",
   "bin": {
     "neatve": "./bin/neatve.js"
@@ -12,10 +12,10 @@
     "README.md"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=14"
   },
   "scripts": {
-    "check": "node ./bin/neatve.js --help && node ./bin/neatve.js apis list --limit 3 && node ./bin/neatve.js apis search weather --limit 3 && node ./bin/neatve.js apis show PokeAPI && node ./bin/neatve.js install pokemon --output /tmp/neatve-cli-check --force --yes",
+    "check": "node ./bin/neatve.js --help && node ./bin/neatve.js apis list --limit 3 && node ./bin/neatve.js apis search weather --limit 3 && node ./bin/neatve.js apis show PokeAPI && node ./bin/neatve.js install pokemon --output /tmp/neatve-cli-check --force --yes && printf \"1\\nn\\n\" | node ./bin/neatve.js install --menu --output /tmp/neatve-cli-menu-check --force",
     "pack:dry": "npm pack --dry-run",
     "check:live": "node ./bin/neatve.js apis fetch pokemon --save /tmp/neatve-pokemon.json"
   }

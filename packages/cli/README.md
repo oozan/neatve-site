@@ -1,6 +1,6 @@
 # neatve
 
-Developer command line toolkit for Neatve product setup, API pack generation, and live JSON discovery.
+Developer command line toolkit for Neatve product setup, animated API pack generation, and live JSON discovery. Works on Node 14+ for smoother installs.
 
 ## Install
 
@@ -15,14 +15,20 @@ neatve --help
 neatve install
 ```
 
-The installer asks what API data you want:
+The installer now opens a full terminal menu:
 
-- Press Enter to install the full catalog.
-- Type a number like `25` to install the first 25 APIs.
-- Type a range like `10-30` to install that catalog slice.
-- Type a name or topic like `pokemon`, `weather`, `finance`, or `books`.
+- `0` Select all APIs appears at the top.
+- Every API is listed with a number, category, and auth note.
+- Press Enter, type `0`, or type `all` to install the full catalog.
+- Type a menu number like `42` to install exactly API #42.
+- Type `#42` or `api:42` to install exactly API #42 from scripts.
+- Type `count:25` to install the first 25 APIs.
+- Type `10-30` to install a range.
+- Type a topic like `pokemon`, `weather`, `finance`, or `books` to search and install matching APIs.
 
-## Target one API
+## Animated Install
+
+During install, Neatve shows small terminal animations while it scans APIs, curates the selected pack, writes files, and fetches live JSON samples.
 
 ```bash
 neatve install pokemon --fetch
@@ -30,7 +36,7 @@ neatve install pokemon --fetch
 
 This writes API definitions plus a live JSON sample when the endpoint can be fetched without a private key.
 
-## Fetch live JSON
+## Fetch Live JSON
 
 ```bash
 neatve pokemon
@@ -38,7 +44,7 @@ neatve apis fetch weather
 neatve apis fetch pokemon --save pokemon.json
 ```
 
-## Browse the catalog
+## Browse The Catalog
 
 ```bash
 neatve apis list --limit 10
@@ -56,7 +62,7 @@ npm install -g neatve
 neatve install pokemon --fetch
 ```
 
-## Publish a new version
+## Publish A New Version
 
 ```bash
 cd packages/cli
@@ -65,10 +71,12 @@ npm pack --dry-run
 npm publish
 ```
 
-## What ships
+## What Ships
 
 - A dependency-free Node CLI.
 - A local catalog of 150 free or free-tier APIs.
+- Full terminal API picker with `0 Select all` at the top.
+- Animated install stages for scanning, curating, writing, and fetching.
 - Interactive project API-pack installation.
 - Live JSON fetching with `neatve apis fetch` and shortcuts like `neatve pokemon`.
 - A starter generator for product-room config and API helper files.

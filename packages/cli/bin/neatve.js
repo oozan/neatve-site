@@ -1,6 +1,9 @@
 #!/usr/bin/env node
+import { readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { createInterface } from 'node:readline/promises';
+import http from 'node:http';
+import https from 'node:https';
+import { createInterface } from 'node:readline';
 import { join, resolve } from 'node:path';
 
 const catalogPath = new URL('../data/free-apis.json', import.meta.url);
@@ -17,6 +20,8 @@ const colors = {
 
 const supportsColor = process.stdout.isTTY && !process.env.NO_COLOR;
 const defaultTimeoutMs = 12000;
+const cliVersion = '0.3.0';
+const isAnimated = process.stdout.isTTY && !process.env.CI && !process.env.NO_ANIMATION;
 
 function colorize(value, color) {
   if (!supportsColor) return value;
@@ -25,6 +30,63 @@ function colorize(value, color) {
 
 function print(value = '') {
   process.stdout.write(`${value}\n`);
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function animate(label, style = 'spark') {
+  const framesByStyle = {
+    spark: ['✦', '✧', '✶', '✧'],
+    scan: ['◜', '◠', '◝', '◞', '◡', '◟'],
+    write: ['▰▱▱', '▰▰▱', '▰▰▰'],
+    fetch: ['⬡', '⬢', '◆', '⬢'],
+  };
+
+  const frames = framesByStyle[style] ?? framesByStyle.spark;
+
+  if (!isAnimated) {
+    print(`${colorize('•', 'cyan')} ${label}`);
+    return;
+  }
+
+  for (let index = 0; index < frames.length * 2; index += 1) {
+    const frame = frames[index % frames.length];
+    process.stdout.write(`\r${colorize(frame, 'cyan')} ${label}`);
+    await sleep(70);
+  }
+
+  process.stdout.write(`\r${colorize('✓', 'green')} ${label}${' '.repeat(24)}\n`);
+}
+
+function printInstallBanner(apiCount) {
+  print('');
+  print(colorize('Neatve API installer', 'bold'));
+  print(`${colorize('0', 'green')}  Select all APIs (${apiCount})`);
+  print(colorize('────────────────────────────────────────', 'dim'));
+}
+
+function formatMenuApi(api, index) {
+  const number = String(index + 1).padStart(3, ' ');
+  const auth = api.auth === 'No key' ? colorize(api.auth, 'green') : api.auth;
+  return `${colorize(number, 'cyan')}  ${api.name} ${colorize(`· ${api.type}`, 'dim')} ${colorize(`· ${auth}`, 'dim')}`;
+}
+
+function printApiSelectionMenu(apis) {
+  printInstallBanner(apis.length);
+  apis.forEach((api, index) => print(formatMenuApi(api, index)));
+  print(colorize('────────────────────────────────────────', 'dim'));
+  print('Enter/0/all = all APIs · 42 = API #42 · #42 = API #42 · count:25 = first 25 · 10-30 = range · pokemon/weather = search');
+  print('');
+}
+
+function printInstallSummary(selection, outputDirectory, files) {
+  print('');
+  print(colorize('Neatve pack ready', 'bold'));
+  print(`${colorize('Selected:', 'cyan')} ${selection.label} (${selection.apis.length} API${selection.apis.length === 1 ? '' : 's'})`);
+  print(`${colorize('Output:', 'cyan')} ${outputDirectory}`);
+  files.forEach((file) => print(`  ${colorize('✓', 'green')} ${file.path}`));
 }
 
 function fail(message, code = 1) {
@@ -119,7 +181,7 @@ function printHelp() {
   print(`${colorize('Neatve CLI', 'bold')}
 
 Usage:
-  neatve install [all|number|range|api-name] [--fetch] [--output .] [--force]
+  neatve install [all|number|range|api-name] [--menu] [--fetch] [--output .] [--force]
   neatve init [directory] [--force]
   neatve apis list [--limit 20] [--type weather] [--json]
   neatve apis search <query> [--limit 10] [--json]
@@ -131,6 +193,7 @@ Usage:
 Examples:
   neatve install
   neatve install pokemon --fetch
+  neatve install count:25
   neatve install 10-25
   neatve apis fetch weather --save weather.json
   neatve pokemon
@@ -175,10 +238,24 @@ function findApi(apis, selector) {
     ?? null;
 }
 
-function selectApisForInstall(apis, selector) {
+function selectApisForInstall(apis, selector, options = {}) {
   const rawSelector = String(selector ?? '').trim();
-  if (!rawSelector || ['all', '*', '.'].includes(normalize(rawSelector))) {
+  const normalizedSelector = normalize(rawSelector);
+
+  if (!rawSelector || ['0', 'all', '*', '.'].includes(normalizedSelector)) {
     return { label: 'all', apis };
+  }
+
+  const countMatch = rawSelector.match(/^(?:count|first|top)\s*:?\s*(\d+)$/i);
+  if (countMatch) {
+    const count = Number.parseInt(countMatch[1], 10);
+    return { label: `first ${count}`, apis: apis.slice(0, Math.min(count, apis.length)) };
+  }
+
+  const exactNumberMatch = rawSelector.match(/^(?:#|api:)\s*(\d+)$/i);
+  if (exactNumberMatch) {
+    const index = Number.parseInt(exactNumberMatch[1], 10) - 1;
+    return { label: `API #${index + 1}`, apis: apis[index] ? [apis[index]] : [] };
   }
 
   const rangeMatch = rawSelector.match(/^(\d+)\s*(?:-|\.\.)\s*(\d+)$/);
@@ -194,20 +271,40 @@ function selectApisForInstall(apis, selector) {
   }
 
   if (/^\d+$/.test(rawSelector)) {
-    const count = Number.parseInt(rawSelector, 10);
-    return { label: `first ${count}`, apis: apis.slice(0, Math.min(count, apis.length)) };
+    const value = Number.parseInt(rawSelector, 10);
+
+    if (options.singleNumberSelectsOne) {
+      return { label: `API #${value}`, apis: apis[value - 1] ? [apis[value - 1]] : [] };
+    }
+
+    return { label: `first ${value}`, apis: apis.slice(0, Math.min(value, apis.length)) };
   }
 
   const matches = filterApis(apis, rawSelector);
   return { label: rawSelector, apis: matches };
 }
 
+function askQuestion(readlineInterface, question) {
+  return new Promise((resolve) => {
+    readlineInterface.question(question, (answer) => resolve(answer.trim()));
+  });
+}
+
 async function ask(question) {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
+
   try {
-    return (await rl.question(question)).trim();
+    return await askQuestion(rl, question);
   } finally {
     rl.close();
+  }
+}
+
+function readPipedAnswers() {
+  try {
+    return readFileSync(0, 'utf8').split(/\r?\n/).map((answer) => answer.trim());
+  } catch {
+    return [];
   }
 }
 
@@ -216,48 +313,70 @@ function endpointNeedsSecret(api) {
     && !/DEMO_KEY/i.test(api.endpoint);
 }
 
+async function requestText(urlString, timeoutMs = defaultTimeoutMs) {
+  return new Promise((resolve, reject) => {
+    const url = new URL(urlString);
+    const client = url.protocol === 'http:' ? http : https;
+    const request = client.request(
+      url,
+      {
+        method: 'GET',
+        timeout: timeoutMs,
+        headers: {
+          Accept: 'application/json, text/plain;q=0.9, */*;q=0.8',
+          'User-Agent': `neatve-cli/${cliVersion} (+https://www.neatve.com/dev)`,
+        },
+      },
+      (response) => {
+        const chunks = [];
+        response.setEncoding('utf8');
+        response.on('data', (chunk) => chunks.push(chunk));
+        response.on('end', () => {
+          resolve({
+            status: response.statusCode ?? 0,
+            ok: Boolean(response.statusCode && response.statusCode >= 200 && response.statusCode < 300),
+            contentType: response.headers['content-type'] ?? 'unknown',
+            text: chunks.join(''),
+          });
+        });
+      },
+    );
+
+    request.on('timeout', () => {
+      request.destroy(new Error(`Request timed out after ${timeoutMs}ms`));
+    });
+    request.on('error', reject);
+    request.end();
+  });
+}
+
 async function fetchApiJson(api, timeoutMs = defaultTimeoutMs) {
   if (endpointNeedsSecret(api)) {
     throw new Error(`${api.name} needs an API key before live fetch. Endpoint: ${api.endpoint}`);
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  const response = await requestText(api.endpoint, timeoutMs);
+
+  if (!response.ok) {
+    throw new Error(`${api.name} returned HTTP ${response.status}: ${response.text.slice(0, 180)}`);
+  }
 
   try {
-    const response = await fetch(api.endpoint, {
-      signal: controller.signal,
-      headers: {
-        Accept: 'application/json, text/plain;q=0.9, */*;q=0.8',
-        'User-Agent': 'neatve-cli/0.2.0 (+https://www.neatve.com/dev)',
-      },
-    });
-    const contentType = response.headers.get('content-type') ?? 'unknown';
-    const text = await response.text();
-
-    if (!response.ok) {
-      throw new Error(`${api.name} returned HTTP ${response.status}: ${text.slice(0, 180)}`);
-    }
-
-    try {
-      return {
-        api: api.name,
-        endpoint: api.endpoint,
-        status: response.status,
-        contentType,
-        data: JSON.parse(text),
-      };
-    } catch {
-      return {
-        api: api.name,
-        endpoint: api.endpoint,
-        status: response.status,
-        contentType,
-        data: text,
-      };
-    }
-  } finally {
-    clearTimeout(timeout);
+    return {
+      api: api.name,
+      endpoint: api.endpoint,
+      status: response.status,
+      contentType: response.contentType,
+      data: JSON.parse(response.text),
+    };
+  } catch {
+    return {
+      api: api.name,
+      endpoint: api.endpoint,
+      status: response.status,
+      contentType: response.contentType,
+      data: response.text,
+    };
   }
 }
 
@@ -343,25 +462,43 @@ async function installApis(values) {
   const outputDirectory = resolve(process.cwd(), String(flags.get('output') || flags.get('out') || '.'));
   const force = flags.has('force');
   let shouldFetch = flags.has('fetch');
+  const shouldShowMenu = flags.has('menu') || (!selector && process.stdin.isTTY && !flags.has('yes'));
 
-  if (!selector && process.stdin.isTTY && !flags.has('yes')) {
-    print(colorize('Neatve API installer', 'bold'));
-    print('Choose what to install: Enter = all, 25 = first 25, 10-30 = range, pokemon/weather = search.');
-    selector = await ask('API selection: ');
-    const fetchAnswer = await ask('Fetch live JSON samples too? (y/N): ');
-    shouldFetch = /^y(es)?$/i.test(fetchAnswer);
+  await animate(`Scanning ${apis.length} APIs`, 'scan');
+
+  if (shouldShowMenu) {
+    printApiSelectionMenu(apis);
+
+    if (process.stdin.isTTY) {
+      const rl = createInterface({ input: process.stdin, output: process.stdout });
+
+      try {
+        selector = await askQuestion(rl, 'Select API pack: ');
+        const fetchAnswer = await askQuestion(rl, 'Fetch live JSON samples too? (y/N): ');
+        shouldFetch = /^y(es)?$/i.test(fetchAnswer);
+      } finally {
+        rl.close();
+      }
+    } else {
+      const [selectionAnswer = '', fetchAnswer = ''] = readPipedAnswers();
+      selector = selectionAnswer;
+      shouldFetch = /^y(es)?$/i.test(fetchAnswer);
+      print(`Select API pack: ${selector || 'all'}`);
+      print(`Fetch live JSON samples too? (y/N): ${fetchAnswer || 'N'}`);
+    }
   }
 
-  const selection = selectApisForInstall(apis, selector);
+  const selection = selectApisForInstall(apis, selector, { singleNumberSelectsOne: shouldShowMenu });
   if (selection.apis.length === 0) {
     fail(`No APIs matched "${selector}". Try: neatve apis search ${selector || 'weather'}`);
   }
 
+  await animate(`Curating ${selection.apis.length} API${selection.apis.length === 1 ? '' : 's'}`, 'spark');
   await mkdir(join(outputDirectory, 'src/neatve'), { recursive: true });
 
   const manifest = {
     createdBy: 'neatve',
-    version: '0.2.0',
+    version: cliVersion,
     selected: selection.label,
     count: selection.apis.length,
     generatedAt: new Date().toISOString(),
@@ -387,12 +524,12 @@ async function installApis(values) {
     },
   ];
 
+  await animate('Writing project-ready API files', 'write');
   for (const file of files) {
     await writeIfAllowed(file.path, file.content, force);
   }
 
-  print(colorize(`Installed ${selection.apis.length} API definition${selection.apis.length === 1 ? '' : 's'} into ${outputDirectory}`, 'green'));
-  files.forEach((file) => print(`  ${file.path}`));
+  printInstallSummary(selection, outputDirectory, files);
 
   if (!shouldFetch) return;
 
@@ -407,11 +544,12 @@ async function installApis(values) {
   let savedCount = 0;
   for (const api of sampleApis) {
     try {
+      await animate(`Fetching ${api.name} JSON`, 'fetch');
       const result = await fetchApiJson(api, defaultTimeoutMs);
       const samplePath = join(samplesDirectory, `${slugify(api.name)}.json`);
       await writeFile(samplePath, `${JSON.stringify(result, null, 2)}\n`);
       savedCount += 1;
-      print(`  sample: ${samplePath}`);
+      print(`  ${colorize('sample', 'green')}: ${samplePath}`);
     } catch (error) {
       print(`${colorize('skip:', 'yellow')} ${api.name} (${error instanceof Error ? error.message : String(error)})`);
     }

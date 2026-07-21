@@ -5,7 +5,7 @@ import { freeApis } from "@/lib/free-apis";
 export const metadata: Metadata = {
   title: "Developer Guide",
   description:
-    "Install the Neatve CLI, pull live JSON from free APIs, and generate clean API packs for developer projects.",
+    "Install the Neatve CLI, use a guided terminal API picker, pull live JSON, and generate clean API packs for developer projects.",
   alternates: {
     canonical: "/dev",
   },
@@ -27,12 +27,12 @@ const cliSteps = [
   },
   {
     title: "Interactive pack",
-    detail: "Run the installer and choose Enter for all APIs, a number, a range like 10-25, or a name like pokemon.",
+    detail: "Run the animated installer, see every API listed, choose 0 for all, a number for one API, a range, or a name like pokemon.",
     command: "neatve install",
   },
   {
     title: "Target one API",
-    detail: "Install only the matching API definition and optionally save a live JSON sample for the project.",
+    detail: "Install one focused API pack and optionally save a live JSON sample for the project.",
     command: "neatve install pokemon --fetch",
   },
   {
@@ -60,8 +60,8 @@ export default function DeveloperGuidePage() {
           <span className="eyebrow">neatve.com/dev</span>
           <h1>Build faster with a cleaner developer shelf.</h1>
           <p className="lead">
-            A practical developer shelf for installing API packs, fetching real JSON,
-            and moving from idea to prototype without hunting through docs.
+            A practical developer shelf with an animated terminal picker, clean API packs,
+            live JSON fetches, and a fast path from idea to prototype.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#cli">
@@ -89,6 +89,7 @@ export default function DeveloperGuidePage() {
 install: npm install -g neatve
 catalog: ${freeApis.length} APIs included
 interactive: neatve install
+select all: 0 / Enter / all
 pokemon only: neatve install pokemon --fetch
 live JSON: neatve pokemon
 
@@ -101,9 +102,9 @@ live JSON: neatve pokemon
         <div className="section-intro">
           <span className="section-number">01</span>
           <span className="section-kicker">CLI install guide</span>
-          <h2>One install command, then choose exactly the API data you want.</h2>
+          <h2>One install command, then a full API picker with Select All at the top.</h2>
           <p>
-            Install Neatve globally, then run neatve install. The prompt accepts Enter for the full catalog, a number for the first N APIs, a range like 10-25, or a name like pokemon. For live data, run neatve pokemon or neatve apis fetch weather.
+            Install Neatve globally, then run neatve install. The terminal lists every API with 0 Select all at the top. Press Enter or 0 for the full catalog, type a number for one API, use count:25 for the first 25, use 10-25 for a range, or type pokemon/weather/finance to search. For live data, run neatve pokemon or neatve apis fetch weather.
           </p>
         </div>
 
