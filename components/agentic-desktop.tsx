@@ -240,6 +240,7 @@ function ProductRoom() {
             href={product.url}
             target="_blank"
             rel="noreferrer"
+            aria-label={`Open ${product.name} live product in a new tab`}
             aria-pressed={activeProduct.id === product.id}
             onClick={() => setActiveProductId(product.id)}
             onFocus={() => setActiveProductId(product.id)}
@@ -250,7 +251,7 @@ function ProductRoom() {
               <strong>{product.name}</strong>
               <small>{product.category}</small>
             </div>
-            <em>{product.status} ↗</em>
+            <em>Open live ↗</em>
           </a>
         ))}
       </div>
@@ -265,6 +266,7 @@ function ProductRoom() {
             <li key={detail}>{detail}</li>
           ))}
         </ul>
+        <small className="agentic-product-live-note">Click a product card to open the live app in a new tab. This preview stays here.</small>
       </article>
     </div>
   );
@@ -497,12 +499,16 @@ export function AgenticDesktop() {
   return (
     <section className="agentic-desktop" aria-label="Agentic desktop experience">
       <div className="agentic-desktop-menu">
-        <strong>Neatve Studio OS</strong>
-        <span>Everything opens inside the center room</span>
-        <kbd>choose a room</kbd>
-        <button className="agentic-normal-button" type="button" onClick={returnToNormalView}>
-          Normal view
-        </button>
+        <div className="agentic-menu-copy">
+          <strong>Neatve Studio OS</strong>
+          <span>Choose a room. The center window updates instantly; product cards open live apps in new tabs.</span>
+        </div>
+        <div className="agentic-menu-actions">
+          <kbd>desktop mode</kbd>
+          <button className="agentic-normal-button" type="button" onClick={returnToNormalView}>
+            Normal view
+          </button>
+        </div>
       </div>
 
       <div className="agentic-desktop-grid" aria-label="Desktop segment icons">

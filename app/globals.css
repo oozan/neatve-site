@@ -6614,6 +6614,63 @@ html[data-experience="agentic"] .agentic-desktop {
 }
 
 
+.agentic-menu-copy {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.agentic-menu-copy span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agentic-menu-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.agentic-product-live-note {
+  color: var(--agent-muted);
+  font-size: 0.74rem;
+  font-weight: 780;
+  line-height: 1.35;
+}
+
+@media (max-width: 1040px) and (min-width: 821px) {
+  .agentic-menu-copy span {
+    max-width: 52vw;
+  }
+}
+
+@media (max-width: 820px) {
+  .agentic-menu-copy,
+  .agentic-menu-actions {
+    width: 100%;
+  }
+
+  .agentic-menu-copy {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .agentic-menu-copy span {
+    white-space: normal;
+  }
+
+  .agentic-menu-actions {
+    justify-content: space-between;
+    margin-left: 0;
+  }
+}
+
+
 @media (max-height: 760px) and (min-width: 821px) {
   html[data-experience="agentic"] .agentic-desktop {
     max-height: calc(100vh - 20px);
