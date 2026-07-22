@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CookieBanner } from "@/components/cookie-banner";
 import { CountUpNumber } from "@/components/count-up-number";
 import { MotionObserver } from "@/components/motion-observer";
 import { SiteHeader } from "@/components/site-header";
@@ -78,6 +79,7 @@ export default function HomePage() {
   return (
     <main className="brand-shell">
       <MotionObserver />
+      <CookieBanner />
       <SiteHeader tag="Private software house" navLinks={navLinks} />
 
       <section className="saas-hero" data-reveal data-motion-scene>
