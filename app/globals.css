@@ -983,8 +983,8 @@ h3 {
 
 .dashboard-card-signal {
   position: relative;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 999px;
 }
 
@@ -1006,7 +1006,7 @@ h3 {
 }
 
 .dashboard-card-copy strong {
-  font-size: 0.76rem;
+  font-size: 0.82rem;
 }
 
 .dashboard-card-copy small,
@@ -1285,7 +1285,7 @@ h3 {
 }
 
 .invoice-upload-tray strong {
-  font-size: 0.66rem;
+  font-size: 0.72rem;
 }
 
 .invoice-upload-tray small {
@@ -3108,7 +3108,7 @@ h3 {
 
 .docs-sidebar nav {
   display: grid;
-  gap: 7px;
+  gap: 10px;
 }
 
 .docs-sidebar a {
@@ -6301,25 +6301,25 @@ html[data-experience="agentic"] .site-footer {
 
 
 html[data-experience="agentic"] .brand-shell {
-  width: min(1180px, calc(100% - 24px));
+  width: min(1480px, calc(100% - 32px));
 }
 
 html[data-experience="agentic"] .agentic-desktop {
-  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-columns: 108px minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 12px;
+  gap: 16px;
   min-height: 0;
-  max-height: calc(100vh - 36px);
-  margin: 8px 0 14px;
-  padding: 12px;
+  max-height: calc(100vh - 24px);
+  margin: 10px 0 12px;
+  padding: 16px;
   overflow: hidden;
   border-radius: 28px;
 }
 
 .agentic-desktop-menu {
-  min-height: 38px;
-  padding: 6px 10px;
-  gap: 8px;
+  min-height: 46px;
+  padding: 8px 12px;
+  gap: 10px;
 }
 
 .agentic-desktop-menu span {
@@ -6328,8 +6328,8 @@ html[data-experience="agentic"] .agentic-desktop {
 
 .agentic-desktop-menu kbd,
 .agentic-normal-button {
-  padding: 5px 9px;
-  font-size: 0.68rem;
+  padding: 7px 11px;
+  font-size: 0.72rem;
 }
 
 .agentic-desktop-grid {
@@ -6337,33 +6337,33 @@ html[data-experience="agentic"] .agentic-desktop {
 }
 
 .desktop-icon-button {
-  min-height: 58px;
-  gap: 3px;
+  min-height: 76px;
+  gap: 5px;
 }
 
 .desktop-icon-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  font-size: 0.95rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  font-size: 1.15rem;
 }
 
 .desktop-icon-button strong {
-  max-width: 80px;
-  padding: 2px 4px;
-  font-size: 0.62rem;
+  max-width: 104px;
+  padding: 3px 6px;
+  font-size: 0.72rem;
   line-height: 1.05;
 }
 
 .agentic-window {
   min-height: 0;
-  height: calc(100vh - 116px);
-  max-height: 590px;
+  height: calc(100vh - 128px);
+  max-height: 760px;
 }
 
 .agentic-window-bar {
-  min-height: 40px;
-  padding: 8px 12px;
+  min-height: 48px;
+  padding: 10px 14px;
 }
 
 .agentic-window-dots span {
@@ -6372,31 +6372,31 @@ html[data-experience="agentic"] .agentic-desktop {
 }
 
 .agentic-window-body {
-  grid-template-columns: minmax(0, 0.76fr) minmax(310px, 0.84fr);
-  gap: 16px;
-  height: calc(100% - 40px);
+  grid-template-columns: minmax(0, 0.82fr) minmax(340px, 0.86fr);
+  gap: 22px;
+  height: calc(100% - 48px);
   min-height: 0;
-  padding: 18px;
+  padding: 24px;
   overflow: hidden;
 }
 
 .agentic-eyebrow {
-  margin-bottom: 10px;
-  padding: 5px 9px;
-  font-size: 0.66rem;
+  margin-bottom: 12px;
+  padding: 7px 11px;
+  font-size: 0.72rem;
 }
 
 .agentic-window-copy h1 {
   max-width: 15ch;
-  font-size: clamp(2rem, 4vw, 4.15rem);
+  font-size: clamp(2.7rem, 5.25vw, 5.85rem);
   letter-spacing: -0.065em;
   line-height: 0.93;
 }
 
 .agentic-window-copy p {
   margin-top: 12px;
-  font-size: 0.9rem;
-  line-height: 1.42;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .agentic-action-row {
@@ -6406,9 +6406,9 @@ html[data-experience="agentic"] .agentic-desktop {
 
 .agentic-window-action,
 .agentic-status-pill {
-  min-height: 34px;
-  padding: 7px 10px;
-  font-size: 0.78rem;
+  min-height: 40px;
+  padding: 9px 12px;
+  font-size: 0.86rem;
 }
 
 .agentic-panel-stack {
@@ -6418,7 +6418,7 @@ html[data-experience="agentic"] .agentic-desktop {
 
 .agentic-middle-view {
   min-height: 0;
-  max-height: 292px;
+  max-height: 380px;
 }
 
 .agentic-product-board,
@@ -6441,14 +6441,14 @@ html[data-experience="agentic"] .agentic-desktop {
 }
 
 .agentic-product-card span {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   border-radius: 10px;
 }
 
 .agentic-product-card strong {
-  font-size: 0.88rem;
-  line-height: 1.05;
+  font-size: 0.98rem;
+  line-height: 1.08;
 }
 
 .agentic-product-card small,
@@ -6462,13 +6462,13 @@ html[data-experience="agentic"] .agentic-desktop {
 }
 
 .agentic-product-detail strong {
-  font-size: 1.08rem;
+  font-size: 1.22rem;
 }
 
 .agentic-product-detail p,
 .agentic-product-detail li {
-  font-size: 0.76rem;
-  line-height: 1.32;
+  font-size: 0.84rem;
+  line-height: 1.4;
 }
 
 .agentic-product-detail ul {
@@ -6491,7 +6491,7 @@ html[data-experience="agentic"] .agentic-desktop {
 }
 
 .agentic-pdf-frame {
-  height: clamp(220px, 32vh, 330px);
+  height: clamp(300px, 42vh, 460px);
   border-radius: 14px;
 }
 
@@ -6525,13 +6525,13 @@ html[data-experience="agentic"] .agentic-desktop {
 }
 
 .agentic-stat {
-  min-height: 52px;
+  min-height: 62px;
   padding: 8px;
   border-radius: 12px;
 }
 
 .agentic-stat strong {
-  font-size: 0.98rem;
+  font-size: 1.08rem;
 }
 
 .agentic-stat span {
@@ -6549,8 +6549,8 @@ html[data-experience="agentic"] .agentic-desktop {
 }
 
 .agentic-mini-panel strong {
-  font-size: 0.78rem;
-  line-height: 1.14;
+  font-size: 0.88rem;
+  line-height: 1.18;
 }
 
 .agentic-dock {
