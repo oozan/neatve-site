@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { CSSProperties, FormEvent } from "react";
 import { useMemo, useState } from "react";
 import { archiveDocuments } from "@/lib/archive";
@@ -213,6 +214,18 @@ function segmentStyle(accent: string) {
   return { "--segment-accent": accent } as CSSProperties;
 }
 
+function SegmentIcon({ segment, className }: { segment: DesktopSegment; className: string }) {
+  if (segment.id === "home") {
+    return (
+      <span className={`${className} agentic-logo-mark`}>
+        <Image src="/brand/neatve-mark.png" alt="Neatve" width={72} height={72} priority />
+      </span>
+    );
+  }
+
+  return <span className={className}>{segment.icon}</span>;
+}
+
 function ProductRoom() {
   const [activeProductId, setActiveProductId] = useState<(typeof productRooms)[number]["id"]>(productRooms[1].id);
   const activeProduct = productRooms.find((product) => product.id === activeProductId) ?? productRooms[1];
@@ -378,7 +391,7 @@ function InquiryRoom() {
           placeholder="Tell us the product context, rollout question, or partnership idea."
           minLength={12}
           maxLength={4000}
-          rows={5}
+          rows={4}
           required
         />
       </label>
@@ -462,7 +475,7 @@ function renderMiddleView(segment: DesktopSegment) {
 
   return (
     <div className="agentic-orbit-board" style={segmentStyle(segment.accent)}>
-      <span className="agentic-orbit-core">{segment.icon}</span>
+      <SegmentIcon segment={segment} className="agentic-orbit-core" />
       <i />
       <i />
       <i />
@@ -502,7 +515,7 @@ export function AgenticDesktop() {
             aria-pressed={activeSegment.id === segment.id}
             onClick={() => setActiveId(segment.id)}
           >
-            <span className="desktop-icon-mark">{segment.icon}</span>
+            <SegmentIcon segment={segment} className="desktop-icon-mark" />
             <strong>{segment.label}</strong>
           </button>
         ))}
