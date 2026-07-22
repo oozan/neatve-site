@@ -141,7 +141,7 @@ export const products: Product[] = [
     audience: "Self-taught learners, career switchers, and developers building confidence",
     price: "Free preview with one-time full unlock",
     status: "Live at learn.neatve.com",
-    accent: "var(--accent-rose)",
+    accent: "var(--accent-sky)",
     availability: [
       "Live at learn.neatve.com",
       "Free preview entry point",

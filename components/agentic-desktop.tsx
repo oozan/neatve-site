@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { useState } from "react";
+import { archiveDocuments } from "@/lib/archive";
 
 type DesktopSegment = {
   id: string;
@@ -23,7 +24,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "home",
     label: "Home",
     icon: "N",
-    accent: "#d9a0ad",
+    accent: "#d7b46a",
     eyebrow: "Studio layer",
     title: "Neatve is a product desktop, not a brochure.",
     body: "Agentic mode turns the company site into a working surface. Pick a desktop icon and the center window changes context without losing the Neatve layer.",
@@ -40,7 +41,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "products",
     label: "Products",
     icon: "▦",
-    accent: "#9fcbb8",
+    accent: "#8fbf9c",
     eyebrow: "Live apps",
     title: "Three focused products inside one calm system.",
     body: "PromptKick, Content Catalyst, and Dev Lab each get a desktop slot with a clear role, status, and route into the live environment.",
@@ -57,7 +58,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "method",
     label: "Method",
     icon: "↳",
-    accent: "#e4c78f",
+    accent: "#c8b36e",
     eyebrow: "Launch discipline",
     title: "Every product gets a brief before it asks for action.",
     body: "The method is simple: explain the work, show the trust signals, then hand the visitor into the live product when intent is clear.",
@@ -73,7 +74,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "benefits",
     label: "Benefits",
     icon: "★",
-    accent: "#a9c9d8",
+    accent: "#9bb7c9",
     eyebrow: "Why it matters",
     title: "More orientation, less friction, better decisions.",
     body: "Agentic mode makes the site feel like something you can operate. Normal mode stays polished and editorial. Both lead to the same products.",
@@ -89,7 +90,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "developer",
     label: "Dev Guide",
     icon: "⌘",
-    accent: "#b7a8df",
+    accent: "#a8b39a",
     eyebrow: "Developer shelf",
     title: "Install Neatve CLI and explore 150 APIs.",
     body: "The developer guide stays available as its own desktop icon because the CLI has become a meaningful part of the Neatve surface.",
@@ -103,10 +104,26 @@ const desktopSegments: DesktopSegment[] = [
     action: { label: "Open guide", href: "/dev" },
   },
   {
+    id: "future",
+    label: "2030 Brief",
+    icon: "30",
+    accent: "#b8c6a5",
+    eyebrow: "Agentic future",
+    title: "How to stay useful in the 2030 agentic world.",
+    body: "The useful worker of 2030 will not compete with agents by clicking faster. They will set direction, verify outputs, design workflows, and know when human taste matters.",
+    status: "Training room",
+    bullets: ["Write better briefs than prompts", "Verify agent work with evidence", "Design workflows, not tasks"],
+    stats: [
+      { label: "Skill", value: "Brief" },
+      { label: "Edge", value: "Taste" },
+      { label: "Habit", value: "Verify" },
+    ],
+  },
+  {
     id: "company",
     label: "Company",
     icon: "◎",
-    accent: "#c99cac",
+    accent: "#a7b879",
     eyebrow: "Private software house",
     title: "A company layer that compounds trust across launches.",
     body: "Neatve is structured so every product benefits from the same visual language, positioning, and route into action.",
@@ -123,7 +140,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "inquiries",
     label: "Inquiries",
     icon: "@",
-    accent: "#e8b28f",
+    accent: "#d1a45f",
     eyebrow: "Private line",
     title: "Open a direct path when the fit is clear.",
     body: "Questions, partnerships, product context, and rollout requests all flow through one inquiry surface.",
@@ -137,20 +154,21 @@ const desktopSegments: DesktopSegment[] = [
     action: { label: "Send inquiry", href: "/contact" },
   },
   {
-    id: "trash",
+    id: "archive",
     label: "Archive",
-    icon: "✕",
-    accent: "#b8b0aa",
-    eyebrow: "Quiet archive",
-    title: "The loud bits are deliberately archived.",
-    body: "No random app shelf, no loud SaaS clichés, no fake product concepts, and no third-party-cookie drama. Ursula keeps the mood calm.",
-    status: "Clutter quieted",
-    bullets: ["No concept-only pages", "No noisy stack flexing", "No third-party cookies"],
+    icon: "□",
+    accent: "#aeb6a3",
+    eyebrow: "Reading shelf",
+    title: "Archive useful references, not noise.",
+    body: "The archive keeps compact source material visitors can actually read. Start with the Domo data report, then connect it to product, analytics, and agentic workflow thinking.",
+    status: "1 PDF ready",
+    bullets: ["Readable PDF shelf", "Data behavior context", "Useful product background"],
     stats: [
-      { label: "Cookie drama", value: "0" },
-      { label: "Stack flex", value: "0" },
-      { label: "Clutter", value: "0" },
+      { label: "PDFs", value: "1" },
+      { label: "Pages", value: "7" },
+      { label: "Size", value: "1.7 MB" },
     ],
+    action: { label: "Open archive", href: "/archive" },
   },
 ];
 
@@ -202,6 +220,37 @@ function renderMiddleView(segment: DesktopSegment) {
         <span>ozan@neatve % neatve apis pick</span>
         <strong>150 free/free-tier APIs ready</strong>
         <span>→ pokemon · weather · finance · maps · public data</span>
+      </div>
+    );
+  }
+
+  if (segment.id === "future") {
+    return (
+      <div className="agentic-briefing-card">
+        <span>2030 agentic world</span>
+        <strong>Train for orchestration, judgment, and taste.</strong>
+        <div className="briefing-timeline">
+          <p><b>Now</b> Learn to brief agents with goals, constraints, examples, and acceptance checks.</p>
+          <p><b>Next</b> Build repeatable workflows where agents gather, draft, compare, and escalate.</p>
+          <p><b>2030</b> Your edge is deciding what should exist, what is trustworthy, and what feels premium.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (segment.id === "archive") {
+    const document = archiveDocuments[0];
+
+    return (
+      <div className="agentic-archive-card">
+        <span>Archive PDF</span>
+        <strong>{document.title}</strong>
+        <small>{document.description}</small>
+        <div>
+          <em>{document.pages}</em>
+          <em>{document.size}</em>
+        </div>
+        <Link href={document.href} target="_blank">Read PDF</Link>
       </div>
     );
   }
@@ -302,7 +351,7 @@ export function AgenticDesktop() {
       </div>
 
       <div className="agentic-dock" aria-label="Agentic mode dock">
-        {desktopSegments.slice(0, 7).map((segment) => (
+        {desktopSegments.slice(0, 8).map((segment) => (
           <button
             key={`dock-${segment.id}`}
             type="button"
