@@ -173,6 +173,7 @@ const productRooms = [
     category: "AI workflow",
     status: "Brief room",
     metric: "Ideas sharpened",
+    url: "https://addons.mozilla.org/en-US/firefox/addon/prompt-saver-pro/",
     summary: "Turn messy product ideas into clear launch briefs, positioning, and next-step prompts.",
     signal: "Idea → brief → execution",
     details: ["Offer spine", "Audience angle", "Launch copy"],
@@ -183,6 +184,7 @@ const productRooms = [
     category: "Finance ops",
     status: "Invoice engine",
     metric: "98% review confidence",
+    url: "https://content.neatve.com",
     summary: "Capture invoice streams, extract the important fields, and prepare approvals without making the user leave this room.",
     signal: "Upload → extract → approve",
     details: ["Vendor detection", "Amount checks", "Approval trail"],
@@ -193,6 +195,7 @@ const productRooms = [
     category: "Modern learning",
     status: "Learning path",
     metric: "CLI + APIs",
+    url: "https://learn.neatve.com",
     summary: "A focused developer path for installing Neatve CLI, exploring APIs, and building useful product rooms faster.",
     signal: "Install → explore → build",
     details: ["Neatve CLI", "150 APIs", "JSON examples"],
@@ -218,20 +221,24 @@ function ProductRoom() {
     <div className="agentic-product-board">
       <div className="agentic-product-selector" aria-label="Product rooms">
         {productRooms.map((product) => (
-          <button
+          <a
             key={product.id}
             className="agentic-product-card"
-            type="button"
+            href={product.url}
+            target="_blank"
+            rel="noreferrer"
             aria-pressed={activeProduct.id === product.id}
             onClick={() => setActiveProductId(product.id)}
+            onFocus={() => setActiveProductId(product.id)}
+            onMouseEnter={() => setActiveProductId(product.id)}
           >
             <span aria-hidden />
             <div>
               <strong>{product.name}</strong>
               <small>{product.category}</small>
             </div>
-            <em>{product.status}</em>
-          </button>
+            <em>{product.status} ↗</em>
+          </a>
         ))}
       </div>
 

@@ -5980,6 +5980,7 @@ html[data-experience="agentic"] .site-footer {
   text-align: left;
   appearance: none;
   cursor: pointer;
+  text-decoration: none;
   transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
 }
 
