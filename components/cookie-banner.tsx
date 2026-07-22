@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const storageKey = "neatve-cookie-banner-closed";
+const storageKey = "neatve-cookie-banner-closed-v2";
 
 export function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false);
@@ -38,12 +38,11 @@ export function CookieBanner() {
         </p>
       </div>
       <div className="cookie-banner-figure" aria-hidden>
-        <span className="cookie-figure-head" />
-        <span className="cookie-figure-body" />
-        <span className="cookie-figure-arm cookie-figure-arm-left" />
-        <span className="cookie-figure-arm cookie-figure-arm-right" />
-        <span className="cookie-figure-thumb cookie-figure-thumb-left" />
-        <span className="cookie-figure-thumb cookie-figure-thumb-right" />
+        <img
+          className="cookie-banner-person"
+          src="/brand/cookie-banner-person.png"
+          alt=""
+        />
       </div>
     </section>
   );
