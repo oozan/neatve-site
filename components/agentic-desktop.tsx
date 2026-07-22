@@ -23,8 +23,8 @@ const desktopSegments: DesktopSegment[] = [
     id: "home",
     label: "Home",
     icon: "N",
-    accent: "#ff7a1a",
-    eyebrow: "Operating system",
+    accent: "#d9a0ad",
+    eyebrow: "Studio layer",
     title: "Neatve is a product desktop, not a brochure.",
     body: "Agentic mode turns the company site into a working surface. Pick a desktop icon and the center window changes context without losing the Neatve layer.",
     status: "Live desktop",
@@ -40,7 +40,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "products",
     label: "Products",
     icon: "▦",
-    accent: "#49c536",
+    accent: "#9fcbb8",
     eyebrow: "Live apps",
     title: "Three focused products inside one calm system.",
     body: "PromptKick, Content Catalyst, and Dev Lab each get a desktop slot with a clear role, status, and route into the live environment.",
@@ -57,7 +57,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "method",
     label: "Method",
     icon: "↳",
-    accent: "#ffd65a",
+    accent: "#e4c78f",
     eyebrow: "Launch discipline",
     title: "Every product gets a brief before it asks for action.",
     body: "The method is simple: explain the work, show the trust signals, then hand the visitor into the live product when intent is clear.",
@@ -73,7 +73,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "benefits",
     label: "Benefits",
     icon: "★",
-    accent: "#7bd7c7",
+    accent: "#a9c9d8",
     eyebrow: "Why it matters",
     title: "More orientation, less friction, better decisions.",
     body: "Agentic mode makes the site feel like something you can operate. Normal mode stays polished and editorial. Both lead to the same products.",
@@ -89,7 +89,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "developer",
     label: "Dev Guide",
     icon: "⌘",
-    accent: "#7668ff",
+    accent: "#b7a8df",
     eyebrow: "Developer shelf",
     title: "Install Neatve CLI and explore 150 APIs.",
     body: "The developer guide stays available as its own desktop icon because the CLI has become a meaningful part of the Neatve surface.",
@@ -106,7 +106,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "company",
     label: "Company",
     icon: "◎",
-    accent: "#d86f8f",
+    accent: "#c99cac",
     eyebrow: "Private software house",
     title: "A company layer that compounds trust across launches.",
     body: "Neatve is structured so every product benefits from the same visual language, positioning, and route into action.",
@@ -123,7 +123,7 @@ const desktopSegments: DesktopSegment[] = [
     id: "inquiries",
     label: "Inquiries",
     icon: "@",
-    accent: "#ffb13d",
+    accent: "#e8b28f",
     eyebrow: "Private line",
     title: "Open a direct path when the fit is clear.",
     body: "Questions, partnerships, product context, and rollout requests all flow through one inquiry surface.",
@@ -138,13 +138,13 @@ const desktopSegments: DesktopSegment[] = [
   },
   {
     id: "trash",
-    label: "Trash",
-    icon: "⌫",
-    accent: "#111111",
-    eyebrow: "Rejected noise",
-    title: "Things Neatve intentionally leaves out.",
-    body: "No random app shelf, no loud SaaS clichés, no fake product concepts, and no third-party-cookie drama. Ursula can stay relaxed.",
-    status: "Noise removed",
+    label: "Archive",
+    icon: "✕",
+    accent: "#b8b0aa",
+    eyebrow: "Quiet archive",
+    title: "The loud bits are deliberately archived.",
+    body: "No random app shelf, no loud SaaS clichés, no fake product concepts, and no third-party-cookie drama. Ursula keeps the mood calm.",
+    status: "Clutter quieted",
     bullets: ["No concept-only pages", "No noisy stack flexing", "No third-party cookies"],
     stats: [
       { label: "Cookie drama", value: "0" },
@@ -234,9 +234,9 @@ export function AgenticDesktop() {
   return (
     <section className="agentic-desktop" aria-label="Agentic desktop experience">
       <div className="agentic-desktop-menu">
-        <strong>Neatve Agentic OS</strong>
-        <span>Interactive product desktop</span>
-        <kbd>click an icon</kbd>
+        <strong>Neatve Studio OS</strong>
+        <span>Elegant product desktop</span>
+        <kbd>choose a room</kbd>
       </div>
 
       <div className="agentic-desktop-grid" aria-label="Desktop segment icons">
