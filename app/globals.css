@@ -20,6 +20,23 @@
   --anchor-offset: 118px;
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050b08;
+  --surface: #0d1510;
+  --surface-soft: #142018;
+  --surface-green: #18371d;
+  --ink: #f7fff2;
+  --text: #e8f0e7;
+  --muted: #9aa89c;
+  --muted-strong: #d5dfd4;
+  --line: rgba(221, 255, 213, 0.13);
+  --line-strong: rgba(221, 255, 213, 0.23);
+  --shadow: 0 22px 64px rgba(0, 0, 0, 0.34);
+  --shadow-soft: 0 12px 34px rgba(0, 0, 0, 0.26);
+}
+
+
 * {
   box-sizing: border-box;
 }
@@ -39,6 +56,13 @@ body {
     radial-gradient(780px circle at 92% 8%, rgba(123, 215, 199, 0.2), transparent 50%),
     linear-gradient(180deg, #fbfdf8 0%, var(--bg) 42%, #eef4e8 100%);
   font-family: var(--font-sans), sans-serif;
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(760px circle at 8% 0%, rgba(73, 197, 54, 0.16), transparent 54%),
+    radial-gradient(720px circle at 94% 4%, rgba(123, 215, 199, 0.12), transparent 52%),
+    linear-gradient(180deg, #030604 0%, var(--bg) 48%, #020403 100%);
 }
 
 a {
@@ -269,6 +293,47 @@ code {
   background: var(--surface-soft);
   transform: translateY(-1px);
 }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 82px;
+  height: 40px;
+  padding: 4px 6px 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted-strong);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.theme-toggle i {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset -6px -5px 0 rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="dark"] .theme-toggle i {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 14px rgba(73, 197, 54, 0.32);
+}
+
 
 .saas-hero,
 .hero-frame,
@@ -4554,6 +4619,62 @@ h3 {
   }
 }
 
+
+html[data-theme="dark"] :is(.topbar-shell, .topbar, .cookie-banner, .saas-hero, .hero-frame, .product-hero, .legal-hero, .detail-card, .feature-card, .benefit-card, .product-card, .contact-intro-card, .contact-form-card, .contact-success-card, .contact-mini-card, .legal-note, .docs-panel, .api-card, .cli-step-card, .docs-sidebar, .installer-stage-card, .command-reference-card, .generated-file-card, .live-json-panel > div, .docs-table-row, .api-category-strip span, .recipe-list span, .site-footer) {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="dark"] :is(.saas-hero, .hero-frame, .product-hero, .legal-hero, .docs-panel, .developer-hero) {
+  background:
+    radial-gradient(520px circle at 86% 18%, rgba(73, 197, 54, 0.1), transparent 58%),
+    linear-gradient(135deg, rgba(13, 21, 16, 0.98), rgba(9, 16, 12, 0.96));
+}
+
+html[data-theme="dark"] :is(.topbar-shell, .site-footer) {
+  background: #050b08;
+}
+
+html[data-theme="dark"] :is(.button-secondary, .button-ghost, .contact-field input, .contact-field textarea, .api-card code, code) {
+  border-color: var(--line);
+  background: var(--surface-soft);
+  color: var(--muted-strong);
+}
+
+html[data-theme="dark"] :is(.button-primary, .developer-guide-band .button-primary) {
+  background: #f7fff2;
+  color: #08110d;
+}
+
+html[data-theme="dark"] :is(.dashboard-preview, .developer-console, .docs-code-light, .collection-device, .product-sidecard, .hub-preview, .developer-guide-band) {
+  border-color: rgba(221, 255, 213, 0.13);
+  background: linear-gradient(135deg, #07100c, #0b1811 54%, #030604);
+  color: #f7fff2;
+}
+
+html[data-theme="dark"] :is(.cookie-banner h2, .cookie-banner p, .brand-name, h1, h2, h3, .api-card a, .legal-note a, .site-footer a) {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .cookie-banner {
+  background: linear-gradient(135deg, rgba(13, 21, 16, 0.98), rgba(9, 15, 11, 0.98));
+  border-color: rgba(73, 197, 54, 0.34);
+}
+
+html[data-theme="dark"] .cookie-banner-close {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] :is(.brand-tag, .lead, .section-intro p, .product-card p, .feature-card p, .benefit-card p, .detail-card p, .docs-note, .site-footer span, .contact-form-note) {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .brand-mark {
+  background: #f7fff2;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -4626,6 +4747,12 @@ h3 {
     align-items: start;
     border-radius: 30px;
     flex-direction: column;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
   }
 
   .topnav {
@@ -4703,6 +4830,15 @@ h3 {
   .contact-form-grid,
   .contact-micro-grid {
     grid-template-columns: 1fr;
+  }
+
+  .topbar-actions {
+    align-items: flex-start;
+  }
+
+  .theme-toggle {
+    min-width: 76px;
+    height: 38px;
   }
 
   .dashboard-topline {

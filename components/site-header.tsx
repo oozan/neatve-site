@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type SiteHeaderLink = {
   href: string;
@@ -29,13 +30,16 @@ export function SiteHeader({ tag, navLinks }: SiteHeaderProps) {
           </div>
         </Link>
 
-        <nav className="topnav" aria-label="Primary">
-          {navLinks.map((link) => (
-            <Link key={`${link.href}-${link.label}`} href={link.href}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="topbar-actions">
+          <nav className="topnav" aria-label="Primary">
+            {navLinks.map((link) => (
+              <Link key={`${link.href}-${link.label}`} href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
     </div>
   );
