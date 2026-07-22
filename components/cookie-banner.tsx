@@ -1,18 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-const storageKey = "neatve-cookie-banner-closed-v2";
+import { useState } from "react";
 
 export function CookieBanner() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(window.localStorage.getItem(storageKey) !== "true");
-  }, []);
+  const [isVisible, setIsVisible] = useState(true);
 
   function closeBanner() {
-    window.localStorage.setItem(storageKey, "true");
     setIsVisible(false);
   }
 
