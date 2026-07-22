@@ -4685,6 +4685,156 @@ html[data-theme="dark"] .brand-mark {
   background: #f7fff2;
 }
 
+
+html[data-experience="agentic"] {
+  color-scheme: light;
+  --agent-paper: #f7f0db;
+  --agent-card: #fff8e7;
+  --agent-ink: #19130a;
+  --agent-muted: #695f4b;
+  --agent-line: #19130a;
+  --agent-orange: #ff7a1a;
+  --agent-yellow: #ffd65a;
+  --agent-green: #49c536;
+  --bg: var(--agent-paper);
+  --surface: var(--agent-card);
+  --surface-soft: #efe4c8;
+  --surface-green: #e7f3cf;
+  --ink: var(--agent-ink);
+  --text: var(--agent-ink);
+  --muted: var(--agent-muted);
+  --muted-strong: var(--agent-ink);
+  --line: rgba(25, 19, 10, 0.28);
+  --line-strong: var(--agent-line);
+  --shadow: 8px 8px 0 var(--agent-line);
+  --shadow-soft: 5px 5px 0 var(--agent-line);
+}
+
+html[data-experience="agentic"] body {
+  background:
+    linear-gradient(rgba(25, 19, 10, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 19, 10, 0.045) 1px, transparent 1px),
+    radial-gradient(520px circle at 12% 0%, rgba(255, 122, 26, 0.16), transparent 58%),
+    var(--agent-paper);
+  background-size: 26px 26px, 26px 26px, auto, auto;
+}
+
+html[data-experience="agentic"] .theme-toggle {
+  display: none;
+}
+
+.experience-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.experience-toggle button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-strong);
+  cursor: pointer;
+  padding: 8px 11px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.experience-toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+html[data-experience="agentic"] .experience-toggle {
+  border: 2px solid var(--agent-line);
+  background: #ffffff;
+  box-shadow: 3px 3px 0 var(--agent-line);
+}
+
+html[data-experience="agentic"] .experience-toggle button[aria-pressed="true"] {
+  background: var(--agent-orange);
+  color: var(--agent-ink);
+}
+
+html[data-experience="agentic"] :is(.topbar-shell, .topbar, .saas-hero, .hero-frame, .product-hero, .legal-hero, .section-block, .detail-card, .feature-card, .benefit-card, .product-card, .contact-intro-card, .contact-form-card, .contact-success-card, .contact-mini-card, .legal-note, .docs-panel, .api-card, .cli-step-card, .docs-sidebar, .installer-stage-card, .command-reference-card, .generated-file-card, .live-json-panel > div, .docs-table-row, .api-category-strip span, .recipe-list span, .site-footer) {
+  border: 2px solid var(--agent-line);
+  background: var(--agent-card);
+  color: var(--agent-ink);
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-experience="agentic"] :is(.topbar-shell, .site-footer) {
+  background: var(--agent-paper);
+  box-shadow: none;
+}
+
+html[data-experience="agentic"] :is(.saas-hero, .hero-frame, .product-hero, .legal-hero, .docs-panel, .developer-hero) {
+  background:
+    radial-gradient(360px circle at 88% 16%, rgba(255, 122, 26, 0.2), transparent 58%),
+    linear-gradient(135deg, #fff8e7, #f6ebcf);
+  box-shadow: var(--shadow);
+}
+
+html[data-experience="agentic"] :is(.button, .topnav a) {
+  border: 2px solid var(--agent-line);
+  background: #ffffff;
+  color: var(--agent-ink);
+  box-shadow: 3px 3px 0 var(--agent-line);
+}
+
+html[data-experience="agentic"] :is(.button-primary, .topnav a:hover) {
+  background: var(--agent-orange);
+  color: var(--agent-ink);
+}
+
+html[data-experience="agentic"] :is(.dashboard-preview, .developer-console, .docs-code-light, .collection-device, .product-sidecard, .hub-preview, .developer-guide-band) {
+  border: 2px solid var(--agent-line);
+  background: #19130a;
+  color: #fff8e7;
+  box-shadow: var(--shadow);
+}
+
+html[data-experience="agentic"] :is(.brand-mark, .dashboard-beacon, .section-number, .live-collection-pill i, .product-dot) {
+  border: 2px solid var(--agent-line);
+  background: var(--agent-green);
+}
+
+html[data-experience="agentic"] :is(h1, h2, h3, .brand-name, .api-card a, .legal-note a, .site-footer a) {
+  color: var(--agent-ink);
+}
+
+html[data-experience="agentic"] :is(.lead, .brand-tag, .section-intro p, .product-card p, .feature-card p, .benefit-card p, .detail-card p, .docs-note, .site-footer span, .contact-form-note) {
+  color: var(--agent-muted);
+}
+
+html[data-experience="agentic"] :is(code, .api-card code, .contact-field input, .contact-field textarea) {
+  border: 2px solid rgba(25, 19, 10, 0.32);
+  background: #fffdf6;
+  color: var(--agent-ink);
+}
+
+html[data-experience="agentic"] .cookie-banner {
+  border-color: rgba(73, 197, 54, 0.22);
+  border-right-color: rgba(73, 197, 54, 0.55);
+  border-bottom-color: rgba(73, 197, 54, 0.55);
+  background:
+    radial-gradient(260px circle at 88% 98%, rgba(73, 197, 54, 0.14), transparent 62%),
+    rgba(255, 255, 255, 0.98);
+  color: #050806;
+  box-shadow: 0 20px 58px rgba(8, 17, 13, 0.16);
+}
+
+html[data-experience="agentic"] .cookie-banner h2,
+html[data-experience="agentic"] .cookie-banner-close {
+  color: #050806;
+}
+
+html[data-experience="agentic"] .cookie-banner p {
+  color: #656b61;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

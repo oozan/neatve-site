@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ExperienceToggle } from "@/components/experience-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type SiteHeaderLink = {
@@ -38,6 +39,7 @@ export function SiteHeader({ tag, navLinks }: SiteHeaderProps) {
               </Link>
             ))}
           </nav>
+          <ExperienceToggle />
           <ThemeToggle />
         </div>
       </header>

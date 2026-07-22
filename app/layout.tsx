@@ -69,7 +69,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${display.variable} ${sans.variable}`}>
         <Script id="theme-init" strategy="beforeInteractive">
-          {`try{var t=localStorage.getItem('neatve-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){}`}
+          {`try{var t=localStorage.getItem('neatve-theme');var e=localStorage.getItem('neatve-experience');document.documentElement.dataset.theme=t==='dark'?'dark':'light';document.documentElement.dataset.experience=e==='agentic'?'agentic':'normal'}catch(err){}`}
         </Script>
         {children}
         <SiteFooter />
