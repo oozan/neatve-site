@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import { archiveDocuments } from "@/lib/archive";
@@ -16,7 +15,6 @@ type DesktopSegment = {
   status: string;
   bullets: string[];
   stats: { label: string; value: string }[];
-  action?: { label: string; href: string };
 };
 
 const desktopSegments: DesktopSegment[] = [
@@ -29,13 +27,12 @@ const desktopSegments: DesktopSegment[] = [
     title: "Neatve is a product desktop, not a brochure.",
     body: "Agentic mode turns the company site into a working surface. Pick a desktop icon and the center window changes context without losing the Neatve layer.",
     status: "Live desktop",
-    bullets: ["One house shell", "Live product routing", "Fast visual scanning"],
+    bullets: ["One house shell", "Live product rooms", "Fast visual scanning"],
     stats: [
       { label: "Products", value: "3" },
       { label: "Concept pages", value: "0" },
       { label: "House standard", value: "1" },
     ],
-    action: { label: "Open collection", href: "/app" },
   },
   {
     id: "products",
@@ -44,15 +41,14 @@ const desktopSegments: DesktopSegment[] = [
     accent: "#d3eafa",
     eyebrow: "Live apps",
     title: "Three focused products inside one calm system.",
-    body: "PromptKick, Content Catalyst, and Dev Lab each get a desktop slot with a clear role, status, and route into the live environment.",
-    status: "3 routes online",
+    body: "PromptKick, Content Catalyst, and Dev Lab each get a desktop slot with a clear role, status, and view inside this workspace.",
+    status: "3 rooms online",
     bullets: ["PromptKick · AI workflow", "Content Catalyst · Finance operations", "Dev Lab · Modern learning"],
     stats: [
       { label: "PromptKick", value: "AI" },
       { label: "Content", value: "Ops" },
       { label: "Dev Lab", value: "Learn" },
     ],
-    action: { label: "Browse products", href: "/app" },
   },
   {
     id: "method",
@@ -101,7 +97,6 @@ const desktopSegments: DesktopSegment[] = [
       { label: "APIs", value: "150" },
       { label: "Fetch", value: "JSON" },
     ],
-    action: { label: "Open guide", href: "/dev" },
   },
   {
     id: "future",
@@ -126,7 +121,7 @@ const desktopSegments: DesktopSegment[] = [
     accent: "#d6e8f5",
     eyebrow: "Private software house",
     title: "A company layer that compounds trust across launches.",
-    body: "Neatve is structured so every product benefits from the same visual language, positioning, and route into action.",
+    body: "Neatve is structured so every product benefits from the same visual language, positioning, and path into action.",
     status: "House layer",
     bullets: ["Shared standards", "Premium first impression", "Expandable product house"],
     stats: [
@@ -134,7 +129,6 @@ const desktopSegments: DesktopSegment[] = [
       { label: "Launches", value: "More" },
       { label: "Trust", value: "High" },
     ],
-    action: { label: "Company profile", href: "/company" },
   },
   {
     id: "inquiries",
@@ -149,9 +143,8 @@ const desktopSegments: DesktopSegment[] = [
     stats: [
       { label: "Reply", value: "Human" },
       { label: "Context", value: "Safe" },
-      { label: "Route", value: "Direct" },
+      { label: "Flow", value: "Direct" },
     ],
-    action: { label: "Send inquiry", href: "/contact" },
   },
   {
     id: "archive",
@@ -168,7 +161,6 @@ const desktopSegments: DesktopSegment[] = [
       { label: "Pages", value: "7" },
       { label: "Size", value: "1.7 MB" },
     ],
-    action: { label: "Open archive", href: "/archive" },
   },
 ];
 
@@ -238,6 +230,20 @@ function renderMiddleView(segment: DesktopSegment) {
     );
   }
 
+  if (segment.id === "company") {
+    return (
+      <div className="agentic-company-card">
+        <span>Company room</span>
+        <strong>Neatve is the trust layer around focused products.</strong>
+        <div className="company-room-grid">
+          <p><b>Standard</b> Every product gets clear positioning before visitors are asked to act.</p>
+          <p><b>Surface</b> The company layer keeps apps visually connected without making them feel generic.</p>
+          <p><b>Handoff</b> Visitors should understand the product, then move into the live environment only when ready.</p>
+        </div>
+      </div>
+    );
+  }
+
   if (segment.id === "archive") {
     const document = archiveDocuments[0];
 
@@ -250,7 +256,7 @@ function renderMiddleView(segment: DesktopSegment) {
           <em>{document.pages}</em>
           <em>{document.size}</em>
         </div>
-        <Link href={document.href} target="_blank">Read PDF</Link>
+        <span className="agentic-archive-note">Available inside the Archive room</span>
       </div>
     );
   }
@@ -280,12 +286,21 @@ export function AgenticDesktop() {
   const [activeId, setActiveId] = useState(desktopSegments[0].id);
   const activeSegment = desktopSegments.find((segment) => segment.id === activeId) ?? desktopSegments[0];
 
+  function returnToNormalView() {
+    document.documentElement.dataset.experience = "normal";
+    window.localStorage.setItem("neatve-experience", "normal");
+    window.dispatchEvent(new CustomEvent("neatve-experience-change", { detail: "normal" }));
+  }
+
   return (
     <section className="agentic-desktop" aria-label="Agentic desktop experience">
       <div className="agentic-desktop-menu">
         <strong>Neatve Studio OS</strong>
-        <span>Elegant product desktop</span>
+        <span>Everything opens inside the center room</span>
         <kbd>choose a room</kbd>
+        <button className="agentic-normal-button" type="button" onClick={returnToNormalView}>
+          Normal view
+        </button>
       </div>
 
       <div className="agentic-desktop-grid" aria-label="Desktop segment icons">
@@ -321,11 +336,7 @@ export function AgenticDesktop() {
             <h1>{activeSegment.title}</h1>
             <p>{activeSegment.body}</p>
             <div className="agentic-action-row">
-              {activeSegment.action ? (
-                <Link className="agentic-window-action" href={activeSegment.action.href}>
-                  {activeSegment.action.label}
-                </Link>
-              ) : null}
+              <span className="agentic-window-action">Loaded in this room</span>
               <span className="agentic-status-pill">{activeSegment.status}</span>
             </div>
           </div>
