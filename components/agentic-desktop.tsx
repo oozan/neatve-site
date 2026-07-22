@@ -1,7 +1,7 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { useState } from "react";
+import type { CSSProperties, FormEvent } from "react";
+import { useMemo, useState } from "react";
 import { archiveDocuments } from "@/lib/archive";
 
 type DesktopSegment = {
@@ -16,6 +16,8 @@ type DesktopSegment = {
   bullets: string[];
   stats: { label: string; value: string }[];
 };
+
+type InquiryState = "idle" | "submitting" | "success" | "error";
 
 const desktopSegments: DesktopSegment[] = [
   {
@@ -164,30 +166,229 @@ const desktopSegments: DesktopSegment[] = [
   },
 ];
 
+const productRooms = [
+  {
+    id: "promptkick",
+    name: "PromptKick",
+    category: "AI workflow",
+    status: "Brief room",
+    metric: "Ideas sharpened",
+    summary: "Turn messy product ideas into clear launch briefs, positioning, and next-step prompts.",
+    signal: "Idea → brief → execution",
+    details: ["Offer spine", "Audience angle", "Launch copy"],
+  },
+  {
+    id: "content-catalyst",
+    name: "Content Catalyst",
+    category: "Finance ops",
+    status: "Invoice engine",
+    metric: "98% review confidence",
+    summary: "Capture invoice streams, extract the important fields, and prepare approvals without making the user leave this room.",
+    signal: "Upload → extract → approve",
+    details: ["Vendor detection", "Amount checks", "Approval trail"],
+  },
+  {
+    id: "dev-lab",
+    name: "Dev Lab",
+    category: "Modern learning",
+    status: "Learning path",
+    metric: "CLI + APIs",
+    summary: "A focused developer path for installing Neatve CLI, exploring APIs, and building useful product rooms faster.",
+    signal: "Install → explore → build",
+    details: ["Neatve CLI", "150 APIs", "JSON examples"],
+  },
+] as const;
+
+const initialInquiryForm = {
+  name: "",
+  email: "",
+  message: "",
+  company: "",
+};
+
 function segmentStyle(accent: string) {
   return { "--segment-accent": accent } as CSSProperties;
 }
 
-function renderMiddleView(segment: DesktopSegment) {
-  if (segment.id === "products") {
-    return (
-      <div className="agentic-product-board">
-        {[
-          ["PromptKick", "AI workflow", "Briefs saved"],
-          ["Content Catalyst", "Finance ops", "Invoices cleared"],
-          ["Dev Lab", "Modern learning", "Progress visible"],
-        ].map(([name, category, status]) => (
-          <div key={name} className="agentic-product-card">
-            <span />
+function ProductRoom() {
+  const [activeProductId, setActiveProductId] = useState<(typeof productRooms)[number]["id"]>(productRooms[1].id);
+  const activeProduct = productRooms.find((product) => product.id === activeProductId) ?? productRooms[1];
+
+  return (
+    <div className="agentic-product-board">
+      <div className="agentic-product-selector" aria-label="Product rooms">
+        {productRooms.map((product) => (
+          <button
+            key={product.id}
+            className="agentic-product-card"
+            type="button"
+            aria-pressed={activeProduct.id === product.id}
+            onClick={() => setActiveProductId(product.id)}
+          >
+            <span aria-hidden />
             <div>
-              <strong>{name}</strong>
-              <small>{category}</small>
+              <strong>{product.name}</strong>
+              <small>{product.category}</small>
             </div>
-            <em>{status}</em>
-          </div>
+            <em>{product.status}</em>
+          </button>
         ))}
       </div>
+
+      <article className="agentic-product-detail" aria-live="polite">
+        <span>{activeProduct.metric}</span>
+        <strong>{activeProduct.name}</strong>
+        <p>{activeProduct.summary}</p>
+        <div className="agentic-product-signal">{activeProduct.signal}</div>
+        <ul>
+          {activeProduct.details.map((detail) => (
+            <li key={detail}>{detail}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  );
+}
+
+function ArchiveRoom() {
+  const document = archiveDocuments[0];
+
+  return (
+    <div className="agentic-archive-card">
+      <div className="agentic-archive-header">
+        <span>Archive PDF</span>
+        <strong>{document.title}</strong>
+        <small>{document.description}</small>
+        <div>
+          <em>{document.pages}</em>
+          <em>{document.size}</em>
+          <em>{document.source}</em>
+        </div>
+      </div>
+      <iframe
+        className="agentic-pdf-frame"
+        src={`${document.href}#toolbar=0&navpanes=0&view=FitH`}
+        title={`${document.title} PDF reader`}
+        loading="lazy"
+      />
+    </div>
+  );
+}
+
+function InquiryRoom() {
+  const [form, setForm] = useState(initialInquiryForm);
+  const [state, setState] = useState<InquiryState>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const submitLabel = useMemo(() => {
+    switch (state) {
+      case "submitting":
+        return "Sending inside room...";
+      case "success":
+        return "Inquiry sent";
+      default:
+        return "Send from this room";
+    }
+  }, [state]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setState("submitting");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const payload = (await response.json()) as { error?: string };
+
+      if (!response.ok) {
+        throw new Error(payload.error || "Could not send the inquiry.");
+      }
+
+      setState("success");
+      setForm(initialInquiryForm);
+    } catch (error) {
+      setState("error");
+      setErrorMessage(error instanceof Error ? error.message : "Could not send the inquiry right now.");
+    }
+  }
+
+  if (state === "success") {
+    return (
+      <div className="agentic-inquiry-success" role="status" aria-live="polite">
+        <span>Inquiry received</span>
+        <strong>Your message stayed inside the Agentic room and reached Neatve.</strong>
+        <p>A human reply can follow with product context, rollout direction, or partnership next steps.</p>
+        <button type="button" onClick={() => setState("idle")}>Send another inquiry</button>
+      </div>
     );
+  }
+
+  return (
+    <form className="agentic-inquiry-form" onSubmit={handleSubmit} autoComplete="off">
+      <div className="agentic-inquiry-grid">
+        <label>
+          <span>Name</span>
+          <input
+            type="text"
+            value={form.name}
+            onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
+            minLength={2}
+            maxLength={120}
+            required
+          />
+        </label>
+        <label>
+          <span>Email</span>
+          <input
+            type="email"
+            value={form.email}
+            onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
+            maxLength={160}
+            required
+          />
+        </label>
+      </div>
+
+      <label className="agentic-inquiry-honeypot" aria-hidden="true">
+        <span>Company</span>
+        <input
+          type="text"
+          tabIndex={-1}
+          value={form.company}
+          onChange={(event) => setForm((current) => ({ ...current, company: event.target.value }))}
+        />
+      </label>
+
+      <label>
+        <span>Message</span>
+        <textarea
+          value={form.message}
+          onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))}
+          placeholder="Tell us the product context, rollout question, or partnership idea."
+          minLength={12}
+          maxLength={4000}
+          rows={5}
+          required
+        />
+      </label>
+
+      <div className="agentic-inquiry-footer">
+        <small>No redirect. This submits privately from inside the modal.</small>
+        <button type="submit" disabled={state === "submitting"}>{submitLabel}</button>
+      </div>
+
+      {state === "error" ? <p className="agentic-inquiry-error" role="alert">{errorMessage}</p> : null}
+    </form>
+  );
+}
+
+function renderMiddleView(segment: DesktopSegment) {
+  if (segment.id === "products") {
+    return <ProductRoom />;
   }
 
   if (segment.id === "method") {
@@ -245,30 +446,11 @@ function renderMiddleView(segment: DesktopSegment) {
   }
 
   if (segment.id === "archive") {
-    const document = archiveDocuments[0];
-
-    return (
-      <div className="agentic-archive-card">
-        <span>Archive PDF</span>
-        <strong>{document.title}</strong>
-        <small>{document.description}</small>
-        <div>
-          <em>{document.pages}</em>
-          <em>{document.size}</em>
-        </div>
-        <span className="agentic-archive-note">Available inside the Archive room</span>
-      </div>
-    );
+    return <ArchiveRoom />;
   }
 
   if (segment.id === "inquiries") {
-    return (
-      <div className="agentic-inquiry-card">
-        <span>Private request</span>
-        <strong>Tell us what you want to build.</strong>
-        <small>Product context, partnerships, rollout questions, or anything that needs a human reply.</small>
-      </div>
-    );
+    return <InquiryRoom />;
   }
 
   return (
@@ -362,7 +544,7 @@ export function AgenticDesktop() {
       </div>
 
       <div className="agentic-dock" aria-label="Agentic mode dock">
-        {desktopSegments.slice(0, 8).map((segment) => (
+        {desktopSegments.map((segment) => (
           <button
             key={`dock-${segment.id}`}
             type="button"
