@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { AgenticDesktop } from "@/components/agentic-desktop";
 import { CookieBanner } from "@/components/cookie-banner";
 import { CountUpNumber } from "@/components/count-up-number";
 import { MotionObserver } from "@/components/motion-observer";
@@ -81,7 +82,9 @@ export default function HomePage() {
       <MotionObserver />
       <CookieBanner />
       <SiteHeader tag="Private software house" navLinks={navLinks} />
+      <AgenticDesktop />
 
+      <div className="normal-homepage">
       <section className="saas-hero" data-reveal data-motion-scene>
         <div className="hero-copy">
           <span className="eyebrow">Welcome to Neatve</span>
@@ -669,6 +672,7 @@ export default function HomePage() {
           Open developer guide
         </Link>
       </section>
+      </div>
     </main>
   );
 }
