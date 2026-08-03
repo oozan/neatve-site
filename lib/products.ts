@@ -175,55 +175,6 @@ export const products: Product[] = [
       { label: "Open product", href: devLabUrl, external: true },
     ],
   },
-  {
-    slug: "buildpass",
-    name: "BuildPass",
-    label: "The living compliance and renovation record for every building",
-    category: "Building operations",
-    route: "/buildpass",
-    summary:
-      "BuildPass turns certificates, inspections, warranties, obligations, invoices, and renovation costs into one calm building evidence workspace.",
-    pitch:
-      "Know what expires, what is missing, what the next renovation requires, and which source document proves the work is complete.",
-    audience:
-      "Housing companies, independent property managers, renovation partners, and building owners",
-    price: "Private beta from €99 per month",
-    status: "Interactive private beta",
-    accent: "var(--accent-cyan)",
-    availability: [
-      "Interactive workspace available at neatve.com/buildpass",
-      "Portfolio-level building readiness view",
-      "Obligation and evidence register",
-      "Local document intake preview",
-      "Downloadable evidence manifests",
-    ],
-    metrics: [
-      { label: "Product type", value: "Building OS" },
-      { label: "Core promise", value: "Evidence before deadlines" },
-      { label: "Entry point", value: "/buildpass" },
-    ],
-    highlights: [
-      "One address-level record instead of scattered folders and inboxes",
-      "Deadlines stay connected to the documents that prove compliance",
-      "Renovation budgets sit beside obligations and warranty evidence",
-      "Evidence packs make audits, board reviews, and property handoffs calmer",
-    ],
-    experience: [
-      "A focused portfolio view for long-lived physical assets",
-      "Clear next actions without becoming another general property platform",
-      "A private-beta path built around real building records",
-    ],
-    launch: {
-      label: "Open workspace",
-      href: "/buildpass",
-      note:
-        "The interactive BuildPass private-beta workspace is available directly inside Neatve.",
-    },
-    links: [
-      { label: "Open workspace", href: "/buildpass" },
-      { label: "Discuss a pilot", href: "/contact?product=buildpass" },
-    ],
-  },
 ];
 
 export const homeFeatured = products;

@@ -3,7 +3,6 @@ import Link from "next/link";
 const footerLinks = [
   { href: "/company", label: "Company" },
   { href: "/app", label: "Products" },
-  { href: "/buildpass", label: "BuildPass" },
   { href: "/dev", label: "Developer Guide" },
   { href: "/archive", label: "Archive" },
   { href: "/contact", label: "Contact" },

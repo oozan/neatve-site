@@ -22,8 +22,8 @@ const featureCards = [
   },
   {
     number: "02",
-    title: "Four active paths into useful software",
-    body: "AI workflow, operational finance, modern learning, and building compliance all stay connected through one premium company layer.",
+    title: "Three active paths into useful software",
+    body: "AI workflow, operational finance, and early-career learning all stay connected through one premium company layer.",
   },
   {
     number: "03",
@@ -38,7 +38,7 @@ const featureCards = [
 ];
 
 const benefitCards = [
-  { value: 4, label: "Product lines", text: "A focused portfolio instead of one crowded product." },
+  { value: 3, label: "Live product lines", text: "A focused portfolio instead of one crowded product." },
   { value: 0, label: "Concept-only pages", text: "Every featured product points toward a real software surface." },
   { value: 1, label: "Shared house standard", text: "One brand system compounds trust across launches." },
   { value: 24, suffix: "/7", label: "Self-guided access", text: "Visitors can explore, qualify, and enter products independently." },
@@ -66,7 +66,6 @@ const liveProductStates = [
   { event: "Prompt captured", time: "Now" },
   { event: "Invoice approved", time: "2m" },
   { event: "Lesson completed", time: "5m" },
-  { event: "Evidence prepared", time: "8m" },
 ];
 
 export default function HomePage() {
@@ -92,8 +91,8 @@ export default function HomePage() {
           <h1>Focused software products with one calm company layer.</h1>
           <p className="lead">
             Neatve builds and presents sharp software for AI workflow,
-            operational finance, modern learning, and building compliance. Each
-            product gets a clear brief, a trustworthy surface, and a direct path into the live
+            operational finance, and early-career learning. Each product gets a
+            clear brief, a trustworthy surface, and a direct path into the live
             experience.
           </p>
           <div className="hero-actions">
@@ -193,8 +192,6 @@ export default function HomePage() {
               <span>Invoice cleared</span>
               <b>→</b>
               <span>Lesson passed</span>
-              <b>→</b>
-              <span>Evidence ready</span>
             </div>
           </div>
         </div>
@@ -561,7 +558,7 @@ export default function HomePage() {
         <div className="section-intro centered">
           <span className="section-number">03</span>
           <span className="section-kicker">Products</span>
-          <h2>Four product routes. One coherent house.</h2>
+          <h2>Three product routes. One coherent house.</h2>
           <p>
             Browse the collection here, then continue into the live product
             environment when the use case matches the work in front of you.
