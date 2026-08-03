@@ -17,12 +17,21 @@ export const metadata: Metadata = {
       "A building compliance and renovation evidence workspace for property managers and housing companies.",
     url: "https://neatve.com/buildpass",
     type: "website",
+    images: [
+      {
+        url: "/buildpass/og.png",
+        width: 1200,
+        height: 630,
+        alt: "BuildPass building compliance workspace",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "BuildPass by Neatve",
     description:
       "Know what expires, what is missing, and what the next renovation requires.",
+    images: ["/buildpass/og.png"],
   },
 };
 

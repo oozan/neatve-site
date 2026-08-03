@@ -6,7 +6,7 @@ import { products } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Collection",
   description:
-    "Browse the Neatve product collection across AI workflow, operational finance, and modern learning.",
+    "Browse the Neatve product collection across AI workflow, operational finance, modern learning, and building operations.",
   alternates: {
     canonical: "/app",
   },
@@ -43,9 +43,9 @@ export default function AppHubPage() {
           </div>
         </div>
         <div className="hub-preview">
-          <span className="section-number">3</span>
-          <strong>Live product routes</strong>
-          <p>AI workflow, operational finance, and modern learning.</p>
+          <span className="section-number">4</span>
+          <strong>Focused product routes</strong>
+          <p>AI workflow, finance, learning, and building operations.</p>
         </div>
       </section>
 
@@ -81,17 +81,20 @@ export default function AppHubPage() {
               </div>
 
               <div className="card-actions">
-                <Link className="button button-primary" href={product.route}>
-                  Read product brief
-                </Link>
-                <a
-                  className="button button-secondary"
-                  href={product.launch.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {product.launch.label}
-                </a>
+                {product.route === product.launch.href ? (
+                  <Link className="button button-primary" href={product.route}>
+                    {product.launch.label}
+                  </Link>
+                ) : (
+                  <>
+                    <Link className="button button-primary" href={product.route}>
+                      Read product brief
+                    </Link>
+                    <a className="button button-secondary" href={product.launch.href} target="_blank" rel="noreferrer">
+                      {product.launch.label}
+                    </a>
+                  </>
+                )}
               </div>
             </article>
           ))}

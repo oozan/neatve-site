@@ -975,6 +975,10 @@ h3 {
   animation-delay: 1.4s;
 }
 
+.dashboard-card-4::after {
+  animation-delay: 2.1s;
+}
+
 .dashboard-card:hover {
   border-color: rgba(73, 197, 54, 0.32);
   background: rgba(255, 255, 255, 0.11);
@@ -2699,7 +2703,10 @@ h3 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.product-grid,
+.product-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .principle-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
