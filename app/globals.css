@@ -271,14 +271,38 @@ code {
 .mascot-piece {
   display: block;
   filter: drop-shadow(0 10px 22px rgba(139, 107, 255, 0.28));
+  cursor: default;
 }
 
 .mascot-piece-animated {
-  animation: mascotFloat 4.5s ease-in-out infinite;
+  animation: mascotFloat 4.6s cubic-bezier(0.45, 0.05, 0.3, 1) infinite;
+  transform-origin: 50% 85%;
+}
+
+.mascot-piece:hover {
+  animation: mascotWiggle 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mascot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotBlink 4.8s ease-in-out infinite;
+}
+
+.mascot-blush {
+  animation: mascotBlushPulse 4.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mascot-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotSmile 4.6s ease-in-out infinite;
 }
 
 .mascot-sparkle {
-  animation: mascotTwinkle 2.4s ease-in-out infinite;
+  animation: mascotTwinkle 2.2s ease-in-out infinite;
 }
 
 .mascot-sparkle-b {
@@ -288,7 +312,6 @@ code {
 .hero-mascot {
   display: block;
   margin-bottom: 14px;
-  pointer-events: none;
 }
 
 .header-mascot {
@@ -299,10 +322,61 @@ code {
 @keyframes mascotFloat {
   0%,
   100% {
-    transform: translateY(0) rotate(-2deg);
+    transform: translateY(0) rotate(-3deg) scale(1);
   }
   50% {
-    transform: translateY(-10px) rotate(2deg);
+    transform: translateY(-12px) rotate(3deg) scale(1.035);
+  }
+}
+
+@keyframes mascotWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-9deg) scale(1.08);
+  }
+  55% {
+    transform: rotate(7deg) scale(1.1);
+  }
+  80% {
+    transform: rotate(-3deg) scale(1.04);
+  }
+}
+
+@keyframes mascotBlink {
+  0%,
+  88%,
+  100% {
+    transform: scaleY(1);
+  }
+  92% {
+    transform: scaleY(0.1);
+  }
+  96% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes mascotSmile {
+  0%,
+  85%,
+  100% {
+    transform: scale(1);
+  }
+  92% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes mascotBlushPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.55;
   }
 }
 
@@ -320,6 +394,10 @@ code {
 
 @media (prefers-reduced-motion: reduce) {
   .mascot-piece-animated,
+  .mascot-piece:hover,
+  .mascot-eye,
+  .mascot-blush,
+  .mascot-mouth,
   .mascot-sparkle {
     animation: none;
   }

@@ -41,9 +41,12 @@ export function Mascot({ size = 64, className = "", animated = true }: MascotPro
 
       {/* face, offset toward the right half so it sits clear of the knob + bite */}
       <g>
-        <circle cx="70" cy="70" r="6.5" fill="#16122c" />
-        <circle cx="94" cy="70" r="6.5" fill="#16122c" />
+        <circle className="mascot-blush" cx="62" cy="83" r="5.5" fill="#ff7ec4" opacity="0.35" />
+        <circle className="mascot-blush" cx="102" cy="83" r="5.5" fill="#ff7ec4" opacity="0.35" />
+        <circle className="mascot-eye" cx="70" cy="70" r="6.5" fill="#16122c" />
+        <circle className="mascot-eye" cx="94" cy="70" r="6.5" fill="#16122c" />
         <path
+          className="mascot-mouth"
           d="M68 90c6 7 20 7 26 0"
           stroke="#16122c"
           strokeWidth="5.5"

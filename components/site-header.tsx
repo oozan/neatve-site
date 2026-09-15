@@ -30,7 +30,7 @@ export function SiteHeader({ tag, navLinks }: SiteHeaderProps) {
             <span className="brand-name">Neatve</span>
             <span className="brand-tag">{tag}</span>
           </div>
-          <Mascot size={26} className="header-mascot" />
+          <Mascot size={26} className="header-mascot" animated={false} />
         </Link>
 
         <div className="topbar-actions">
