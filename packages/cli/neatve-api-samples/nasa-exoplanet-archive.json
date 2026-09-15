@@ -1,0 +1,23 @@
+{
+  "api": "NASA Exoplanet Archive",
+  "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+top+5+pl_name+from+ps&format=json",
+  "status": 200,
+  "contentType": "application/json",
+  "data": [
+    {
+      "pl_name": "Kepler-467 b"
+    },
+    {
+      "pl_name": "GJ 676 A b"
+    },
+    {
+      "pl_name": "Kepler-161 c"
+    },
+    {
+      "pl_name": "HATS-24 b"
+    },
+    {
+      "pl_name": "Kepler-325 b"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "api": "Sunrise-Sunset",
+  "endpoint": "https://api.sunrise-sunset.org/json?lat=60.17&lng=24.94",
+  "status": 200,
+  "contentType": "application/json",
+  "data": {
+    "results": {
+      "sunrise": "1:32:05 AM",
+      "sunset": "7:21:17 PM",
+      "solar_noon": "10:26:41 AM",
+      "day_length": "17:49:12",
+      "civil_twilight_begin": "12:23:14 AM",
+      "civil_twilight_end": "8:30:08 PM",
+      "nautical_twilight_begin": "12:00:01 AM",
+      "nautical_twilight_end": "12:00:01 AM",
+      "astronomical_twilight_begin": "12:00:01 AM",
+      "astronomical_twilight_end": "12:00:01 AM"
+    },
+    "status": "OK",
+    "tzid": "UTC"
+  }
+}
