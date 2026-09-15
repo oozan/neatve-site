@@ -1,0 +1,59 @@
+type MascotProps = {
+  size?: number;
+  className?: string;
+  animated?: boolean;
+};
+
+/**
+ * "Piece" — Neatve's mascot. Built from the brand's puzzle-piece mark so it
+ * stays on-concept (products snapping together into one company layer),
+ * just given a face so the site reads as friendly / AI-native rather than
+ * purely corporate.
+ */
+export function Mascot({ size = 64, className = "", animated = true }: MascotProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 120 120"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`mascot-piece${animated ? " mascot-piece-animated" : ""} ${className}`.trim()}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="mascotGradient" x1="14" y1="8" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#8b6bff" />
+          <stop offset="55%" stopColor="#49c536" />
+          <stop offset="100%" stopColor="#ff7ec4" />
+        </linearGradient>
+        <mask id="mascotBite">
+          <rect x="0" y="0" width="120" height="120" fill="#ffffff" />
+          <circle cx="18" cy="58" r="15" fill="#000000" />
+        </mask>
+      </defs>
+
+      <g mask="url(#mascotBite)">
+        {/* knob on top */}
+        <rect x="46" y="6" width="28" height="34" rx="14" fill="url(#mascotGradient)" />
+        {/* main body */}
+        <rect x="14" y="30" width="92" height="82" rx="20" fill="url(#mascotGradient)" />
+      </g>
+
+      {/* face, offset toward the right half so it sits clear of the knob + bite */}
+      <g>
+        <circle cx="70" cy="70" r="6.5" fill="#16122c" />
+        <circle cx="94" cy="70" r="6.5" fill="#16122c" />
+        <path
+          d="M68 90c6 7 20 7 26 0"
+          stroke="#16122c"
+          strokeWidth="5.5"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </g>
+
+      <circle className="mascot-sparkle mascot-sparkle-a" cx="24" cy="18" r="3.2" fill="#ff9a6c" />
+      <circle className="mascot-sparkle mascot-sparkle-b" cx="108" cy="26" r="2.4" fill="#8b6bff" />
+    </svg>
+  );
+}

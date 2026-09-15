@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AgenticDesktop } from "@/components/agentic-desktop";
 import { CookieBanner } from "@/components/cookie-banner";
 import { CountUpNumber } from "@/components/count-up-number";
+import { Mascot } from "@/components/mascot";
 import { MotionObserver } from "@/components/motion-observer";
 import { SiteHeader } from "@/components/site-header";
 import { freeApis } from "@/lib/free-apis";
@@ -87,6 +88,7 @@ export default function HomePage() {
       <div className="normal-homepage">
       <section className="saas-hero" data-reveal data-motion-scene>
         <div className="hero-copy">
+          <Mascot size={56} className="hero-mascot" />
           <span className="eyebrow">Welcome to Neatve</span>
           <h1>Focused software products with one calm company layer.</h1>
           <p className="lead">

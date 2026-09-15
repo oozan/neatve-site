@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ExperienceToggle } from "@/components/experience-toggle";
+import { Mascot } from "@/components/mascot";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type SiteHeaderLink = {
@@ -29,6 +30,7 @@ export function SiteHeader({ tag, navLinks }: SiteHeaderProps) {
             <span className="brand-name">Neatve</span>
             <span className="brand-tag">{tag}</span>
           </div>
+          <Mascot size={26} className="header-mascot" />
         </Link>
 
         <div className="topbar-actions">

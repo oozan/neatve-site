@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Plus_Jakarta_Sans } from "next/font/google";
+import { Sora, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-const display = Bodoni_Moda({
+const display = Sora({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["500", "600", "700", "800"],
