@@ -1410,28 +1410,25 @@ h3 {
   gap: 16px;
 }
 
-/* Two streams of small mascots rising up like bubbles in the site's own
-   outer margins, beside the product-cinema section rather than inside its
-   card grid: one hugging the left edge of the page, one hugging the
-   right. Each bubble fades in at the bottom, floats up smiling, then
-   grows slightly and pops (a quick scale burst + fade) as it clears the
-   top corner. Ten of them drift up on staggered timing, five a side, so
-   several are always mid-rise. */
+/* Two streams of small mascots rising up like bubbles at the true edges of
+   the browser window, not just the margin next to the centered content
+   column (that margin can be razor-thin or nonexistent on a laptop-width
+   window, which hid them entirely). Each stream breaks out of the
+   centered .brand-shell with the standard full-bleed trick (100vw + a
+   -50vw margin pull) so it spans edge to edge, while staying vertically
+   anchored to this section via position:relative on .product-cinema.
+   Each bubble fades in at the bottom, floats up smiling, then grows
+   slightly and pops (a quick scale burst + fade) as it clears the top.
+   Ten of them drift up on staggered timing, five a side. */
 .cinema-bubbles {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 1px;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
   z-index: 5;
   pointer-events: none;
-}
-
-.cinema-bubbles-left {
-  left: 0;
-}
-
-.cinema-bubbles-right {
-  right: 0;
 }
 
 .cinema-bubble {
@@ -1441,11 +1438,11 @@ h3 {
 }
 
 .cinema-bubbles-left .cinema-bubble {
-  right: 0;
+  left: 0;
 }
 
 .cinema-bubbles-right .cinema-bubble {
-  left: 0;
+  right: 0;
 }
 
 .cinema-bubble .mascot-piece {
@@ -1453,16 +1450,16 @@ h3 {
   filter: drop-shadow(0 8px 14px rgba(11, 31, 22, 0.22));
 }
 
-.cinema-bubble-1 { margin-right: 8px; animation-duration: 8.6s; animation-delay: 0s; }
-.cinema-bubble-2 { margin-right: 32px; animation-duration: 7.2s; animation-delay: 1.4s; }
-.cinema-bubble-3 { margin-right: 54px; animation-duration: 9.4s; animation-delay: 2.6s; }
-.cinema-bubble-4 { margin-right: 20px; animation-duration: 6.8s; animation-delay: 4.1s; }
-.cinema-bubble-5 { margin-right: 44px; animation-duration: 10.2s; animation-delay: 5.5s; }
-.cinema-bubble-6 { margin-left: 8px; animation-duration: 7.8s; animation-delay: 0.7s; }
-.cinema-bubble-7 { margin-left: 32px; animation-duration: 9s; animation-delay: 3.2s; }
-.cinema-bubble-8 { margin-left: 54px; animation-duration: 6.4s; animation-delay: 1.9s; }
-.cinema-bubble-9 { margin-left: 20px; animation-duration: 8.2s; animation-delay: 6.3s; }
-.cinema-bubble-10 { margin-left: 44px; animation-duration: 11s; animation-delay: 4.8s; }
+.cinema-bubble-1 { margin-left: 6px; animation-duration: 8.6s; animation-delay: 0s; }
+.cinema-bubble-2 { margin-left: 34px; animation-duration: 7.2s; animation-delay: 1.4s; }
+.cinema-bubble-3 { margin-left: 58px; animation-duration: 9.4s; animation-delay: 2.6s; }
+.cinema-bubble-4 { margin-left: 20px; animation-duration: 6.8s; animation-delay: 4.1s; }
+.cinema-bubble-5 { margin-left: 46px; animation-duration: 10.2s; animation-delay: 5.5s; }
+.cinema-bubble-6 { margin-right: 6px; animation-duration: 7.8s; animation-delay: 0.7s; }
+.cinema-bubble-7 { margin-right: 34px; animation-duration: 9s; animation-delay: 3.2s; }
+.cinema-bubble-8 { margin-right: 58px; animation-duration: 6.4s; animation-delay: 1.9s; }
+.cinema-bubble-9 { margin-right: 20px; animation-duration: 8.2s; animation-delay: 6.3s; }
+.cinema-bubble-10 { margin-right: 46px; animation-duration: 11s; animation-delay: 4.8s; }
 
 @keyframes bubbleRise {
   0% { opacity: 0; transform: translateY(0) scale(0.6); }
