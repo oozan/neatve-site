@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Mascot } from "@/components/mascot";
 import { SiteHeader } from "@/components/site-header";
 import { products } from "@/lib/products";
 
@@ -47,6 +48,10 @@ export default function AppHubPage() {
           <strong>Live product routes</strong>
           <p>AI workflow, operational finance, and modern learning.</p>
         </div>
+
+        <span className="hub-hero-mascot" aria-hidden>
+          <Mascot size={150} anime />
+        </span>
       </section>
 
       <section id="collection" className="section-block">
