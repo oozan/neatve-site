@@ -135,7 +135,9 @@ export default function HomePage() {
               <small>Neatve</small>
               <em className="core-sparkle core-sparkle-a" />
               <em className="core-sparkle core-sparkle-b" />
-              <em className="core-wave" role="img" aria-label="waving hand">👋</em>
+              <span className="core-wave-mascot">
+                <Mascot size={38} wave />
+              </span>
             </div>
 
             <div className="product-node node-prompt">

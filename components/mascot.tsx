@@ -2,6 +2,8 @@ type MascotProps = {
   size?: number;
   className?: string;
   animated?: boolean;
+  /** Give the mascot a little raised arm that waves hello. */
+  wave?: boolean;
 };
 
 /**
@@ -10,7 +12,7 @@ type MascotProps = {
  * just given a face so the site reads as friendly / AI-native rather than
  * purely corporate.
  */
-export function Mascot({ size = 64, className = "", animated = true }: MascotProps) {
+export function Mascot({ size = 64, className = "", animated = true, wave = false }: MascotProps) {
   return (
     <svg
       width={size}
@@ -56,7 +58,22 @@ export function Mascot({ size = 64, className = "", animated = true }: MascotPro
       </g>
 
       <circle className="mascot-sparkle mascot-sparkle-a" cx="24" cy="18" r="3.2" fill="#e7b84d" />
-      <circle className="mascot-sparkle mascot-sparkle-b" cx="108" cy="26" r="2.4" fill="#14c9b0" />
+      {!wave && (
+        <circle className="mascot-sparkle mascot-sparkle-b" cx="108" cy="26" r="2.4" fill="#14c9b0" />
+      )}
+
+      {wave && (
+        <g className="mascot-arm">
+          <path
+            d="M95 63c3-18-1-34 9-46"
+            stroke="url(#mascotGradient)"
+            strokeWidth="11"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <circle cx="104" cy="17" r="8.5" fill="url(#mascotGradient)" />
+        </g>
+      )}
     </svg>
   );
 }
