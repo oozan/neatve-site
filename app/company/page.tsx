@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Mascot } from "@/components/mascot";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
@@ -47,6 +48,10 @@ export default function CompanyPage() {
             Contact Neatve
           </Link>
         </div>
+
+        <span className="legal-hero-mascot" aria-hidden>
+          <Mascot size={132} />
+        </span>
       </section>
 
       <section className="section-block detail-grid">

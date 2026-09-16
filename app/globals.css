@@ -509,6 +509,21 @@ html[data-theme="dark"] .theme-toggle i {
   box-shadow: var(--shadow);
 }
 
+/* Company/legal-style heroes have a text-only left column and leave their
+   whole right grid column empty — this fills that blank space with a big,
+   happy, tilted mascot instead of dead air. */
+.legal-hero-mascot {
+  position: absolute;
+  right: 9%;
+  bottom: 14%;
+  transform: rotate(-9deg);
+}
+
+.legal-hero-mascot .mascot-piece {
+  display: block;
+  filter: drop-shadow(0 18px 32px rgba(11, 31, 22, 0.22));
+}
+
 .saas-hero::before,
 .hero-frame::before,
 .product-hero::before,
