@@ -4,9 +4,9 @@ type MascotProps = {
   animated?: boolean;
   /** Give the mascot a little raised arm that waves hello. */
   wave?: boolean;
-  /** Bigger sparkly anime-style eyes, a brighter blush, a wider open grin,
-   *  star-shaped sparkles, and a snappier, more exaggerated bounce — a
-   *  louder, manga-energy take on the standard face. */
+  /** Bigger sparkly anime-style eyes, raised brows, a wider open grin, and
+   *  a snappier, more exaggerated bounce — a louder, manga-energy take on
+   *  the standard face. */
   anime?: boolean;
 };
 
@@ -73,9 +73,6 @@ export function Mascot({
             fill="none"
           />
 
-          <ellipse className="mascot-blush mascot-blush-anime" cx="59" cy="85" rx="7.5" ry="5.4" fill="#ff8fb3" opacity="0.5" />
-          <ellipse className="mascot-blush mascot-blush-anime" cx="105" cy="85" rx="7.5" ry="5.4" fill="#ff8fb3" opacity="0.5" />
-
           <g className="mascot-eye mascot-eye-anime">
             <ellipse cx="70" cy="70" rx="7.8" ry="9.8" fill="#0b1f16" />
             <circle cx="67.2" cy="65.6" r="2.7" fill="#ffffff" />
@@ -110,15 +107,7 @@ export function Mascot({
         </g>
       )}
 
-      {anime ? (
-        <>
-          <path className="mascot-star mascot-star-a" d="M0,-7 1.8,-1.8 7,0 1.8,1.8 0,7 -1.8,1.8 -7,0 -1.8,-1.8Z" fill="#e7b84d" transform="translate(20,17)" />
-          <path className="mascot-star mascot-star-b" d="M0,-5 1.3,-1.3 5,0 1.3,1.3 0,5 -1.3,1.3 -5,0 -1.3,-1.3Z" fill="#14c9b0" transform="translate(110,25)" />
-          {!wave && (
-            <path className="mascot-star mascot-star-c" d="M0,-4 1,-1 4,0 1,1 0,4 -1,1 -4,0 -1,-1Z" fill="#ff8fb3" transform="translate(100,98)" />
-          )}
-        </>
-      ) : (
+      {!anime && (
         <>
           <circle className="mascot-sparkle mascot-sparkle-a" cx="24" cy="18" r="3.2" fill="#e7b84d" />
           {!wave && (

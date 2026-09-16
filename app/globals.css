@@ -409,26 +409,8 @@ code {
   animation: mascotAnimeBlink 3s ease-in-out infinite;
 }
 
-.mascot-blush-anime {
-  animation: mascotAnimeBlushPulse 2.6s ease-in-out infinite;
-}
-
 .mascot-mouth-anime {
   animation: mascotAnimeSmile 2.8s ease-in-out infinite;
-}
-
-.mascot-star {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mascotAnimeTwinkle 1.6s ease-in-out infinite;
-}
-
-.mascot-star-b {
-  animation-delay: 0.45s;
-}
-
-.mascot-star-c {
-  animation-delay: 0.9s;
 }
 
 @keyframes mascotAnimeFloat {
@@ -489,30 +471,6 @@ code {
   }
 }
 
-@keyframes mascotAnimeBlushPulse {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.15);
-  }
-}
-
-@keyframes mascotAnimeTwinkle {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(0.6) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.3) rotate(25deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mascot-piece-animated,
   .mascot-piece:hover,
@@ -523,9 +481,7 @@ code {
   .mascot-piece-anime,
   .mascot-brow,
   .mascot-eye-anime,
-  .mascot-blush-anime,
-  .mascot-mouth-anime,
-  .mascot-star {
+  .mascot-mouth-anime {
     animation: none;
   }
 }
