@@ -86,6 +86,21 @@ export default function HomePage() {
       <AgenticDesktop />
 
       <div className="normal-homepage">
+      <div className="hero-bubble-frame">
+        <div className="cinema-bubbles cinema-bubbles-left hero-bubbles" aria-hidden>
+          <span className="cinema-bubble cinema-bubble-1"><Mascot size={22} /></span>
+          <span className="cinema-bubble cinema-bubble-2"><Mascot size={30} /></span>
+          <span className="cinema-bubble cinema-bubble-3"><Mascot size={18} /></span>
+          <span className="cinema-bubble cinema-bubble-4"><Mascot size={34} /></span>
+          <span className="cinema-bubble cinema-bubble-5"><Mascot size={24} /></span>
+        </div>
+        <div className="cinema-bubbles cinema-bubbles-right hero-bubbles" aria-hidden>
+          <span className="cinema-bubble cinema-bubble-6"><Mascot size={32} /></span>
+          <span className="cinema-bubble cinema-bubble-7"><Mascot size={20} /></span>
+          <span className="cinema-bubble cinema-bubble-8"><Mascot size={28} /></span>
+          <span className="cinema-bubble cinema-bubble-9"><Mascot size={24} /></span>
+          <span className="cinema-bubble cinema-bubble-10"><Mascot size={36} /></span>
+        </div>
       <section className="saas-hero" data-reveal data-motion-scene>
         <div className="hero-copy">
           <Mascot size={56} className="hero-mascot" />
@@ -203,6 +218,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </div>
 
       <section className="logo-strip" aria-label="Neatve product categories" data-reveal>
         {["AI Workflow", "Finance Operations", "Modern Learning", "Product Launch", "Commercial Clarity"].map((item) => (

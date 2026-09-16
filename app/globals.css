@@ -489,6 +489,10 @@ html[data-theme="dark"] .theme-toggle i {
 }
 
 
+.hero-bubble-frame {
+  position: relative;
+}
+
 .saas-hero,
 .hero-frame,
 .product-hero,
@@ -1468,6 +1472,21 @@ h3 {
   82% { opacity: 1; transform: translateY(-520px) scale(1.14); }
   92% { opacity: 0.5; transform: translateY(-580px) scale(1.32); }
   100% { opacity: 0; transform: translateY(-620px) scale(1.32); }
+}
+
+/* The hero card is taller than the product-cinema grid, so its bubbles get
+   a longer rise to match (same shape, just scaled up). */
+.hero-bubbles .cinema-bubble {
+  animation-name: bubbleRiseTall;
+}
+
+@keyframes bubbleRiseTall {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  10% { opacity: 1; transform: translateY(-90px) scale(0.9); }
+  50% { opacity: 1; transform: translateY(-460px) scale(1); }
+  82% { opacity: 1; transform: translateY(-740px) scale(1.14); }
+  92% { opacity: 0.5; transform: translateY(-820px) scale(1.32); }
+  100% { opacity: 0; transform: translateY(-880px) scale(1.32); }
 }
 
 .cinema-card {
