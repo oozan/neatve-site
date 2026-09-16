@@ -489,10 +489,6 @@ html[data-theme="dark"] .theme-toggle i {
 }
 
 
-.hero-bubble-frame {
-  position: relative;
-}
-
 .saas-hero,
 .hero-frame,
 .product-hero,
@@ -1414,17 +1410,22 @@ h3 {
   gap: 16px;
 }
 
-/* Two streams of small mascots rising up like bubbles at the true edges of
-   the browser window, not just the margin next to the centered content
-   column (that margin can be razor-thin or nonexistent on a laptop-width
-   window, which hid them entirely). Each stream breaks out of the
-   centered .brand-shell with the standard full-bleed trick (100vw + a
-   -50vw margin pull) so it spans edge to edge, while staying vertically
-   anchored to this section via position:relative on .product-cinema.
-   Each bubble fades in at the bottom, floats up smiling, then grows
-   slightly and pops (a quick scale burst + fade) as it clears the top.
-   Ten of them drift up on staggered timing, five a side. */
-.cinema-bubbles {
+/* Two streams of small mascots rising up like bubbles the full height of
+   the homepage, from its very bottom to its very top, hugging the true
+   edges of the browser window rather than the margin next to the
+   centered content column (that margin can be razor-thin or nonexistent
+   on a laptop-width window). Each stream breaks out of the centered
+   .brand-shell with the standard full-bleed trick (100vw + a -50vw
+   margin pull), anchored to .normal-homepage (position:relative) so it
+   spans the whole page and scrolls with it. The rise itself is animated
+   via the `bottom` offset in percentages rather than a pixel transform,
+   so it automatically scales to the page's real height instead of a
+   hardcoded distance. Each bubble fades in at the bottom, floats up
+   smiling, then grows slightly and pops (a quick scale burst + fade) as
+   it clears the top. Twelve of them drift up on staggered, slow timing,
+   six a side, so a few are always in view no matter where on the page
+   you're scrolled to. */
+.page-bubbles {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -1437,15 +1438,15 @@ h3 {
 
 .cinema-bubble {
   position: absolute;
-  bottom: -22px;
-  animation: bubbleRise 8s ease-in infinite;
+  bottom: -3%;
+  animation: bubbleRisePage 20s ease-in infinite;
 }
 
-.cinema-bubbles-left .cinema-bubble {
+.page-bubbles-left .cinema-bubble {
   left: 0;
 }
 
-.cinema-bubbles-right .cinema-bubble {
+.page-bubbles-right .cinema-bubble {
   right: 0;
 }
 
@@ -1454,39 +1455,26 @@ h3 {
   filter: drop-shadow(0 8px 14px rgba(11, 31, 22, 0.22));
 }
 
-.cinema-bubble-1 { margin-left: 6px; animation-duration: 8.6s; animation-delay: 0s; }
-.cinema-bubble-2 { margin-left: 34px; animation-duration: 7.2s; animation-delay: 1.4s; }
-.cinema-bubble-3 { margin-left: 58px; animation-duration: 9.4s; animation-delay: 2.6s; }
-.cinema-bubble-4 { margin-left: 20px; animation-duration: 6.8s; animation-delay: 4.1s; }
-.cinema-bubble-5 { margin-left: 46px; animation-duration: 10.2s; animation-delay: 5.5s; }
-.cinema-bubble-6 { margin-right: 6px; animation-duration: 7.8s; animation-delay: 0.7s; }
-.cinema-bubble-7 { margin-right: 34px; animation-duration: 9s; animation-delay: 3.2s; }
-.cinema-bubble-8 { margin-right: 58px; animation-duration: 6.4s; animation-delay: 1.9s; }
-.cinema-bubble-9 { margin-right: 20px; animation-duration: 8.2s; animation-delay: 6.3s; }
-.cinema-bubble-10 { margin-right: 46px; animation-duration: 11s; animation-delay: 4.8s; }
+.cinema-bubble-1 { margin-left: 6px; animation-duration: 21s; animation-delay: 0s; }
+.cinema-bubble-2 { margin-left: 34px; animation-duration: 17s; animation-delay: 3.2s; }
+.cinema-bubble-3 { margin-left: 58px; animation-duration: 24s; animation-delay: 7.5s; }
+.cinema-bubble-4 { margin-left: 20px; animation-duration: 16s; animation-delay: 11s; }
+.cinema-bubble-5 { margin-left: 46px; animation-duration: 26s; animation-delay: 14.5s; }
+.cinema-bubble-6 { margin-left: 12px; animation-duration: 19s; animation-delay: 18s; }
+.cinema-bubble-7 { margin-right: 6px; animation-duration: 18.5s; animation-delay: 1.6s; }
+.cinema-bubble-8 { margin-right: 34px; animation-duration: 22s; animation-delay: 5s; }
+.cinema-bubble-9 { margin-right: 58px; animation-duration: 15.5s; animation-delay: 9s; }
+.cinema-bubble-10 { margin-right: 20px; animation-duration: 25s; animation-delay: 12.5s; }
+.cinema-bubble-11 { margin-right: 46px; animation-duration: 17.5s; animation-delay: 16s; }
+.cinema-bubble-12 { margin-right: 12px; animation-duration: 23s; animation-delay: 19.5s; }
 
-@keyframes bubbleRise {
-  0% { opacity: 0; transform: translateY(0) scale(0.6); }
-  10% { opacity: 1; transform: translateY(-60px) scale(0.9); }
-  50% { opacity: 1; transform: translateY(-320px) scale(1); }
-  82% { opacity: 1; transform: translateY(-520px) scale(1.14); }
-  92% { opacity: 0.5; transform: translateY(-580px) scale(1.32); }
-  100% { opacity: 0; transform: translateY(-620px) scale(1.32); }
-}
-
-/* The hero card is taller than the product-cinema grid, so its bubbles get
-   a longer rise to match (same shape, just scaled up). */
-.hero-bubbles .cinema-bubble {
-  animation-name: bubbleRiseTall;
-}
-
-@keyframes bubbleRiseTall {
-  0% { opacity: 0; transform: translateY(0) scale(0.6); }
-  10% { opacity: 1; transform: translateY(-90px) scale(0.9); }
-  50% { opacity: 1; transform: translateY(-460px) scale(1); }
-  82% { opacity: 1; transform: translateY(-740px) scale(1.14); }
-  92% { opacity: 0.5; transform: translateY(-820px) scale(1.32); }
-  100% { opacity: 0; transform: translateY(-880px) scale(1.32); }
+@keyframes bubbleRisePage {
+  0% { opacity: 0; bottom: -3%; transform: scale(0.6); }
+  6% { opacity: 1; bottom: 3%; transform: scale(0.9); }
+  50% { opacity: 1; bottom: 52%; transform: scale(1); }
+  86% { opacity: 1; bottom: 92%; transform: scale(1.14); }
+  95% { opacity: 0.5; bottom: 102%; transform: scale(1.32); }
+  100% { opacity: 0; bottom: 108%; transform: scale(1.32); }
 }
 
 .cinema-card {
@@ -5290,6 +5278,7 @@ html[data-theme="dark"] .brand-mark {
 
 
 .normal-homepage {
+  position: relative;
   display: block;
 }
 
