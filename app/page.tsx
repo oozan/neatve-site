@@ -348,6 +348,9 @@ export default function HomePage() {
               </div>
               <span className="click-ring invoice-click" aria-hidden />
               <span className="scene-cursor invoice-cursor" aria-hidden />
+              <span className="mascot-cameo mascot-cheer-slot" aria-hidden>
+                <Mascot size={30} wave />
+              </span>
             </div>
             <div className="cinema-caption">
               <div>
@@ -428,6 +431,9 @@ export default function HomePage() {
               </div>
               <span className="click-ring prompt-click" aria-hidden />
               <span className="scene-cursor prompt-cursor" aria-hidden />
+              <span className="mascot-cameo mascot-peek-slot" aria-hidden>
+                <Mascot size={28} />
+              </span>
             </div>
             <div className="cinema-caption compact">
               <div>
@@ -504,6 +510,9 @@ export default function HomePage() {
               </div>
               <span className="click-ring learning-click" aria-hidden />
               <span className="scene-cursor learning-cursor" aria-hidden />
+              <span className="mascot-cameo mascot-spin-slot" aria-hidden>
+                <Mascot size={30} />
+              </span>
             </div>
             <div className="cinema-caption compact">
               <div>

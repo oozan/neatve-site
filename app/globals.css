@@ -977,6 +977,66 @@ h3 {
   88%, 100% { transform: rotate(0deg); }
 }
 
+/* Product-scene mascot cameos: one small, differently-timed gesture per
+   scene, synced to that scene's own animation loop so the mascot reacts
+   right when the moment lands (approval, save, tests passing). */
+.mascot-cameo {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.mascot-cameo .mascot-piece {
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(11, 31, 22, 0.24));
+}
+
+.mascot-cheer-slot {
+  top: 8px;
+  right: 10px;
+  animation: mascotCheer 7.2s ease-in-out infinite;
+}
+
+.mascot-cheer-slot .mascot-arm {
+  animation: none;
+}
+
+@keyframes mascotCheer {
+  0%, 55% { opacity: 0; transform: translateY(14px) scale(0.5); }
+  62% { opacity: 1; transform: translateY(-4px) scale(1.05); }
+  67% { transform: translateY(2px) scale(0.96); }
+  72% { transform: translateY(-6px) scale(1.08); }
+  77%, 90% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-10px) scale(0.5); }
+}
+
+.mascot-peek-slot {
+  bottom: 8px;
+  left: 6%;
+  animation: mascotPeek 6.8s ease-in-out infinite;
+}
+
+@keyframes mascotPeek {
+  0%, 55% { opacity: 0; transform: translateY(26px) scale(0.85) rotate(0deg); }
+  63% { opacity: 1; transform: translateY(0) scale(1) rotate(-5deg); }
+  70% { transform: translateY(0) scale(1) rotate(4deg); }
+  78%, 88% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(26px) scale(0.85) rotate(0deg); }
+}
+
+.mascot-spin-slot {
+  bottom: 12px;
+  left: 18px;
+  animation: mascotSpinIn 7.4s ease-in-out infinite;
+}
+
+@keyframes mascotSpinIn {
+  0%, 60% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  70% { opacity: 1; transform: scale(1.1) rotate(300deg); }
+  76%, 90% { opacity: 1; transform: scale(1) rotate(360deg); }
+  100% { opacity: 0; transform: scale(0.4) rotate(360deg); }
+}
+
 .command-core > span {
   display: grid;
   place-items: center;
