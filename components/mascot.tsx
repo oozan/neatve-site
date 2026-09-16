@@ -22,9 +22,9 @@ export function Mascot({ size = 64, className = "", animated = true }: MascotPro
     >
       <defs>
         <linearGradient id="mascotGradient" x1="14" y1="8" x2="112" y2="118" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#8b6bff" />
-          <stop offset="55%" stopColor="#49c536" />
-          <stop offset="100%" stopColor="#ff7ec4" />
+          <stop offset="0%" stopColor="#38b56b" />
+          <stop offset="55%" stopColor="#14c9b0" />
+          <stop offset="100%" stopColor="#7bd7c7" />
         </linearGradient>
         <mask id="mascotBite">
           <rect x="0" y="0" width="120" height="120" fill="#ffffff" />
@@ -41,22 +41,22 @@ export function Mascot({ size = 64, className = "", animated = true }: MascotPro
 
       {/* face, offset toward the right half so it sits clear of the knob + bite */}
       <g>
-        <circle className="mascot-blush" cx="62" cy="83" r="5.5" fill="#ff7ec4" opacity="0.35" />
-        <circle className="mascot-blush" cx="102" cy="83" r="5.5" fill="#ff7ec4" opacity="0.35" />
-        <circle className="mascot-eye" cx="70" cy="70" r="6.5" fill="#16122c" />
-        <circle className="mascot-eye" cx="94" cy="70" r="6.5" fill="#16122c" />
+        <circle className="mascot-blush" cx="62" cy="83" r="5.5" fill="#e7b84d" opacity="0.4" />
+        <circle className="mascot-blush" cx="102" cy="83" r="5.5" fill="#e7b84d" opacity="0.4" />
+        <circle className="mascot-eye" cx="70" cy="70" r="6.5" fill="#0b1f16" />
+        <circle className="mascot-eye" cx="94" cy="70" r="6.5" fill="#0b1f16" />
         <path
           className="mascot-mouth"
           d="M68 90c6 7 20 7 26 0"
-          stroke="#16122c"
+          stroke="#0b1f16"
           strokeWidth="5.5"
           strokeLinecap="round"
           fill="none"
         />
       </g>
 
-      <circle className="mascot-sparkle mascot-sparkle-a" cx="24" cy="18" r="3.2" fill="#ff9a6c" />
-      <circle className="mascot-sparkle mascot-sparkle-b" cx="108" cy="26" r="2.4" fill="#8b6bff" />
+      <circle className="mascot-sparkle mascot-sparkle-a" cx="24" cy="18" r="3.2" fill="#e7b84d" />
+      <circle className="mascot-sparkle mascot-sparkle-b" cx="108" cy="26" r="2.4" fill="#14c9b0" />
     </svg>
   );
 }
