@@ -133,6 +133,8 @@ export default function HomePage() {
               <b />
               <span>N</span>
               <small>Neatve</small>
+              <em className="core-sparkle core-sparkle-a" />
+              <em className="core-sparkle core-sparkle-b" />
             </div>
 
             <div className="product-node node-prompt">
