@@ -1404,9 +1404,43 @@ h3 {
 }
 
 .cinema-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+/* A scatter of small mascot bubbles drifting around the card grid, some
+   framing the left card and some the right pair, each breathing (scale)
+   and bobbing on its own timing so the group feels alive rather than
+   mechanical. */
+.cinema-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cinema-bubble {
+  position: absolute;
+  animation: bubbleBreathe 5.2s ease-in-out infinite;
+}
+
+.cinema-bubble .mascot-piece {
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(11, 31, 22, 0.22));
+}
+
+.cinema-bubble-1 { top: -12px; left: 9%; opacity: 0.62; animation-duration: 5.4s; }
+.cinema-bubble-2 { top: 42%; left: -14px; opacity: 0.5; animation-duration: 6.2s; animation-delay: 0.8s; }
+.cinema-bubble-3 { bottom: -10px; left: 21%; opacity: 0.7; animation-duration: 4.8s; animation-delay: 1.6s; }
+.cinema-bubble-4 { top: -12px; right: 14%; opacity: 0.58; animation-duration: 5.8s; animation-delay: 0.4s; }
+.cinema-bubble-5 { top: 48%; right: -14px; opacity: 0.5; animation-duration: 6.6s; animation-delay: 2.2s; }
+.cinema-bubble-6 { bottom: -10px; right: 11%; opacity: 0.66; animation-duration: 5s; animation-delay: 1.1s; }
+
+@keyframes bubbleBreathe {
+  0%, 100% { transform: translateY(0) scale(0.86); }
+  50% { transform: translateY(-16px) scale(1.2); }
 }
 
 .cinema-card {
