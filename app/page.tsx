@@ -216,6 +216,21 @@ export default function HomePage() {
         data-reveal
         data-motion-scene
       >
+        <div className="cinema-bubbles cinema-bubbles-left" aria-hidden>
+          <span className="cinema-bubble cinema-bubble-1"><Mascot size={20} /></span>
+          <span className="cinema-bubble cinema-bubble-2"><Mascot size={28} /></span>
+          <span className="cinema-bubble cinema-bubble-3"><Mascot size={16} /></span>
+          <span className="cinema-bubble cinema-bubble-4"><Mascot size={32} /></span>
+          <span className="cinema-bubble cinema-bubble-5"><Mascot size={22} /></span>
+        </div>
+        <div className="cinema-bubbles cinema-bubbles-right" aria-hidden>
+          <span className="cinema-bubble cinema-bubble-6"><Mascot size={30} /></span>
+          <span className="cinema-bubble cinema-bubble-7"><Mascot size={18} /></span>
+          <span className="cinema-bubble cinema-bubble-8"><Mascot size={26} /></span>
+          <span className="cinema-bubble cinema-bubble-9"><Mascot size={22} /></span>
+          <span className="cinema-bubble cinema-bubble-10"><Mascot size={34} /></span>
+        </div>
+
         <div className="section-intro">
           <span className="section-number">00</span>
           <span className="section-kicker">Products in motion</span>
@@ -228,18 +243,6 @@ export default function HomePage() {
         </div>
 
         <div className="cinema-grid">
-          <div className="cinema-bubbles" aria-hidden>
-            <span className="cinema-bubble cinema-bubble-1"><Mascot size={20} /></span>
-            <span className="cinema-bubble cinema-bubble-2"><Mascot size={28} /></span>
-            <span className="cinema-bubble cinema-bubble-3"><Mascot size={16} /></span>
-            <span className="cinema-bubble cinema-bubble-4"><Mascot size={32} /></span>
-            <span className="cinema-bubble cinema-bubble-5"><Mascot size={22} /></span>
-            <span className="cinema-bubble cinema-bubble-6"><Mascot size={30} /></span>
-            <span className="cinema-bubble cinema-bubble-7"><Mascot size={18} /></span>
-            <span className="cinema-bubble cinema-bubble-8"><Mascot size={26} /></span>
-            <span className="cinema-bubble cinema-bubble-9"><Mascot size={22} /></span>
-            <span className="cinema-bubble cinema-bubble-10"><Mascot size={34} /></span>
-          </div>
           <article className="cinema-card cinema-card-featured" aria-label="Animated invoice approval workflow">
             <div className="scene-window-bar">
               <div className="scene-window-dots" aria-hidden>

@@ -1397,6 +1397,7 @@ h3 {
 }
 
 .product-cinema {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
   gap: 30px;
@@ -1404,23 +1405,33 @@ h3 {
 }
 
 .cinema-grid {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-/* A stream of small mascots rising up through the card grid like bubbles:
-   each one fades in at the bottom, floats up smiling, then grows slightly
-   and pops (a quick scale burst + fade) as it clears the top. Ten of them
-   drift up on staggered timing so several are always mid-rise, spread
-   across both the left card and the right pair. */
+/* Two streams of small mascots rising up like bubbles in the site's own
+   outer margins, beside the product-cinema section rather than inside its
+   card grid: one hugging the left edge of the page, one hugging the
+   right. Each bubble fades in at the bottom, floats up smiling, then
+   grows slightly and pops (a quick scale burst + fade) as it clears the
+   top corner. Ten of them drift up on staggered timing, five a side, so
+   several are always mid-rise. */
 .cinema-bubbles {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
   z-index: 5;
   pointer-events: none;
-  overflow: hidden;
+}
+
+.cinema-bubbles-left {
+  left: 0;
+}
+
+.cinema-bubbles-right {
+  right: 0;
 }
 
 .cinema-bubble {
@@ -1429,29 +1440,37 @@ h3 {
   animation: bubbleRise 8s ease-in infinite;
 }
 
+.cinema-bubbles-left .cinema-bubble {
+  right: 0;
+}
+
+.cinema-bubbles-right .cinema-bubble {
+  left: 0;
+}
+
 .cinema-bubble .mascot-piece {
   display: block;
   filter: drop-shadow(0 8px 14px rgba(11, 31, 22, 0.22));
 }
 
-.cinema-bubble-1 { left: 2%; animation-duration: 8.6s; animation-delay: 0s; }
-.cinema-bubble-2 { left: 12%; animation-duration: 7.2s; animation-delay: 1.4s; }
-.cinema-bubble-3 { left: 23%; animation-duration: 9.4s; animation-delay: 2.6s; }
-.cinema-bubble-4 { left: 34%; animation-duration: 6.8s; animation-delay: 4.1s; }
-.cinema-bubble-5 { left: 44%; animation-duration: 10.2s; animation-delay: 5.5s; }
-.cinema-bubble-6 { left: 57%; animation-duration: 7.8s; animation-delay: 0.7s; }
-.cinema-bubble-7 { left: 67%; animation-duration: 9s; animation-delay: 3.2s; }
-.cinema-bubble-8 { left: 77%; animation-duration: 6.4s; animation-delay: 1.9s; }
-.cinema-bubble-9 { left: 87%; animation-duration: 8.2s; animation-delay: 6.3s; }
-.cinema-bubble-10 { left: 95%; animation-duration: 11s; animation-delay: 4.8s; }
+.cinema-bubble-1 { margin-right: 8px; animation-duration: 8.6s; animation-delay: 0s; }
+.cinema-bubble-2 { margin-right: 32px; animation-duration: 7.2s; animation-delay: 1.4s; }
+.cinema-bubble-3 { margin-right: 54px; animation-duration: 9.4s; animation-delay: 2.6s; }
+.cinema-bubble-4 { margin-right: 20px; animation-duration: 6.8s; animation-delay: 4.1s; }
+.cinema-bubble-5 { margin-right: 44px; animation-duration: 10.2s; animation-delay: 5.5s; }
+.cinema-bubble-6 { margin-left: 8px; animation-duration: 7.8s; animation-delay: 0.7s; }
+.cinema-bubble-7 { margin-left: 32px; animation-duration: 9s; animation-delay: 3.2s; }
+.cinema-bubble-8 { margin-left: 54px; animation-duration: 6.4s; animation-delay: 1.9s; }
+.cinema-bubble-9 { margin-left: 20px; animation-duration: 8.2s; animation-delay: 6.3s; }
+.cinema-bubble-10 { margin-left: 44px; animation-duration: 11s; animation-delay: 4.8s; }
 
 @keyframes bubbleRise {
   0% { opacity: 0; transform: translateY(0) scale(0.6); }
   10% { opacity: 1; transform: translateY(-60px) scale(0.9); }
-  55% { opacity: 1; transform: translateY(-360px) scale(1); }
-  85% { opacity: 1; transform: translateY(-560px) scale(1.14); }
-  94% { opacity: 0.5; transform: translateY(-620px) scale(1.32); }
-  100% { opacity: 0; transform: translateY(-650px) scale(1.32); }
+  50% { opacity: 1; transform: translateY(-320px) scale(1); }
+  82% { opacity: 1; transform: translateY(-520px) scale(1.14); }
+  92% { opacity: 0.5; transform: translateY(-580px) scale(1.32); }
+  100% { opacity: 0; transform: translateY(-620px) scale(1.32); }
 }
 
 .cinema-card {
