@@ -32,7 +32,7 @@ const desktopSegments: DesktopSegment[] = [
     status: "Live desktop",
     bullets: ["One house shell", "Live product rooms", "Fast visual scanning"],
     stats: [
-      { label: "Products", value: "4" },
+      { label: "Products", value: "5" },
       { label: "Concept pages", value: "0" },
       { label: "House standard", value: "1" },
     ],
@@ -43,20 +43,22 @@ const desktopSegments: DesktopSegment[] = [
     icon: "▦",
     accent: "#d3eafa",
     eyebrow: "Live apps",
-    title: "Four focused products inside one calm system.",
-    body: "PromptKick, Content Catalyst, Dev Lab, and Turn questions to Text each get a desktop slot with a clear role, status, and view inside this workspace.",
-    status: "4 rooms online",
+    title: "Five focused products inside one calm system.",
+    body: "PromptKick, Content Catalyst, Dev Lab, Turn questions to Text, and Whisper each get a desktop slot with a clear role, status, and view inside this workspace.",
+    status: "5 rooms online",
     bullets: [
       "PromptKick · AI workflow",
       "Content Catalyst · Finance operations",
       "Dev Lab · Modern learning",
       "Turn questions to Text · Conversation intelligence",
+      "Whisper · Private messaging",
     ],
     stats: [
       { label: "PromptKick", value: "AI" },
       { label: "Content", value: "Ops" },
       { label: "Dev Lab", value: "Learn" },
       { label: "Turn Q2T", value: "Talk" },
+      { label: "Whisper", value: "Private" },
     ],
   },
   {
@@ -217,6 +219,17 @@ const productRooms = [
     summary: "Listen to a live conversation and turn spoken questions into clear, grounded text guidance without breaking flow.",
     signal: "Listen → transcribe → guide",
     details: ["Live transcription", "Context-aware drafts", "Consent-based capture"],
+  },
+  {
+    id: "whisper",
+    name: "Whisper",
+    category: "Private messaging",
+    status: "Encrypted room",
+    metric: "Private by design",
+    url: "https://witram.neatve.com",
+    summary: "A focused, end-to-end encrypted chat experience for private conversations between people who already trust each other.",
+    signal: "Sign in → message → stay private",
+    details: ["End-to-end encryption", "Protected password hash", "No public discovery"],
   },
 ] as const;
 

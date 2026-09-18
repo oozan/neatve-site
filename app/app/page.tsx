@@ -7,7 +7,7 @@ import { products } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Collection",
   description:
-    "Browse the Neatve product collection across AI workflow, operational finance, modern learning, and conversation intelligence.",
+    "Browse the Neatve product collection across AI workflow, operational finance, modern learning, conversation intelligence, and private messaging.",
   alternates: {
     canonical: "/app",
   },
@@ -44,9 +44,9 @@ export default function AppHubPage() {
           </div>
         </div>
         <div className="hub-preview">
-          <span className="section-number">4</span>
+          <span className="section-number">5</span>
           <strong>Live product routes</strong>
-          <p>AI workflow, operational finance, modern learning, and conversation intelligence.</p>
+          <p>AI workflow, operational finance, modern learning, conversation intelligence, and private messaging.</p>
         </div>
 
         <span className="hub-hero-mascot" aria-hidden>

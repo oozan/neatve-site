@@ -1269,6 +1269,16 @@ h3 {
   animation-delay: 2.6s;
 }
 
+.route-whisper {
+  width: 20%;
+  transform: rotate(90deg);
+}
+
+.route-whisper i,
+.route-whisper::after {
+  animation-delay: 3.4s;
+}
+
 .product-node {
   position: absolute;
   z-index: 5;
@@ -1307,6 +1317,14 @@ h3 {
   animation-delay: 1.5s;
 }
 
+.node-whisper {
+  bottom: 4%;
+  left: 50%;
+  width: 150px;
+  margin-left: -75px;
+  animation-delay: 2s;
+}
+
 .node-mark {
   display: grid;
   place-items: center;
@@ -1333,6 +1351,11 @@ h3 {
 .node-chat .node-mark {
   background: rgba(139, 107, 255, 0.16);
   color: var(--accent-violet);
+}
+
+.node-whisper .node-mark {
+  background: rgba(255, 154, 108, 0.18);
+  color: var(--accent-coral);
 }
 
 .product-node strong,
@@ -1670,6 +1693,12 @@ h3 {
   background:
     radial-gradient(560px circle at 82% 12%, rgba(139, 107, 255, 0.14), transparent 58%),
     linear-gradient(160deg, #ffffff, #f1eefc);
+}
+
+.cinema-card-wide.cinema-card-whisper {
+  background:
+    radial-gradient(560px circle at 82% 12%, rgba(255, 154, 108, 0.16), transparent 58%),
+    linear-gradient(160deg, #ffffff, #fdf0ea);
 }
 
 .motion-ready .cinema-card,
@@ -2870,6 +2899,24 @@ h3 {
 }
 
 .voice-sync-toast {
+  right: 13px;
+  bottom: 14px;
+  animation: promptSync 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.whisper-cursor {
+  top: 72%;
+  left: 79%;
+  animation: promptCursor 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.whisper-click {
+  top: 73%;
+  left: 84%;
+  animation-duration: 6.8s;
+}
+
+.whisper-sync-toast {
   right: 13px;
   bottom: 14px;
   animation: promptSync 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -7563,6 +7610,10 @@ html[data-experience="agentic"] .agentic-desktop {
   .node-chat {
     top: 21%;
     left: 3%;
+  }
+
+  .node-whisper {
+    bottom: 3%;
   }
 
   .handoff-toast {

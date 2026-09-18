@@ -23,8 +23,8 @@ const featureCards = [
   },
   {
     number: "02",
-    title: "Four active paths into useful software",
-    body: "AI workflow, operational finance, early-career learning, and real-time conversation guidance all stay connected through one premium company layer.",
+    title: "Five active paths into useful software",
+    body: "AI workflow, operational finance, early-career learning, real-time conversation guidance, and private encrypted messaging all stay connected through one premium company layer.",
   },
   {
     number: "03",
@@ -39,7 +39,7 @@ const featureCards = [
 ];
 
 const benefitCards = [
-  { value: 4, label: "Live product lines", text: "A focused portfolio instead of one crowded product." },
+  { value: 5, label: "Live product lines", text: "A focused portfolio instead of one crowded product." },
   { value: 0, label: "Concept-only pages", text: "Every featured product points toward a real software surface." },
   { value: 1, label: "Shared house standard", text: "One brand system compounds trust across launches." },
   { value: 24, suffix: "/7", label: "Self-guided access", text: "Visitors can explore, qualify, and enter products independently." },
@@ -68,6 +68,7 @@ const liveProductStates = [
   { event: "Invoice approved", time: "2m" },
   { event: "Lesson completed", time: "5m" },
   { event: "Question answered", time: "7m" },
+  { event: "Message secured", time: "9m" },
 ];
 
 export default function HomePage() {
@@ -110,9 +111,10 @@ export default function HomePage() {
           <h1>Focused software products with one calm company layer.</h1>
           <p className="lead">
             Neatve builds and presents sharp software for AI workflow,
-            operational finance, early-career learning, and real-time
-            conversation guidance. Each product gets a clear brief, a
-            trustworthy surface, and a direct path into the live experience.
+            operational finance, early-career learning, real-time
+            conversation guidance, and private encrypted messaging. Each
+            product gets a clear brief, a trustworthy surface, and a direct
+            path into the live experience.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/app">
@@ -145,6 +147,7 @@ export default function HomePage() {
             <span className="signal-route route-catalyst"><i /></span>
             <span className="signal-route route-learning"><i /></span>
             <span className="signal-route route-chat"><i /></span>
+            <span className="signal-route route-whisper"><i /></span>
 
             <div className="command-core">
               <i />
@@ -184,6 +187,13 @@ export default function HomePage() {
               <div>
                 <strong>Turn Q → Text</strong>
                 <small>Guidance sent</small>
+              </div>
+            </div>
+            <div className="product-node node-whisper">
+              <span className="node-mark">W</span>
+              <div>
+                <strong>Whisper</strong>
+                <small>Message secured</small>
               </div>
             </div>
 
@@ -226,13 +236,15 @@ export default function HomePage() {
               <span>Lesson passed</span>
               <b>→</b>
               <span>Question answered</span>
+              <b>→</b>
+              <span>Message secured</span>
             </div>
           </div>
         </div>
       </section>
 
       <section className="logo-strip" aria-label="Neatve product categories" data-reveal>
-        {["AI Workflow", "Finance Operations", "Modern Learning", "Conversation Intelligence", "Product Launch", "Commercial Clarity"].map((item) => (
+        {["AI Workflow", "Finance Operations", "Modern Learning", "Conversation Intelligence", "Private Messaging", "Product Launch", "Commercial Clarity"].map((item) => (
           <span key={item}>{item}</span>
         ))}
       </section>
@@ -631,6 +643,86 @@ export default function HomePage() {
               <p>Live speech becomes grounded text guidance while attention stays on the conversation.</p>
             </div>
           </article>
+
+          <article className="cinema-card cinema-card-wide cinema-card-whisper" aria-label="Animated encrypted messaging workflow">
+            <div className="scene-window-bar">
+              <div className="scene-window-dots" aria-hidden>
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="scene-window-title">Whisper · Encrypted chat</span>
+              <span className="scene-live-badge">Live</span>
+            </div>
+            <div className="voice-scene">
+              <div className="scene-ambient-glow" aria-hidden />
+              <div className="prompt-workspace">
+                <div className="prompt-toolbar" aria-hidden>
+                  <span />
+                  <strong>Direct message</strong>
+                  <small>Encrypted</small>
+                </div>
+                <div className="prompt-message">
+                  &ldquo;Can you send the signed contract by end of
+                  day?&rdquo;
+                  <span className="prompt-caret" aria-hidden />
+                </div>
+                <div className="prompt-response">
+                  <span className="response-line response-line-one">
+                    Sent. End-to-end encrypted.
+                  </span>
+                  <span className="response-line response-line-two">
+                    Only you and Jordan can read this thread.
+                  </span>
+                  <span className="response-thinking" aria-hidden>
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </div>
+                <div className="response-meta" aria-hidden>
+                  <span className="workspace-avatar">W</span>
+                  <small>Delivered in 0.4 seconds</small>
+                  <kbd>⌘ ↵</kbd>
+                </div>
+              </div>
+              <div className="capture-drawer whisper-consent-drawer">
+                <span className="capture-icon">🔒</span>
+                <div>
+                  <strong>Private by design</strong>
+                  <small>End-to-end encrypted</small>
+                </div>
+                <div className="drawer-tags" aria-hidden>
+                  <span>Protected hash</span>
+                  <span>No plaintext storage</span>
+                </div>
+                <div className="capture-action" aria-hidden>
+                  <span>Review</span>
+                  <strong>Keep thread</strong>
+                </div>
+                <span className="saved-state">✓ Confirmed</span>
+              </div>
+              <div className="sync-toast whisper-sync-toast" aria-hidden>
+                <span className="sync-toast-icon">✓</span>
+                <div>
+                  <strong>Message delivered</strong>
+                  <small>Whisper · now</small>
+                </div>
+              </div>
+              <span className="click-ring whisper-click" aria-hidden />
+              <span className="scene-cursor whisper-cursor" aria-hidden />
+              <span className="mascot-cameo mascot-peek-slot" aria-hidden>
+                <Mascot size={42} />
+              </span>
+            </div>
+            <div className="cinema-caption">
+              <div>
+                <span>Private messaging</span>
+                <h3>Say it once. Keep it private.</h3>
+              </div>
+              <p>End-to-end encrypted conversations with a calm, minimal interface built for people who already trust each other.</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -684,7 +776,7 @@ export default function HomePage() {
         <div className="section-intro centered">
           <span className="section-number">03</span>
           <span className="section-kicker">Products</span>
-          <h2>Four product routes. One coherent house.</h2>
+          <h2>Five product routes. One coherent house.</h2>
           <p>
             Browse the collection here, then continue into the live product
             environment when the use case matches the work in front of you.

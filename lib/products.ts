@@ -35,6 +35,7 @@ const contentCatalystUrl =
 const devLabUrl = process.env.NEXT_PUBLIC_DEV_LAB_URL || "https://learn.neatve.com";
 const turnQuestionsToTextUrl =
   process.env.NEXT_PUBLIC_TURN_QUESTIONS_TO_TEXT_URL || "https://chat.neatve.com";
+const whisperUrl = process.env.NEXT_PUBLIC_WHISPER_URL || "https://witram.neatve.com";
 
 export const products: Product[] = [
   {
@@ -222,6 +223,52 @@ export const products: Product[] = [
     links: [
       { label: "Neatve brief", href: "/app/turn-questions-to-text" },
       { label: "Open product", href: turnQuestionsToTextUrl, external: true },
+    ],
+  },
+  {
+    slug: "whisper",
+    name: "Whisper",
+    label: "Private by design, for conversations that should stay that way",
+    category: "Private messaging",
+    route: "/app/whisper",
+    summary:
+      "Whisper is a focused, end-to-end encrypted chat experience built for private conversations between people who already trust each other.",
+    pitch:
+      "A minimal, encrypted messaging surface with no noise, no feeds, and no guesswork about who can read what you send.",
+    audience: "Privacy-conscious individuals, close teams, and trusted small groups",
+    price: "Free account access",
+    status: "Live at witram.neatve.com",
+    accent: "var(--accent-coral)",
+    availability: [
+      "Live at witram.neatve.com",
+      "End-to-end encrypted conversations",
+      "Simple email-based account creation and sign-in",
+      "Protected password hashing, never stored in plain text",
+    ],
+    metrics: [
+      { label: "Product type", value: "Encrypted messaging" },
+      { label: "Core promise", value: "Private by design" },
+      { label: "Live access", value: "witram.neatve.com" },
+    ],
+    highlights: [
+      "Encryption handled by design, not left to a settings toggle",
+      "A quiet, minimal interface with nothing competing for attention",
+      "Account security built around protected password hashes",
+      "Built for trusted contacts, not public discovery",
+    ],
+    experience: [
+      "A calm, distraction-free way to message people you trust",
+      "Security that stays in the background instead of the pitch",
+      "A simple sign-in flow that gets out of the way fast",
+    ],
+    launch: {
+      label: "Open live app",
+      href: whisperUrl,
+      note: "The live encrypted messaging workspace now opens directly at witram.neatve.com.",
+    },
+    links: [
+      { label: "Neatve brief", href: "/app/whisper" },
+      { label: "Open product", href: whisperUrl, external: true },
     ],
   },
 ];

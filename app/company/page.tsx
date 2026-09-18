@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Company",
   description:
-    "Neatve is a private software house building focused products for AI workflow, operational finance, modern learning, and real-time conversation guidance.",
+    "Neatve is a private software house building focused products for AI workflow, operational finance, modern learning, real-time conversation guidance, and private encrypted messaging.",
   alternates: {
     canonical: "/company",
   },
@@ -20,8 +20,8 @@ const navLinks = [
 ];
 
 const trustSignals = [
-  "Product-led software house with four active commercial products",
-  "Focused on AI workflow, operational finance, modern learning, and conversation intelligence",
+  "Product-led software house with five active commercial products",
+  "Focused on AI workflow, operational finance, modern learning, conversation intelligence, and private messaging",
   "Direct product handoffs instead of vague concept pages",
   "Private inquiries handled through a dedicated company line",
 ];
@@ -36,9 +36,10 @@ export default function CompanyPage() {
         <h1>Neatve builds focused software with a calm commercial edge.</h1>
         <p className="lead">
           Neatve is a private software house behind PromptKick, Content
-          Catalyst, Dev Lab, and Turn questions to Text. The company works
-          around a simple standard: useful products, precise positioning, and
-          launch surfaces that make the software easier to trust.
+          Catalyst, Dev Lab, Turn questions to Text, and Whisper. The company
+          works around a simple standard: useful products, precise
+          positioning, and launch surfaces that make the software easier to
+          trust.
         </p>
         <div className="hero-actions">
           <Link className="button button-primary" href="/app">
