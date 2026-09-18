@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Neatve | Premium software house",
     description:
-      "A private software house building focused products for AI workflow, operational finance, and modern learning.",
+      "A private software house building focused products for AI workflow, operational finance, modern learning, and real-time conversation guidance.",
     url: "https://neatve.com",
     siteName: "Neatve",
     images: [
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Neatve | Premium software house",
     description:
-      "Focused software products for AI workflow, operational finance, and modern learning.",
+      "Focused software products for AI workflow, operational finance, modern learning, and conversation guidance.",
     images: ["/brand/neatve-mark.png"],
   },
   icons: {

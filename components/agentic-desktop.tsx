@@ -32,7 +32,7 @@ const desktopSegments: DesktopSegment[] = [
     status: "Live desktop",
     bullets: ["One house shell", "Live product rooms", "Fast visual scanning"],
     stats: [
-      { label: "Products", value: "3" },
+      { label: "Products", value: "4" },
       { label: "Concept pages", value: "0" },
       { label: "House standard", value: "1" },
     ],
@@ -43,14 +43,20 @@ const desktopSegments: DesktopSegment[] = [
     icon: "▦",
     accent: "#d3eafa",
     eyebrow: "Live apps",
-    title: "Three focused products inside one calm system.",
-    body: "PromptKick, Content Catalyst, and Dev Lab each get a desktop slot with a clear role, status, and view inside this workspace.",
-    status: "3 rooms online",
-    bullets: ["PromptKick · AI workflow", "Content Catalyst · Finance operations", "Dev Lab · Modern learning"],
+    title: "Four focused products inside one calm system.",
+    body: "PromptKick, Content Catalyst, Dev Lab, and Turn questions to Text each get a desktop slot with a clear role, status, and view inside this workspace.",
+    status: "4 rooms online",
+    bullets: [
+      "PromptKick · AI workflow",
+      "Content Catalyst · Finance operations",
+      "Dev Lab · Modern learning",
+      "Turn questions to Text · Conversation intelligence",
+    ],
     stats: [
       { label: "PromptKick", value: "AI" },
       { label: "Content", value: "Ops" },
       { label: "Dev Lab", value: "Learn" },
+      { label: "Turn Q2T", value: "Talk" },
     ],
   },
   {
@@ -200,6 +206,17 @@ const productRooms = [
     summary: "A focused developer path for installing Neatve CLI, exploring APIs, and building useful product rooms faster.",
     signal: "Install → explore → build",
     details: ["Neatve CLI", "150 APIs", "JSON examples"],
+  },
+  {
+    id: "turn-questions-to-text",
+    name: "Turn questions to Text",
+    category: "Conversation intelligence",
+    status: "Live conversation room",
+    metric: "Stay in the moment",
+    url: "https://chat.neatve.com",
+    summary: "Listen to a live conversation and turn spoken questions into clear, grounded text guidance without breaking flow.",
+    signal: "Listen → transcribe → guide",
+    details: ["Live transcription", "Context-aware drafts", "Consent-based capture"],
   },
 ] as const;
 
@@ -551,7 +568,11 @@ export function AgenticDesktop() {
 
           <div className="agentic-panel-stack">
             <div className="agentic-middle-view">{renderMiddleView(activeSegment)}</div>
-            <div className="agentic-stat-grid">
+            <div
+              className={`agentic-stat-grid${
+                activeSegment.stats.length === 4 ? " stat-grid-4" : ""
+              }`}
+            >
               {activeSegment.stats.map((stat) => (
                 <div key={`${activeSegment.id}-${stat.label}`} className="agentic-stat">
                   <strong>{stat.value}</strong>

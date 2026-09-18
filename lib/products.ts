@@ -33,6 +33,8 @@ const promptKickFirefoxUrl =
 const contentCatalystUrl =
   process.env.NEXT_PUBLIC_CONTENT_CATALYST_URL || "https://content.neatve.com";
 const devLabUrl = process.env.NEXT_PUBLIC_DEV_LAB_URL || "https://learn.neatve.com";
+const turnQuestionsToTextUrl =
+  process.env.NEXT_PUBLIC_TURN_QUESTIONS_TO_TEXT_URL || "https://chat.neatve.com";
 
 export const products: Product[] = [
   {
@@ -173,6 +175,53 @@ export const products: Product[] = [
     links: [
       { label: "Neatve brief", href: "/app/dev-lab" },
       { label: "Open product", href: devLabUrl, external: true },
+    ],
+  },
+  {
+    slug: "turn-questions-to-text",
+    name: "Turn questions to Text",
+    label: "A quieter way to find your words",
+    category: "Conversation intelligence",
+    route: "/app/turn-questions-to-text",
+    summary:
+      "Turn questions to Text listens to a live conversation and turns spoken questions into clear, grounded text guidance, so the person can stay present instead of scrambling for a reply.",
+    pitch:
+      "Live speech becomes clear, context-aware text guidance while you keep your attention on the conversation, not on a transcript.",
+    audience: "Professionals in project discussions, practice sessions, and technical conversations",
+    price: "Pay-as-you-go credit, starting at €10",
+    status: "Live at chat.neatve.com",
+    accent: "var(--accent-violet)",
+    availability: [
+      "Live at chat.neatve.com",
+      "Live speech transcription with context-aware response drafts",
+      "A workspace that keeps the question, context, and response together",
+      "User-controlled, consent-based audio capture",
+      "Pay-as-you-go credit with no automatic renewal",
+    ],
+    metrics: [
+      { label: "Product type", value: "Conversation workspace" },
+      { label: "Core promise", value: "Stay in the moment" },
+      { label: "Live access", value: "chat.neatve.com" },
+    ],
+    highlights: [
+      "Grounded, reviewable text instead of an auto-pilot response",
+      "Private, account-protected access with local learning preferences",
+      "Keeps question, context, and possible response in one workspace",
+      "Built for conversations where following the thread matters",
+    ],
+    experience: [
+      "Real-time clarity without breaking eye contact or flow",
+      "Intentional listening, with the person controlling capture",
+      "A pay-as-you-go credit model that stays easy to evaluate",
+    ],
+    launch: {
+      label: "Open live app",
+      href: turnQuestionsToTextUrl,
+      note: "The live conversation workspace now opens directly at chat.neatve.com.",
+    },
+    links: [
+      { label: "Neatve brief", href: "/app/turn-questions-to-text" },
+      { label: "Open product", href: turnQuestionsToTextUrl, external: true },
     ],
   },
 ];
