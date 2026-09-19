@@ -31,11 +31,11 @@ const promptKickFirefoxUrl =
   process.env.NEXT_PUBLIC_PROMPTKICK_FIREFOX_URL ||
   "https://addons.mozilla.org/en-US/firefox/addon/prompt-saver-pro/";
 const incatyUrl =
-  process.env.NEXT_PUBLIC_INCATY_URL || "https://content.neatve.com";
-const algoDeskUrl = process.env.NEXT_PUBLIC_ALGODESK_URL || "https://learn.neatve.com";
+  process.env.NEXT_PUBLIC_INCATY_URL || "https://incaty.neatve.com";
+const algoDeskUrl = process.env.NEXT_PUBLIC_ALGODESK_URL || "https://algodesk.neatve.com";
 const turnQuestionsToTextUrl =
   process.env.NEXT_PUBLIC_TURN_QUESTIONS_TO_TEXT_URL || "https://chat.neatve.com";
-const whisperUrl = process.env.NEXT_PUBLIC_WHISPER_URL || "https://witram.neatve.com";
+const whisperUrl = process.env.NEXT_PUBLIC_WHISPER_URL || "https://whisper.neatve.com";
 
 export const products: Product[] = [
   {
@@ -96,10 +96,10 @@ export const products: Product[] = [
       "Upload, review, and approve invoices inside a workspace that feels more like a calm command room than another administrative form.",
     audience: "Freelancers, agencies, and small finance/operations teams who don't want a full procure-to-pay suite",
     price: "Free starter access with Pro expansion",
-    status: "Live at content.neatve.com",
+    status: "Live at incaty.neatve.com",
     accent: "var(--accent-emerald)",
     availability: [
-      "Live at content.neatve.com",
+      "Live at incaty.neatve.com",
       "Invoice intake, review, and approval flow",
       "Vendor context, workspace visibility, and audit shape",
       "Trust, pricing, and billing surfaces included",
@@ -108,7 +108,7 @@ export const products: Product[] = [
     metrics: [
       { label: "Product type", value: "Finance workspace" },
       { label: "Core promise", value: "Invoice flow with control" },
-      { label: "Live access", value: "content.neatve.com" },
+      { label: "Live access", value: "incaty.neatve.com" },
     ],
     highlights: [
       "A structured workflow instead of a dead-end upload screen",
@@ -124,7 +124,7 @@ export const products: Product[] = [
     launch: {
       label: "Open live app",
       href: incatyUrl,
-      note: "The live finance workspace now opens directly at content.neatve.com.",
+      note: "The live finance workspace now opens directly at incaty.neatve.com.",
     },
     links: [
       { label: "Neatve brief", href: "/app/incaty" },
@@ -143,10 +143,10 @@ export const products: Product[] = [
       "Structured coding-interview patterns and mastery reviews, packaged as one focused product instead of a scattered problem hunt.",
     audience: "Self-taught developers, career switchers, and candidates preparing for technical interviews",
     price: "Free preview with one-time full unlock",
-    status: "Live at learn.neatve.com",
+    status: "Live at algodesk.neatve.com",
     accent: "var(--accent-sky)",
     availability: [
-      "Live at learn.neatve.com",
+      "Live at algodesk.neatve.com",
       "Free preview entry point",
       "Full lesson and quiz workspace",
       "Progress-aware learning flow",
@@ -155,7 +155,7 @@ export const products: Product[] = [
     metrics: [
       { label: "Product type", value: "Interview prep platform" },
       { label: "Commercial shape", value: "Preview + full unlock" },
-      { label: "Live access", value: "learn.neatve.com" },
+      { label: "Live access", value: "algodesk.neatve.com" },
     ],
     highlights: [
       "Structured algorithm patterns and mastery reviews, not a random problem list",
@@ -171,7 +171,7 @@ export const products: Product[] = [
     launch: {
       label: "Open live app",
       href: algoDeskUrl,
-      note: "The live interview-prep product now opens directly at learn.neatve.com.",
+      note: "The live interview-prep product now opens directly at algodesk.neatve.com.",
     },
     links: [
       { label: "Neatve brief", href: "/app/algodesk" },
@@ -237,10 +237,10 @@ export const products: Product[] = [
       "A minimal, account-protected messaging surface with no noise, no feeds, and no public discovery.",
     audience: "Privacy-conscious individuals, close teams, and trusted small groups",
     price: "Free account access",
-    status: "Early access at witram.neatve.com",
+    status: "Early access at whisper.neatve.com",
     accent: "var(--accent-coral)",
     availability: [
-      "Live at witram.neatve.com",
+      "Live at whisper.neatve.com",
       "Encrypted conversations between signed-in accounts",
       "Simple email-based account creation and sign-in",
       "Protected password hashing, never stored in plain text",
@@ -248,7 +248,7 @@ export const products: Product[] = [
     metrics: [
       { label: "Product type", value: "Private messaging" },
       { label: "Core promise", value: "Account-protected by design" },
-      { label: "Live access", value: "witram.neatve.com" },
+      { label: "Live access", value: "whisper.neatve.com" },
     ],
     highlights: [
       "Encryption handled by design, not left to a settings toggle",
@@ -264,7 +264,7 @@ export const products: Product[] = [
     launch: {
       label: "Open live app",
       href: whisperUrl,
-      note: "The live encrypted messaging workspace now opens directly at witram.neatve.com.",
+      note: "The live encrypted messaging workspace now opens directly at whisper.neatve.com.",
     },
     links: [
       { label: "Neatve brief", href: "/app/whisper" },
