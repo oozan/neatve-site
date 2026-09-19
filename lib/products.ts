@@ -30,27 +30,27 @@ export type Product = {
 const promptKickFirefoxUrl =
   process.env.NEXT_PUBLIC_PROMPTKICK_FIREFOX_URL ||
   "https://addons.mozilla.org/en-US/firefox/addon/prompt-saver-pro/";
-const contentCatalystUrl =
-  process.env.NEXT_PUBLIC_CONTENT_CATALYST_URL || "https://content.neatve.com";
-const devLabUrl = process.env.NEXT_PUBLIC_DEV_LAB_URL || "https://learn.neatve.com";
+const incatyUrl =
+  process.env.NEXT_PUBLIC_INCATY_URL || "https://content.neatve.com";
+const algoDeskUrl = process.env.NEXT_PUBLIC_ALGODESK_URL || "https://learn.neatve.com";
 const turnQuestionsToTextUrl =
   process.env.NEXT_PUBLIC_TURN_QUESTIONS_TO_TEXT_URL || "https://chat.neatve.com";
 const whisperUrl = process.env.NEXT_PUBLIC_WHISPER_URL || "https://witram.neatve.com";
 
 export const products: Product[] = [
   {
-    slug: "promptkick",
-    name: "PromptKick",
+    slug: "prompt-saver-pro",
+    name: "Prompt Saver Pro",
     label: "AI workflow archive for people who live in prompts",
     category: "AI systems",
-    route: "/app/promptkick",
+    route: "/app/prompt-saver-pro",
     summary:
-      "PromptKick turns messy AI experimentation into a polished command layer for saving, replaying, and improving the prompt systems that actually work.",
+      "Prompt Saver Pro turns messy AI experimentation into a polished command layer for saving, replaying, and improving the prompt systems that actually work.",
     pitch:
       "Capture prompts, reusable context, and proven multi-step flows inside the browser so good AI work stops disappearing into old tabs.",
     audience: "Creators, consultants, operators, researchers, and premium AI users",
     price: "Freemium with a monthly premium tier",
-    status: "Live product",
+    status: "Live on Firefox Add-ons",
     accent: "var(--accent-gold)",
     availability: [
       "Live browser-store access",
@@ -77,24 +77,24 @@ export const products: Product[] = [
     launch: {
       label: "Open product",
       href: promptKickFirefoxUrl,
-      note: "PromptKick is available through its live product listing, with broader availability planned as the rollout expands.",
+      note: "Prompt Saver Pro is available through its live product listing, with broader browser availability planned as the rollout expands.",
     },
     links: [
       { label: "Open product", href: promptKickFirefoxUrl, external: true },
-      { label: "Neatve brief", href: "/app/promptkick" },
+      { label: "Neatve brief", href: "/app/prompt-saver-pro" },
     ],
   },
   {
-    slug: "content-catalyst",
-    name: "Content Catalyst",
+    slug: "incaty",
+    name: "Incaty",
     label: "An invoice command room for calm finance operations",
     category: "Operational finance",
-    route: "/app/content-catalyst",
+    route: "/app/incaty",
     summary:
-      "Content Catalyst gives finance teams a cleaner way to move invoices from intake to approval with visibility, control, and buyer-ready trust surfaces.",
+      "Incaty gives finance teams a cleaner way to move invoices from intake to approval with visibility, control, and buyer-ready trust surfaces.",
     pitch:
       "Upload, review, and approve invoices inside a workspace that feels more like a calm command room than another administrative form.",
-    audience: "Finance leads, operations teams, agencies, and modern back offices",
+    audience: "Freelancers, agencies, and small finance/operations teams who don't want a full procure-to-pay suite",
     price: "Free starter access with Pro expansion",
     status: "Live at content.neatve.com",
     accent: "var(--accent-emerald)",
@@ -114,7 +114,7 @@ export const products: Product[] = [
       "A structured workflow instead of a dead-end upload screen",
       "Vendor and invoice signals layered into the same operating view",
       "Subscriptions, billing state, and product access stay in sync",
-      "Trust pages are built into the commercial story from day one",
+      "Built as a lightweight approval layer, not a replacement for full ERP/AP suites",
     ],
     experience: [
       "A focused dashboard for moving invoice work forward",
@@ -123,25 +123,25 @@ export const products: Product[] = [
     ],
     launch: {
       label: "Open live app",
-      href: contentCatalystUrl,
+      href: incatyUrl,
       note: "The live finance workspace now opens directly at content.neatve.com.",
     },
     links: [
-      { label: "Neatve brief", href: "/app/content-catalyst" },
-      { label: "Open product", href: contentCatalystUrl, external: true },
+      { label: "Neatve brief", href: "/app/incaty" },
+      { label: "Open product", href: incatyUrl, external: true },
     ],
   },
   {
-    slug: "dev-lab",
-    name: "Dev Lab",
-    label: "A more elegant path into early-career software confidence",
-    category: "Modern learning",
-    route: "/app/dev-lab",
+    slug: "algodesk",
+    name: "AlgoDesk",
+    label: "A pattern-first roadmap for technical interview preparation",
+    category: "Technical interview prep",
+    route: "/app/algodesk",
     summary:
-      "Dev Lab turns career preparation into a structured premium learning experience instead of a scattered content hunt.",
+      "AlgoDesk is a technical-interview preparation platform: phased algorithm modules and mastery reviews, with a softer Dev Path on-ramp for earlier-career learners building confidence.",
     pitch:
-      "Lessons, checkpoints, interview drills, and a softer Dev Path on-ramp are packaged as one focused product for ambitious learners.",
-    audience: "Self-taught learners, career switchers, and developers building confidence",
+      "Structured coding-interview patterns and mastery reviews, packaged as one focused product instead of a scattered problem hunt.",
+    audience: "Self-taught developers, career switchers, and candidates preparing for technical interviews",
     price: "Free preview with one-time full unlock",
     status: "Live at learn.neatve.com",
     accent: "var(--accent-sky)",
@@ -153,29 +153,29 @@ export const products: Product[] = [
       "One-time unlock for the complete experience",
     ],
     metrics: [
-      { label: "Product type", value: "Learning experience" },
+      { label: "Product type", value: "Interview prep platform" },
       { label: "Commercial shape", value: "Preview + full unlock" },
       { label: "Live access", value: "learn.neatve.com" },
     ],
     highlights: [
-      "Structured tracks for core skills and opportunity-focused review",
-      "Dev Path lowers the intimidation barrier for earlier learners",
+      "Structured algorithm patterns and mastery reviews, not a random problem list",
+      "Dev Path lowers the intimidation barrier for earlier-career learners",
       "Mini challenges, lessons, and checkpoints stay inside one flow",
-      "It behaves like a focused education product, not a static article pile",
+      "It behaves like a focused interview-prep product, not a static article pile",
     ],
     experience: [
-      "A calmer learning path for people preparing for real opportunities",
+      "A calmer prep path for people getting ready for real interviews",
       "Progress-aware lessons that keep momentum visible",
       "A preview-to-unlock model that makes the offer easy to evaluate",
     ],
     launch: {
       label: "Open live app",
-      href: devLabUrl,
-      note: "The live learning product now opens directly at learn.neatve.com.",
+      href: algoDeskUrl,
+      note: "The live interview-prep product now opens directly at learn.neatve.com.",
     },
     links: [
-      { label: "Neatve brief", href: "/app/dev-lab" },
-      { label: "Open product", href: devLabUrl, external: true },
+      { label: "Neatve brief", href: "/app/algodesk" },
+      { label: "Open product", href: algoDeskUrl, external: true },
     ],
   },
   {
@@ -189,15 +189,15 @@ export const products: Product[] = [
     pitch:
       "Live speech becomes clear, context-aware text guidance while you keep your attention on the conversation, not on a transcript.",
     audience: "Professionals in project discussions, practice sessions, and technical conversations",
-    price: "Pay-as-you-go credit, starting at €10",
-    status: "Live at chat.neatve.com",
+    price: "Pay-as-you-go credit, planned from €10 (not yet purchasable)",
+    status: "Early access at chat.neatve.com — token purchase not yet live",
     accent: "var(--accent-violet)",
     availability: [
       "Live at chat.neatve.com",
       "Live speech transcription with context-aware response drafts",
       "A workspace that keeps the question, context, and response together",
       "User-controlled, consent-based audio capture",
-      "Pay-as-you-go credit with no automatic renewal",
+      "Pay-as-you-go credit model planned; purchasing is not live yet",
     ],
     metrics: [
       { label: "Product type", value: "Conversation workspace" },
@@ -213,7 +213,7 @@ export const products: Product[] = [
     experience: [
       "Real-time clarity without breaking eye contact or flow",
       "Intentional listening, with the person controlling capture",
-      "A pay-as-you-go credit model that stays easy to evaluate",
+      "Free to try today; paid credit packs are planned, not yet available",
     ],
     launch: {
       label: "Open live app",
@@ -228,33 +228,33 @@ export const products: Product[] = [
   {
     slug: "whisper",
     name: "Whisper",
-    label: "Private by design, for conversations that should stay that way",
+    label: "A quiet, account-protected space for conversations that should stay private",
     category: "Private messaging",
     route: "/app/whisper",
     summary:
-      "Whisper is a focused, end-to-end encrypted chat experience built for private conversations between people who already trust each other.",
+      "Whisper is a focused, account-protected chat experience built for private conversations between people who already trust each other. It's an early product: no independent security audit or published protocol documentation exists yet.",
     pitch:
-      "A minimal, encrypted messaging surface with no noise, no feeds, and no guesswork about who can read what you send.",
+      "A minimal, account-protected messaging surface with no noise, no feeds, and no public discovery.",
     audience: "Privacy-conscious individuals, close teams, and trusted small groups",
     price: "Free account access",
-    status: "Live at witram.neatve.com",
+    status: "Early access at witram.neatve.com",
     accent: "var(--accent-coral)",
     availability: [
       "Live at witram.neatve.com",
-      "End-to-end encrypted conversations",
+      "Encrypted conversations between signed-in accounts",
       "Simple email-based account creation and sign-in",
       "Protected password hashing, never stored in plain text",
     ],
     metrics: [
-      { label: "Product type", value: "Encrypted messaging" },
-      { label: "Core promise", value: "Private by design" },
+      { label: "Product type", value: "Private messaging" },
+      { label: "Core promise", value: "Account-protected by design" },
       { label: "Live access", value: "witram.neatve.com" },
     ],
     highlights: [
       "Encryption handled by design, not left to a settings toggle",
       "A quiet, minimal interface with nothing competing for attention",
       "Account security built around protected password hashes",
-      "Built for trusted contacts, not public discovery",
+      "Built for trusted contacts, not public discovery — no published security audit yet",
     ],
     experience: [
       "A calm, distraction-free way to message people you trust",

@@ -22,12 +22,12 @@ export function CookieBanner() {
         <span aria-hidden>×</span>
       </button>
       <div className="cookie-banner-copy">
-        <h2>Legally-required cookie banner</h2>
+        <h2>Cookie notice</h2>
         <p className="cookie-banner-lead">
           Neatve doesn&apos;t use third-party cookies, only a single in-house cookie.
         </p>
         <p>
-          No data is sent to a third party. Ursula von der Leyen would be so proud.
+          No data is sent to a third party or used for advertising.
         </p>
       </div>
       <div className="cookie-banner-figure" aria-hidden>

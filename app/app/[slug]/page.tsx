@@ -24,11 +24,35 @@ export async function generateMetadata({
     };
   }
 
+  const url = `https://neatve.com${product.route}`;
+
   return {
     title: product.name,
     description: product.summary,
     alternates: {
       canonical: product.route,
+    },
+    openGraph: {
+      title: `${product.name} | Neatve`,
+      description: product.summary,
+      url,
+      siteName: "Neatve",
+      images: [
+        {
+          url: "/brand/neatve-mark.png",
+          width: 512,
+          height: 512,
+          alt: "Neatve mark",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary",
+      title: `${product.name} | Neatve`,
+      description: product.summary,
+      images: ["/brand/neatve-mark.png"],
     },
   };
 }

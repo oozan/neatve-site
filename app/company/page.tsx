@@ -35,11 +35,10 @@ export default function CompanyPage() {
         <span className="eyebrow">Company profile</span>
         <h1>Neatve builds focused software with a calm commercial edge.</h1>
         <p className="lead">
-          Neatve is a private software house behind PromptKick, Content
-          Catalyst, Dev Lab, Turn questions to Text, and Whisper. The company
-          works around a simple standard: useful products, precise
-          positioning, and launch surfaces that make the software easier to
-          trust.
+          Neatve is a private software house behind Prompt Saver Pro, Incaty,
+          AlgoDesk, Turn questions to Text, and Whisper. The company works
+          around a simple standard: useful products, precise positioning, and
+          launch surfaces that make the software easier to trust.
         </p>
         <div className="hero-actions">
           <Link className="button button-primary" href="/app">

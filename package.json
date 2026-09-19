@@ -12,6 +12,7 @@
     "cli:live": "npm --prefix packages/cli run check:live"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "next": "^16.2.7",
     "nodemailer": "^8.0.5",
     "react": "19.2.3",

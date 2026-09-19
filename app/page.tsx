@@ -164,21 +164,21 @@ export default function HomePage() {
             <div className="product-node node-prompt">
               <span className="node-mark">P</span>
               <div>
-                <strong>PromptKick</strong>
+                <strong>Prompt Saver Pro</strong>
                 <small>Brief captured</small>
               </div>
             </div>
             <div className="product-node node-catalyst">
-              <span className="node-mark">C</span>
+              <span className="node-mark">I</span>
               <div>
-                <strong>Content Catalyst</strong>
+                <strong>Incaty</strong>
                 <small>Approval synced</small>
               </div>
             </div>
             <div className="product-node node-learning">
-              <span className="node-mark">D</span>
+              <span className="node-mark">A</span>
               <div>
-                <strong>Dev Lab</strong>
+                <strong>AlgoDesk</strong>
                 <small>Progress saved</small>
               </div>
             </div>
@@ -274,7 +274,7 @@ export default function HomePage() {
                 <span />
                 <span />
               </div>
-              <span className="scene-window-title">Content Catalyst · Invoice review</span>
+              <span className="scene-window-title">Incaty · Invoice review</span>
               <span className="scene-live-badge">Live</span>
             </div>
             <div className="invoice-scene">
@@ -407,7 +407,7 @@ export default function HomePage() {
                 <span />
                 <span />
               </div>
-              <span className="scene-window-title">PromptKick · Capture</span>
+              <span className="scene-window-title">Prompt Saver Pro · Capture</span>
             </div>
             <div className="prompt-scene">
               <div className="scene-ambient-glow" aria-hidden />
@@ -464,7 +464,7 @@ export default function HomePage() {
               <div className="sync-toast prompt-sync-toast" aria-hidden>
                 <span className="sync-toast-icon">✓</span>
                 <div>
-                  <strong>Added to PromptKick</strong>
+                  <strong>Added to Prompt Saver Pro</strong>
                   <small>Private collection · now</small>
                 </div>
               </div>
@@ -489,7 +489,7 @@ export default function HomePage() {
                 <span />
                 <span />
               </div>
-              <span className="scene-window-title">Dev Lab · Lesson</span>
+              <span className="scene-window-title">AlgoDesk · Lesson</span>
             </div>
             <div className="learning-scene">
               <div className="scene-ambient-glow" aria-hidden />
