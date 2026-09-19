@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AgenticDesktop } from "@/components/agentic-desktop";
-import { CookieBanner } from "@/components/cookie-banner";
 import { CountUpNumber } from "@/components/count-up-number";
 import { Mascot } from "@/components/mascot";
 import { MotionObserver } from "@/components/motion-observer";
@@ -83,7 +82,6 @@ export default function HomePage() {
   return (
     <main className="brand-shell">
       <MotionObserver />
-      <CookieBanner />
       <SiteHeader tag="Private software house" navLinks={navLinks} />
       <AgenticDesktop />
 
