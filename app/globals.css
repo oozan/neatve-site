@@ -113,7 +113,7 @@ code {
 .cookie-banner {
   position: fixed;
   right: max(16px, calc((100vw - 1200px) / 2));
-  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   z-index: 220;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 176px;
