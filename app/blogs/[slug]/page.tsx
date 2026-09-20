@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     return { title: "Post not found" };
   }
 
-  const url = `https://neatve.com/blogs/${post.slug}`;
+  const url = `https://blog.neatve.com/${post.slug}`;
 
   return {
     title: post.title,
     description: post.excerpt,
     alternates: {
-      canonical: `/blogs/${post.slug}`,
+      canonical: url,
     },
     openGraph: {
       title: `${post.title} | Neatve`,
