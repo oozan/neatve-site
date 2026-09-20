@@ -5,6 +5,7 @@ const footerLinks = [
   { href: "/app", label: "Products" },
   { href: "/dev", label: "Developer Guide" },
   { href: "/archive", label: "Archive" },
+  { href: "/blogs", label: "Blog" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },

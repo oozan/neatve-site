@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
+import { getAllBlogPosts, formatBlogDate } from "@/lib/blog";
+
+export const metadata: Metadata = {
+  title: "Blog",
+  description:
+    "Plain notes on building Neatve as a one-person software house: product updates, build notes, and honest state-of-the-product updates.",
+  alternates: {
+    canonical: "/blogs",
+  },
+};
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/app", label: "Collection" },
+  { href: "/company", label: "Company" },
+  { href: "/blogs", label: "Blog" },
+  { href: "/contact", label: "Inquiries" },
+];
+
+export default function BlogIndexPage() {
+  const posts = getAllBlogPosts();
+
+  return (
+    <main className="brand-shell archive-page">
+      <SiteHeader tag="Blog" navLinks={navLinks} />
+
+      <section className="legal-hero">
+        <span className="eyebrow">Neatve blog</span>
+        <h1>Notes from building Neatve.</h1>
+        <p className="lead">
+          Short, plain write-ups on product updates, build decisions, and the
+          honest current state of things across the collection — posted as
+          they happen, not polished after the fact.
+        </p>
+      </section>
+
+      <section className="section-block legal-grid">
+        {posts.length === 0 ? (
+          <article className="detail-card blog-empty-card">
+            <h2>Nothing published yet</h2>
+            <p>The first post is on its way. Check back soon.</p>
+          </article>
+        ) : (
+          posts.map((post) => (
+            <article key={post.slug} className="detail-card blog-card">
+              <div className="archive-meta-row">
+                <span>{formatBlogDate(post.date)}</span>
+                <span>{post.readingTime}</span>
+                {post.tags.slice(0, 2).map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+              <h2>{post.title}</h2>
+              <p>{post.excerpt}</p>
+              <Link className="button button-secondary" href={`/blogs/${post.slug}`}>
+                Read post
+              </Link>
+            </article>
+          ))
+        )}
+      </section>
+    </main>
+  );
+}
