@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     return { title: "Post not found" };
   }
 
-  const url = `https://blog.neatve.com/${post.slug}`;
+  const url = `https://neatve.com/blogs/${post.slug}`;
 
   return {
     title: post.title,

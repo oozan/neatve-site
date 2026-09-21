@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "Plain notes on building Neatve as a one-person software house: product updates, build notes, and honest state-of-the-product updates.",
   alternates: {
-    canonical: "https://blog.neatve.com",
+    canonical: "https://neatve.com/blogs",
   },
 };
 

@@ -3,7 +3,6 @@ import { products } from "@/lib/products";
 import { getAllBlogPosts } from "@/lib/blog";
 
 const baseUrl = "https://neatve.com";
-const blogBaseUrl = "https://blog.neatve.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -23,12 +22,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  // The blog lives at blog.neatve.com (see middleware.ts), so its sitemap
-  // entries point there rather than at neatve.com/blogs.
   const blogEntries = [
-    { url: blogBaseUrl, lastModified: new Date() },
+    { url: `${baseUrl}/blogs`, lastModified: new Date() },
     ...getAllBlogPosts().map((post) => ({
-      url: `${blogBaseUrl}/${post.slug}`,
+      url: `${baseUrl}/blogs/${post.slug}`,
       lastModified: new Date(),
     })),
   ];
