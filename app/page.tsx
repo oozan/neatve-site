@@ -44,33 +44,6 @@ const benefitCards = [
   { value: 24, suffix: "/7", label: "Self-guided access", text: "Visitors can explore, qualify, and enter products independently." },
 ];
 
-const testimonialCards = [
-  {
-    focus: "First impression",
-    prompt: "How the signup and first few minutes felt.",
-  },
-  {
-    focus: "A specific result",
-    prompt: "One concrete outcome — a number, a saved hour, a shipped thing.",
-  },
-  {
-    focus: "Output quality",
-    prompt: "What they thought of what Neatve actually produced.",
-  },
-  {
-    focus: "Support experience",
-    prompt: "How a real question or issue got handled.",
-  },
-  {
-    focus: "Before vs. after",
-    prompt: "What they used before, and why they switched.",
-  },
-  {
-    focus: "Long-term use",
-    prompt: "Why they're still using it months later.",
-  },
-];
-
 const faqItems = [
   {
     question: "What is Neatve?",
@@ -867,35 +840,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section-block testimonials-section" data-reveal>
-        <div className="section-intro centered">
-          <span className="section-number">05</span>
-          <span className="section-kicker">Voices</span>
-          <h2>What customers will be able to say.</h2>
-          <p>
-            Real testimonials go here as they come in. Each slot below is a
-            placeholder showing the kind of feedback that belongs in it —
-            not a live quote yet.
-          </p>
-        </div>
-        <div className="testimonial-grid">
-          {testimonialCards.map((card, index) => (
-            <article key={card.focus} className="testimonial-card">
-              <div className="testimonial-card-head">
-                <Mascot size={40} animated={false} wave={index % 3 === 0} />
-                <span className="testimonial-badge">Sample</span>
-              </div>
-              <p className="testimonial-focus">{card.focus}</p>
-              <p className="testimonial-prompt">{card.prompt}</p>
-              <p className="testimonial-attribution">Customer name — role</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="section-block faq-section" data-reveal>
         <div className="section-intro">
-          <span className="section-number">06</span>
+          <span className="section-number">05</span>
           <span className="section-kicker">FAQ</span>
           <h2>Everything you need to know upfront.</h2>
         </div>
