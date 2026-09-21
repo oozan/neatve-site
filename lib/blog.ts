@@ -50,7 +50,9 @@ function readPostFile(filename: string): BlogPost {
 
 function getAllPostFilenames(): string[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
-  return fs.readdirSync(BLOG_DIR).filter((file) => file.endsWith(".md"));
+  return fs
+    .readdirSync(BLOG_DIR)
+    .filter((file) => file.endsWith(".md") && file.toLowerCase() !== "readme.md");
 }
 
 export function getAllBlogPosts({ includeDrafts = false }: { includeDrafts?: boolean } = {}): BlogPost[] {
