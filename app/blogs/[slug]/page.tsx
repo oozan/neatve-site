@@ -36,18 +36,16 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       type: "article",
       images: [
         {
-          url: "/brand/neatve-mark.png",
-          width: 512,
-          height: 512,
-          alt: "Neatve mark",
+          url: post.coverImage ?? "/brand/neatve-mark.png",
+          alt: post.title,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: `${post.title} | Neatve`,
       description: post.excerpt,
-      images: ["/brand/neatve-mark.png"],
+      images: [post.coverImage ?? "/brand/neatve-mark.png"],
     },
   };
 }
@@ -79,6 +77,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <h1>{post.title}</h1>
         <p className="lead">{post.excerpt}</p>
       </article>
+
+      {post.coverImage ? (
+        <figure className="blog-cover">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={post.coverImage} alt={post.title} />
+        </figure>
+      ) : null}
 
       <section className="section-block">
         <div

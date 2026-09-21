@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { getAllBlogPosts, formatBlogDate } from "@/lib/blog";
@@ -46,6 +47,16 @@ export default function BlogIndexPage() {
         ) : (
           posts.map((post) => (
             <article key={post.slug} className="detail-card blog-card">
+              {post.coverImage ? (
+                <div className="blog-card-thumb">
+                  <Image
+                    src={post.coverImage}
+                    alt=""
+                    fill
+                    sizes="(max-width: 760px) 100vw, 560px"
+                  />
+                </div>
+              ) : null}
               <div className="archive-meta-row">
                 <span>{formatBlogDate(post.date)}</span>
                 <span>{post.readingTime}</span>
