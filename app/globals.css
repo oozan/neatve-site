@@ -1083,6 +1083,7 @@ h3 {
   position: absolute;
   bottom: -3%;
   animation: bubbleRisePage 20s ease-in infinite;
+  will-change: transform, opacity;
 }.page-bubbles-left .cinema-bubble {
   left: 0;
 }.page-bubbles-right .cinema-bubble {
@@ -1091,12 +1092,12 @@ h3 {
   display: block;
   filter: drop-shadow(0 8px 14px rgba(11, 31, 22, 0.22));
 }.cinema-bubble-1 { margin-left: 6px; animation-duration: 21s; animation-delay: 0s; }.cinema-bubble-2 { margin-left: 34px; animation-duration: 17s; animation-delay: 3.2s; }.cinema-bubble-3 { margin-left: 58px; animation-duration: 24s; animation-delay: 7.5s; }.cinema-bubble-4 { margin-left: 20px; animation-duration: 16s; animation-delay: 11s; }.cinema-bubble-5 { margin-left: 46px; animation-duration: 26s; animation-delay: 14.5s; }.cinema-bubble-6 { margin-left: 12px; animation-duration: 19s; animation-delay: 18s; }.cinema-bubble-7 { margin-right: 6px; animation-duration: 18.5s; animation-delay: 1.6s; }.cinema-bubble-8 { margin-right: 34px; animation-duration: 22s; animation-delay: 5s; }.cinema-bubble-9 { margin-right: 58px; animation-duration: 15.5s; animation-delay: 9s; }.cinema-bubble-10 { margin-right: 20px; animation-duration: 25s; animation-delay: 12.5s; }.cinema-bubble-11 { margin-right: 46px; animation-duration: 17.5s; animation-delay: 16s; }.cinema-bubble-12 { margin-right: 12px; animation-duration: 23s; animation-delay: 19.5s; }@keyframes bubbleRisePage {
-  0% { opacity: 0; bottom: -3%; transform: scale(0.6); }
-  6% { opacity: 1; bottom: 3%; transform: scale(0.9); }
-  50% { opacity: 1; bottom: 52%; transform: scale(1); }
-  86% { opacity: 1; bottom: 92%; transform: scale(1.14); }
-  95% { opacity: 0.5; bottom: 102%; transform: scale(1.32); }
-  100% { opacity: 0; bottom: 108%; transform: scale(1.32); }
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  6% { opacity: 1; transform: translateY(-9vh) scale(0.9); }
+  50% { opacity: 1; transform: translateY(-165vh) scale(1); }
+  86% { opacity: 1; transform: translateY(-284vh) scale(1.14); }
+  95% { opacity: 0.5; transform: translateY(-315vh) scale(1.32); }
+  100% { opacity: 0; transform: translateY(-347vh) scale(1.32); }
 }.cinema-card {
   position: relative;
   overflow: hidden;
