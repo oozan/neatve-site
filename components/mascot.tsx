@@ -8,6 +8,11 @@ type MascotProps = {
    *  a snappier, more exaggerated bounce — a louder, manga-energy take on
    *  the standard face. */
   anime?: boolean;
+  /** Decorative sparkle accents. Off by default so the mark reads calm
+   *  enough for a finance/B2B context; opt in for lighter moments (empty
+   *  states, celebratory toasts, marketing pages for the more playful
+   *  products). */
+  sparkle?: boolean;
 };
 
 /**
@@ -22,6 +27,7 @@ export function Mascot({
   animated = true,
   wave = false,
   anime = false,
+  sparkle = false,
 }: MascotProps) {
   return (
     <svg
@@ -36,8 +42,8 @@ export function Mascot({
     >
       <defs>
         <linearGradient id="mascotGradient" x1="14" y1="8" x2="112" y2="118" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38b56b" />
-          <stop offset="55%" stopColor="#14c9b0" />
+          <stop offset="0%" stopColor="#2f7d52" />
+          <stop offset="55%" stopColor="#0f8f7a" />
           <stop offset="100%" stopColor="#7bd7c7" />
         </linearGradient>
         <mask id="mascotBite">
@@ -92,10 +98,10 @@ export function Mascot({
         </g>
       ) : (
         <g>
-          <circle className="mascot-blush" cx="62" cy="83" r="5.5" fill="#e7b84d" opacity="0.4" />
-          <circle className="mascot-blush" cx="102" cy="83" r="5.5" fill="#e7b84d" opacity="0.4" />
-          <circle className="mascot-eye" cx="70" cy="70" r="6.5" fill="#0b1f16" />
-          <circle className="mascot-eye" cx="94" cy="70" r="6.5" fill="#0b1f16" />
+          <circle className="mascot-blush" cx="62" cy="83" r="5" fill="#b8863a" opacity="0.22" />
+          <circle className="mascot-blush" cx="102" cy="83" r="5" fill="#b8863a" opacity="0.22" />
+          <circle className="mascot-eye" cx="70" cy="70" r="5.8" fill="#0b1f16" />
+          <circle className="mascot-eye" cx="94" cy="70" r="5.8" fill="#0b1f16" />
           <path
             className="mascot-mouth"
             d="M68 90c6 7 20 7 26 0"
@@ -107,11 +113,11 @@ export function Mascot({
         </g>
       )}
 
-      {!anime && (
+      {sparkle && !anime && (
         <>
-          <circle className="mascot-sparkle mascot-sparkle-a" cx="24" cy="18" r="3.2" fill="#e7b84d" />
+          <circle className="mascot-sparkle mascot-sparkle-a" cx="24" cy="18" r="3.2" fill="#b8863a" />
           {!wave && (
-            <circle className="mascot-sparkle mascot-sparkle-b" cx="108" cy="26" r="2.4" fill="#14c9b0" />
+            <circle className="mascot-sparkle mascot-sparkle-b" cx="108" cy="26" r="2.4" fill="#0f8f7a" />
           )}
         </>
       )}

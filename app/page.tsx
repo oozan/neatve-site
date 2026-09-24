@@ -105,14 +105,13 @@ export default function HomePage() {
       <section className="saas-hero" data-reveal data-motion-scene>
         <div className="hero-copy">
           <Mascot size={56} className="hero-mascot" />
-          <span className="eyebrow">Welcome to Neatve</span>
-          <h1>Focused software products with one calm company layer.</h1>
+          <span className="eyebrow">Neatve · software house</span>
+          <h1>Small, precise tools for the parts of a business that can&rsquo;t be sloppy.</h1>
           <p className="lead">
-            Neatve builds and presents sharp software for AI workflow,
-            operational finance, early-career learning, real-time
-            conversation guidance, and private encrypted messaging. Each
-            product gets a clear brief, a trustworthy surface, and a direct
-            path into the live experience.
+            Neatve builds focused software for work where a mistake costs
+            money or trust: approving an invoice, prepping for a technical
+            interview, keeping a private conversation private. Five products,
+            one small team, no bloat.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/app">

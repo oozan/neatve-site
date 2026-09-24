@@ -1,36 +1,36 @@
 :root {
-  --bg: #f2faf6;
+  --bg: #f7f5ee;
   --surface: #ffffff;
-  --surface-soft: #e9f7f1;
-  --surface-green: #dff4d5;
-  --ink: #0b1f16;
+  --surface-soft: #f1efe1;
+  --surface-green: #e4f2ea;
+  --ink: #12241c;
   --text: #16281f;
   --muted: #59736a;
   --muted-strong: #294438;
-  --line: rgba(11, 31, 22, 0.09);
-  --line-strong: rgba(11, 31, 22, 0.17);
-  --accent-emerald: #38b56b;
-  --accent-aqua: #14c9b0;
-  --accent-cyan: #7bd7c7;
-  --accent-gold: #e7b84d;
+  --line: rgba(18, 36, 28, 0.13);
+  --line-strong: rgba(18, 36, 28, 0.22);
+  --accent-emerald: #2f7d52;
+  --accent-aqua: #0f8f7a;
+  --accent-cyan: #6ec2b3;
+  --accent-gold: #b8863a;
   --accent-sky: #cfe3f2;
   --accent-violet: #8b6bff;
   --accent-pink: #ff7ec4;
   --accent-coral: #ff9a6c;
   --shadow: 0 22px 64px rgba(12, 46, 36, 0.13);
   --shadow-soft: 0 12px 34px rgba(12, 46, 36, 0.09);
-  --font-size-hero: clamp(3.5rem, 8vw, 7.4rem);
+  --font-size-hero: clamp(3.2rem, 7vw, 6.2rem);
   --anchor-offset: 118px;
-  --glow-shadow: 0 16px 40px rgba(56, 181, 107, 0.22), 0 6px 18px rgba(20, 201, 176, 0.18);
+  --glow-shadow: 0 16px 40px rgba(47, 125, 82, 0.16), 0 6px 18px rgba(15, 143, 122, 0.12);
   --mesh-bg:
-    radial-gradient(680px circle at 8% 6%, rgba(56, 181, 107, 0.2), transparent 55%),
-    radial-gradient(620px circle at 88% 4%, rgba(20, 201, 176, 0.22), transparent 52%),
-    radial-gradient(720px circle at 78% 70%, rgba(123, 215, 199, 0.2), transparent 55%),
-    radial-gradient(560px circle at 4% 78%, rgba(231, 184, 77, 0.1), transparent 52%),
-    linear-gradient(180deg, #fbfffc 0%, var(--bg) 42%, #eefaf5 100%);
-  --glass-surface: rgba(255, 255, 255, 0.62);
-  --glass-surface-strong: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.55);
+    radial-gradient(680px circle at 8% 6%, rgba(47, 125, 82, 0.12), transparent 55%),
+    radial-gradient(620px circle at 88% 4%, rgba(15, 143, 122, 0.13), transparent 52%),
+    radial-gradient(720px circle at 78% 70%, rgba(110, 194, 179, 0.11), transparent 55%),
+    radial-gradient(560px circle at 4% 78%, rgba(184, 134, 58, 0.08), transparent 52%),
+    linear-gradient(180deg, #fdfcf6 0%, var(--bg) 42%, #f3f1e5 100%);
+  --glass-surface: rgba(255, 255, 255, 0.68);
+  --glass-surface-strong: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.6);
   --glass-blur: blur(22px);
 }
 
