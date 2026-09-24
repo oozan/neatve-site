@@ -28,8 +28,8 @@
     radial-gradient(720px circle at 78% 70%, rgba(110, 194, 179, 0.11), transparent 55%),
     radial-gradient(560px circle at 4% 78%, rgba(184, 134, 58, 0.08), transparent 52%),
     linear-gradient(180deg, #fdfcf6 0%, var(--bg) 42%, #f3f1e5 100%);
-  --glass-surface: rgba(255, 255, 255, 0.68);
-  --glass-surface-strong: rgba(255, 255, 255, 0.82);
+  --glass-surface: rgba(255, 255, 255, 0.78);
+  --glass-surface-strong: rgba(252, 251, 245, 0.96);
   --glass-border: rgba(255, 255, 255, 0.6);
   --glass-blur: blur(22px);
 }
@@ -53,8 +53,8 @@ html[data-theme="dark"] {
     radial-gradient(620px circle at 92% 6%, rgba(20, 201, 176, 0.18), transparent 52%),
     radial-gradient(640px circle at 80% 74%, rgba(123, 215, 199, 0.14), transparent 55%),
     linear-gradient(180deg, #04100c33 0%, var(--bg) 46%, #030b08 100%);
-  --glass-surface: rgba(13, 33, 26, 0.6);
-  --glass-surface-strong: rgba(13, 33, 26, 0.78);
+  --glass-surface: rgba(13, 33, 26, 0.72);
+  --glass-surface-strong: rgba(9, 24, 19, 0.96);
   --glass-border: rgba(255, 255, 255, 0.09);
 }
 
