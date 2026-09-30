@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   const bookId = body?.bookId;
 
   const book = bookId ? getLibraryBook(bookId) : undefined;
-  if (!book) {
+  if (!book || !book.priceEnvVar) {
     return NextResponse.json({ error: "Unknown book." }, { status: 404 });
   }
 
