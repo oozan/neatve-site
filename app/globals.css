@@ -5445,3 +5445,11 @@ html[data-experience="agentic"] .site-footer {
   }}.blog-card .button {
   justify-self: start;
 }
+.site-footer-badge {
+  display: inline-block;
+  margin-top: 12px;
+}
+.site-footer-badge img {
+  display: block;
+  height: auto;
+}
