@@ -5449,9 +5449,16 @@ html[data-experience="agentic"] .site-footer {
   border-radius: 24px;
 }
 
+/* Not display: none. The other mascots reuse this one's SVG gradient. */
 @media (max-width: 360px) {
   .header-mascot {
-    display: none;
+    position: absolute;
+    opacity: 0;
+  }
+
+  .topnav a {
+    padding: 10px 6px;
+    font-size: 0.82rem;
   }
 }
 

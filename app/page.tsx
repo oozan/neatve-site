@@ -11,7 +11,7 @@ import styles from "./home.module.css";
 
 const title = "Neatve | Simple software for everyday jobs";
 const description =
-  "Six small products that each do one job: check a WordPress site for accessibility, approve invoices, save AI prompts, prepare for coding interviews and more. Free to try.";
+  "Six small products that each do one job: check a WordPress site for accessibility, approve invoices, save AI prompts, prepare for coding interviews and more. Five are free to start.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -52,7 +52,7 @@ const faqItems = [
   {
     question: "What do they cost?",
     answer:
-      "You can start with every product for free. The WordPress plugin is completely free, and some of the others have a paid plan or a one-time payment for more.",
+      "The WordPress plugin is free, and so is Whisper while it is in early access. Prompt Saver Pro, Incaty and AlgoDesk are free to start, and you pay if you want more. Turn questions to Text needs €10 of credit before you can use it.",
   },
   {
     question: "How do I get help?",
@@ -91,7 +91,7 @@ export default function HomePage() {
           <h1>Simple software for everyday jobs</h1>
           <p className="lead">
             Neatve makes six small products. Each one does one job, from fixing a
-            WordPress site to approving invoices. You can try them all for free.
+            WordPress site to approving invoices. Five of them are free to start.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="#products">

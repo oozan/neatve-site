@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const facts = [
   "Six products, all online today",
-  "Every product is free to start",
+  "Five of the six are free to start",
   "Turn questions to Text and Whisper are in early access, so they are still changing",
   "Questions about any product go to the same contact page",
 ];
@@ -48,8 +48,8 @@ export default function CompanyPage() {
         <article className="detail-card">
           <h2>How we work</h2>
           <p>
-            Each product does one job and stays small. You can try it before you
-            pay, and its page tells you what it costs.
+            Each product does one job and stays small. Its page tells you
+            what it does, what it costs and what it can’t do yet.
           </p>
         </article>
         <article className="detail-card">

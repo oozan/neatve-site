@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { Mascot } from "@/components/mascot";
 import { SiteHeader } from "@/components/site-header";
 import { getProductBySlug, products } from "@/lib/products";
+import styles from "./product.module.css";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -11,7 +13,7 @@ type ProductPageProps = {
 export async function generateStaticParams() {
   // Access Audit has its own page in app/app/neatve-access-audit.
   return products
-    .filter((product) => product.slug !== "neatve-access-audit")
+    .filter((product) => product.page)
     .map((product) => ({ slug: product.slug }));
 }
 
@@ -21,23 +23,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductBySlug(slug);
 
-  if (!product) {
+  if (!product?.page) {
     return {
-      title: "Product not found | Neatve",
+      title: "Product not found",
     };
   }
 
   const url = `https://neatve.com${product.route}`;
 
   return {
-    title: product.name,
-    description: product.summary,
+    title: `${product.name}: ${product.page.title}`,
+    description: product.plain.does,
     alternates: {
       canonical: product.route,
     },
     openGraph: {
-      title: `${product.name} | Neatve`,
-      description: product.summary,
+      title: `${product.name}: ${product.page.title} | Neatve`,
+      description: product.plain.does,
       url,
       siteName: "Neatve",
       images: [
@@ -53,8 +55,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary",
-      title: `${product.name} | Neatve`,
-      description: product.summary,
+      title: `${product.name}: ${product.page.title} | Neatve`,
+      description: product.plain.does,
       images: ["/brand/neatve-mark.png"],
     },
   };
@@ -64,158 +66,90 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
 
-  if (!product) {
+  if (!product?.page) {
     notFound();
   }
 
+  const { name, plain, launch, page } = product;
+
   return (
     <main className="brand-shell">
-      <SiteHeader tag={product.name} />
+      <SiteHeader tag="Products" />
 
-      <section className="product-hero">
+      <section className={`product-hero ${styles.hero}`}>
         <div className="product-hero-copy">
-          <span className="eyebrow">{product.category}</span>
-          <h1>{product.name}</h1>
-          <p className="product-hero-label">{product.label}</p>
-          <p className="lead">{product.pitch}</p>
+          <Mascot size={56} className={styles.mascot} />
+          <p className={styles.name}>{name}</p>
+          <h1 className={styles.title}>{page.title}</h1>
+          <p className="lead">{plain.does}</p>
 
           <div className="hero-actions">
-            <a
-              className="button button-primary"
-              href={product.launch.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {product.launch.label}
+            <a className="button button-primary" href={launch.href}>
+              {launch.label}
             </a>
             <Link className="button button-secondary" href="/app">
               See all products
             </Link>
           </div>
-
-          <p className="launch-note">{product.launch.note}</p>
         </div>
 
-        <aside className="product-sidecard">
-          <p className="panel-label">Product profile</p>
-          <div className="sidecard-block">
-            <strong>Best fit</strong>
-            <span>{product.audience}</span>
+        <aside className={`product-sidecard ${styles.facts}`} aria-label={`About ${name}`}>
+          <div className={styles.fact}>
+            <strong>Who it is for</strong>
+            <span>{plain.who}</span>
           </div>
-          <div className="sidecard-block">
-            <strong>Monetisation</strong>
-            <span>{product.price}</span>
-          </div>
-          <div className="sidecard-block">
-            <strong>Release state</strong>
-            <span>{product.status}</span>
+          <div className={styles.fact}>
+            <strong>Price</strong>
+            <span>{plain.price}</span>
           </div>
         </aside>
       </section>
 
       <section className="section-block detail-grid">
         <article className="detail-card">
-          <span className="section-kicker">Offer</span>
-          <h2>What this product is meant to make easier to buy into</h2>
-          <p>{product.summary}</p>
-
-          <div className="metric-grid">
-            {product.metrics.map((metric) => (
-              <div key={metric.label} className="metric-card">
-                <span>{metric.label}</span>
-                <strong>{metric.value}</strong>
-              </div>
-            ))}
-          </div>
-        </article>
-
-        <article className="detail-card">
-          <span className="section-kicker">Availability</span>
-          <h2>Where the product stands today</h2>
-          <div className="availability-list">
-            {product.availability.map((item) => (
-              <div key={item} className="availability-item">
-                {item}
-              </div>
-            ))}
-          </div>
-        </article>
-      </section>
-
-      <section className="section-block detail-grid">
-        <article className="detail-card">
-          <span className="section-kicker">Highlights</span>
-          <h2>Why the product deserves a closer look</h2>
+          <h2 className={styles.heading}>What you can do</h2>
           <ul className="detail-list">
-            {product.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
+            {page.features.map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ul>
         </article>
 
         <article className="detail-card">
-          <span className="section-kicker">Experience</span>
-          <h2>What the product is designed to feel like</h2>
-          <ul className="stack-list">
-            {product.experience.map((item) => (
+          <h2 className={styles.heading}>How to start</h2>
+          <ol className={styles.steps}>
+            {page.steps.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </article>
+
+        <article className="detail-card">
+          <h2 className={styles.heading}>What it costs</h2>
+          <ul className={styles.plainList}>
+            {page.price.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+
+        <article className="detail-card">
+          <h2 className={styles.heading}>Good to know</h2>
+          <ul className={styles.plainList}>
+            {page.notes.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         </article>
       </section>
 
-      <section className="section-block detail-grid">
-        <article className="detail-card">
-          <span className="section-kicker">Access</span>
-          <h2>Step into the product when the fit is clear</h2>
-          <p>
-            Each product brief keeps the promise focused here, then opens the
-            live product surface when you are ready to evaluate the real
-            experience.
-          </p>
-          <p className="launch-note">{product.launch.note}</p>
-          <div className="hero-actions">
-            <a
-              className="button button-primary"
-              href={product.launch.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {product.launch.label}
-            </a>
-          </div>
-        </article>
-
-        <article className="detail-card">
-          <span className="section-kicker">Next steps</span>
-          <h2>Choose the path that matches your intent</h2>
-          <div className="link-stack">
-            {product.links.map((link) =>
-              link.pending ? (
-                <div key={link.label} className="pending-link">
-                  <strong>{link.label}</strong>
-                  <span>Planned for a later rollout</span>
-                </div>
-              ) : link.external ? (
-                <a
-                  key={link.label}
-                  className="route-link"
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <strong>{link.label}</strong>
-                  <span>Open the live product experience</span>
-                </a>
-              ) : (
-                <Link key={link.label} className="route-link" href={link.href}>
-                  <strong>{link.label}</strong>
-                  <span>Stay inside the Neatve collection</span>
-                </Link>
-              ),
-            )}
-          </div>
-        </article>
+      <section className={`section-block ${styles.next}`}>
+        <a className="button button-primary" href={launch.href}>
+          {launch.label}
+        </a>
+        <Link className="button button-secondary" href="/contact">
+          Ask a question
+        </Link>
       </section>
     </main>
   );

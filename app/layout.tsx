@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Neatve",
   },
   description:
-    "Neatve makes six small products that each do one job. You can start with all of them for free.",
+    "Neatve makes six small products that each do one job. Five are free to start.",
   applicationName: "Neatve",
   authors: [{ name: "Neatve" }],
   creator: "Neatve",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Neatve | Simple software for everyday jobs",
     description:
-      "Neatve makes six small products that each do one job. You can start with all of them for free.",
+      "Neatve makes six small products that each do one job. Five are free to start.",
     url: "https://neatve.com",
     siteName: "Neatve",
     images: [
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Neatve | Simple software for everyday jobs",
     description:
-      "Neatve makes six small products that each do one job. You can start with all of them for free.",
+      "Neatve makes six small products that each do one job. Five are free to start.",
     images: ["/brand/neatve-mark.png"],
   },
   icons: {

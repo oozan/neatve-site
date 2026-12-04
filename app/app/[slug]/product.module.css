@@ -1,0 +1,81 @@
+.mascot {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.name {
+  margin: 0 0 10px;
+  color: var(--muted-strong);
+  font-weight: 700;
+}
+
+.title {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.05;
+}
+
+.hero .facts {
+  align-self: center;
+}
+
+.fact + .fact {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.fact strong,
+.fact span {
+  display: block;
+}
+
+.fact span {
+  margin-top: 7px;
+  line-height: 1.5;
+}
+
+.heading {
+  margin: 0 0 20px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.steps,
+.plainList {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  color: var(--muted-strong);
+  line-height: 1.6;
+  list-style: none;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  align-items: start;
+  counter-increment: step;
+}
+
+.steps li::before {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1f6f4f;
+  color: #ffffff;
+  content: counter(step);
+  font-weight: 700;
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

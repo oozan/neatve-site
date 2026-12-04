@@ -8,7 +8,7 @@ import { products } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "All six Neatve products: what each one does, who it is for and what it costs. You can start with every one for free.",
+    "All six Neatve products: what each one does, who it is for and what it costs. Five are free to start.",
   alternates: {
     canonical: "/app",
   },
@@ -37,10 +37,10 @@ export default function AppHubPage() {
         </div>
         <div className="hub-preview">
           <span className="section-number">{products.length}</span>
-          <strong>Free to start</strong>
+          <strong>Products, five free to start</strong>
           <p>
-            You can start with every product for free. Some have a paid plan or a
-            one-time payment for more.
+            Turn questions to Text needs €10 of credit first. Each product’s price
+            is listed below.
           </p>
         </div>
 
