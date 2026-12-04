@@ -6,6 +6,9 @@ export type Product = {
   label: string;
   category: string;
   route: string;
+  // Plain words for the home page: what a visitor wants to do, what the
+  // product does, who it is for and what it costs.
+  plain: { need: string; does: string; who: string; price: string };
   summary: string;
   pitch: string;
   audience: string;
@@ -46,6 +49,12 @@ export const products: Product[] = [
     label: "AI workflow archive for people who live in prompts",
     category: "AI systems",
     route: "/app/prompt-saver-pro",
+    plain: {
+      need: "Save and reuse my best AI prompts",
+      does: "A Firefox add-on that keeps your good AI prompts in folders, so you can find them and use them again.",
+      who: "People who use AI tools every week",
+      price: "Free, with a paid monthly plan",
+    },
     summary:
       "Prompt Saver Pro turns messy AI experimentation into a polished command layer for saving, replaying, and improving the prompt systems that actually work.",
     pitch:
@@ -92,6 +101,12 @@ export const products: Product[] = [
     label: "An invoice command room for calm finance operations",
     category: "Operational finance",
     route: "/app/incaty",
+    plain: {
+      need: "Review and approve invoices",
+      does: "Upload an invoice, check its details and approve it. Everyone can see what is waiting and what is done.",
+      who: "Freelancers, agencies and small finance teams",
+      price: "Free to start, with a paid Pro plan",
+    },
     summary:
       "Incaty gives finance teams a cleaner way to move invoices from intake to approval with visibility, control, and buyer-ready trust surfaces.",
     pitch:
@@ -139,6 +154,12 @@ export const products: Product[] = [
     label: "A pattern-first roadmap for technical interview preparation",
     category: "Technical interview prep",
     route: "/app/algodesk",
+    plain: {
+      need: "Prepare for a coding interview",
+      does: "Short lessons and quizzes that teach the patterns behind common coding interview questions, step by step.",
+      who: "Self-taught developers and career changers",
+      price: "Free preview, then one payment",
+    },
     summary:
       "AlgoDesk is a technical-interview preparation platform: phased algorithm modules and mastery reviews, with a softer Dev Path on-ramp for earlier-career learners building confidence.",
     pitch:
@@ -186,6 +207,12 @@ export const products: Product[] = [
     label: "A quieter way to find your words",
     category: "Conversation intelligence",
     route: "/app/turn-questions-to-text",
+    plain: {
+      need: "Get help answering questions as I talk",
+      does: "Listens to a conversation, with your permission, and turns spoken questions into text with a suggested answer.",
+      who: "People in project talks or practising for them",
+      price: "Free to try in early access",
+    },
     summary:
       "Turn questions to Text listens to a live conversation and turns spoken questions into clear, grounded text guidance, so the person can stay present instead of scrambling for a reply.",
     pitch:
@@ -233,6 +260,12 @@ export const products: Product[] = [
     label: "A quiet, account-protected space for conversations that should stay private",
     category: "Private messaging",
     route: "/app/whisper",
+    plain: {
+      need: "Chat privately with people I know",
+      does: "A simple private chat with no feed and no public search for people.",
+      who: "Close friends and small teams",
+      price: "Free in early access",
+    },
     summary:
       "Whisper is a focused, account-protected chat experience built for private conversations between people who already trust each other. It's an early product: no independent security audit or published protocol documentation exists yet.",
     pitch:
@@ -279,6 +312,12 @@ export const products: Product[] = [
     label: "Free accessibility checker for WordPress",
     category: "WordPress",
     route: accessAudit.route,
+    plain: {
+      need: "Make my WordPress site usable for everyone",
+      does: "A WordPress plugin that finds what makes your site hard to use for disabled people, shows you where it is and helps you fix it.",
+      who: "WordPress site owners, freelancers and agencies",
+      price: "Free",
+    },
     summary:
       "Neatve Access Audit checks WordPress pages, posts and themes for more than 35 common WCAG 2.2 problems and shows how to fix each one.",
     pitch:
@@ -309,7 +348,11 @@ export const products: Product[] = [
   },
 ];
 
-export const homeFeatured = products;
+// The plugin comes first on the home page.
+export const homeFeatured = [
+  ...products.filter((product) => product.route === accessAudit.route),
+  ...products.filter((product) => product.route !== accessAudit.route),
+];
 
 export function getProductBySlug(slug: string) {
   return products.find((product) => product.slug === slug);

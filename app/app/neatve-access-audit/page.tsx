@@ -192,9 +192,10 @@ export default function AccessAuditPage() {
           <span className="eyebrow">Free WordPress plugin</span>
           <h1>Find and fix accessibility problems in WordPress</h1>
           <p className="lead">
-            Neatve Access Audit checks your pages, posts and theme for more than
-            35 common WCAG 2.2 problems, then shows you where each one is and how
-            to fix it.
+            Some visitors can’t see your images, read pale text or use a mouse.
+            This free plugin finds what gets in their way, shows you where it is
+            and helps you fix it. It checks for more than 35 common WCAG 2.2
+            problems.
           </p>
           <Actions />
           <p className={styles.note}>

@@ -18,7 +18,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div>
         <strong>Neatve</strong>
-        <span>Private software house for focused commercial products.</span>
+        <span>Simple software for everyday jobs.</span>
         <a
           className="site-footer-badge"
           href="https://fazier.com/launches/www.neatve.com"

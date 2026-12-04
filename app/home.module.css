@@ -1,0 +1,132 @@
+.hero {
+  align-items: center;
+}
+
+.hero h1 {
+  max-width: 11ch;
+  font-size: clamp(2.7rem, 5.4vw, 4.6rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.hero :global(.lead) {
+  max-width: 46ch;
+  color: var(--muted-strong);
+  font-size: 1.15rem;
+}
+
+.picker {
+  padding: 26px 26px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.picker h2 {
+  margin: 0 0 14px;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.picker ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picker li {
+  border-top: 1px solid var(--line);
+}
+
+.picker a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.picker strong {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.picker small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.picker i {
+  flex: none;
+  font-style: normal;
+}
+
+.picker a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.picker a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.productsHeading {
+  margin: 0 0 28px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card > p {
+  margin: 12px 0 0;
+  color: var(--muted-strong);
+  line-height: 1.6;
+}
+
+.card dl {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  line-height: 1.5;
+}
+
+.card dl div {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+}
+
+.card dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.card dd {
+  margin: 0;
+  color: var(--muted-strong);
+}
+
+.card :global(.card-actions) {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+@media (max-width: 760px) {
+  .hero h1 {
+    max-width: none;
+    margin-top: 10px;
+    font-size: clamp(2.3rem, 11vw, 3.2rem);
+  }
+
+  .picker {
+    padding: 20px 18px 6px;
+  }
+}

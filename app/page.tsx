@@ -1,88 +1,77 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AgenticDesktop } from "@/components/agentic-desktop";
-import { CountUpNumber } from "@/components/count-up-number";
 import { Mascot } from "@/components/mascot";
 import { MotionObserver } from "@/components/motion-observer";
 import { SiteHeader } from "@/components/site-header";
 import { freeApis } from "@/lib/free-apis";
 import { homeFeatured } from "@/lib/products";
+import styles from "./home.module.css";
+
+const title = "Neatve | Simple software for everyday jobs";
+const description =
+  "Six small products that each do one job: check a WordPress site for accessibility, approve invoices, save AI prompts, prepare for coding interviews and more. Free to try.";
 
 export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "https://neatve.com",
+    siteName: "Neatve",
+    images: [
+      { url: "/brand/neatve-mark.png", width: 512, height: 512, alt: "Neatve mark" },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+    images: ["/brand/neatve-mark.png"],
+  },
   alternates: {
     canonical: "/",
   },
 };
 
-const featureCards = [
-  {
-    number: "01",
-    title: "A curated product house, not a random app shelf",
-    body: "Neatve presents each product with the same commercial clarity: what it does, who it serves, and where to enter the live experience.",
-  },
-  {
-    number: "02",
-    title: "Six active paths into useful software",
-    body: "AI workflow, operational finance, early-career learning, real-time conversation guidance, and private encrypted messaging all stay connected through one premium company layer.",
-  },
-  {
-    number: "03",
-    title: "Trust before transaction",
-    body: "The site is designed to make the visitor feel oriented before any product asks them to test, install, subscribe, or buy.",
-  },
-  {
-    number: "04",
-    title: "Fast, direct product handoff",
-    body: "Each route moves from brand context to a focused product brief, then into the real destination when intent becomes clear.",
-  },
-];
-
-const benefitCards = [
-  { value: 5, label: "Live product lines", text: "A focused portfolio instead of one crowded product." },
-  { value: 0, label: "Concept-only pages", text: "Every featured product points toward a real software surface." },
-  { value: 1, label: "Shared house standard", text: "One brand system compounds trust across launches." },
-  { value: 24, suffix: "/7", label: "Self-guided access", text: "Visitors can explore, qualify, and enter products independently." },
-];
-
 const faqItems = [
   {
     question: "What is Neatve?",
     answer:
-      "Neatve is a private software house building focused commercial products across AI workflow, finance operations, and modern learning.",
+      "Neatve is a small software company. It makes and runs all the products on this page.",
   },
   {
-    question: "Are the products live?",
+    question: "Can I use the products today?",
     answer:
-      "Yes. The site is designed around live product destinations rather than a portfolio of concepts.",
+      "Yes. Each one has a link that takes you straight to it. Turn questions to Text and Whisper are in early access, so they are still changing.",
   },
   {
-    question: "How should visitors choose a product?",
+    question: "What do they cost?",
     answer:
-      "Start from the collection, read the brief that matches the problem, then open the live product when the fit is clear.",
+      "You can start with every product for free. The WordPress plugin is completely free, and some of the others have a paid plan or a one-time payment for more.",
   },
-];
-
-const liveProductStates = [
-  { event: "Prompt captured", time: "Now" },
-  { event: "Invoice approved", time: "2m" },
-  { event: "Lesson completed", time: "5m" },
-  { event: "Question answered", time: "7m" },
-  { event: "Message secured", time: "9m" },
+  {
+    question: "How do I get help?",
+    answer:
+      "Send a message from the contact page and say which product it is about.",
+  },
 ];
 
 export default function HomePage() {
   const navLinks = [
-    { href: "#features", label: "Features" },
     { href: "#products", label: "Products" },
-    { href: "#benefits", label: "Benefits" },
+    { href: "/blogs", label: "Blog" },
     { href: "/company", label: "Company" },
-    { href: "/contact", label: "Inquiries" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
     <main className="brand-shell">
       <MotionObserver />
-      <SiteHeader tag="Private software house" navLinks={navLinks} />
+      <SiteHeader tag="Software company" navLinks={navLinks} />
       <AgenticDesktop />
 
       <div className="normal-homepage">
@@ -102,148 +91,83 @@ export default function HomePage() {
           <span className="cinema-bubble cinema-bubble-11"><Mascot size={36} /></span>
           <span className="cinema-bubble cinema-bubble-12"><Mascot size={22} /></span>
         </div>
-      <section className="saas-hero" data-reveal data-motion-scene>
+      <section className={`saas-hero ${styles.hero}`} data-reveal>
         <div className="hero-copy">
           <Mascot size={56} className="hero-mascot" />
-          <span className="eyebrow">Neatve · software house</span>
-          <h1>Small, precise tools for the parts of a business that can&rsquo;t be sloppy.</h1>
+          <h1>Simple software for everyday jobs</h1>
           <p className="lead">
-            Neatve builds focused software for work where a mistake costs
-            money or trust: approving an invoice, prepping for a technical
-            interview, keeping a private conversation private. Six products,
-            one small team, no bloat.
+            Neatve makes six small products. Each one does one job, from fixing a
+            WordPress site to approving invoices. You can try them all for free.
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="/app">
-              Explore products
+            <Link className="button button-primary" href="#products">
+              See all six products
             </Link>
             <Link className="button button-secondary" href="/contact">
-              Send inquiry
+              Ask a question
             </Link>
           </div>
         </div>
 
-        <div className="dashboard-preview" aria-label="Neatve product overview">
-          <div className="dashboard-topline">
-            <div className="dashboard-identity">
-              <span className="dashboard-beacon" aria-hidden />
-              <div>
-                <small>Neatve live</small>
-                <strong>Product activity</strong>
-              </div>
-            </div>
-            <span className="live-collection-pill">
-              <i aria-hidden />
-              Live collection
-            </span>
-          </div>
-
-          <div className="command-stage" aria-hidden>
-            <span className="command-aurora" />
-            <span className="signal-route route-prompt"><i /></span>
-            <span className="signal-route route-catalyst"><i /></span>
-            <span className="signal-route route-learning"><i /></span>
-            <span className="signal-route route-chat"><i /></span>
-            <span className="signal-route route-whisper"><i /></span>
-
-            <div className="command-core">
-              <i />
-              <b />
-              <span>N</span>
-              <small>Neatve</small>
-              <em className="core-sparkle core-sparkle-a" />
-              <em className="core-sparkle core-sparkle-b" />
-              <span className="core-wave-mascot">
-                <Mascot size={38} wave />
-              </span>
-            </div>
-
-            <div className="product-node node-prompt">
-              <span className="node-mark">P</span>
-              <div>
-                <strong>Prompt Saver Pro</strong>
-                <small>Brief captured</small>
-              </div>
-            </div>
-            <div className="product-node node-catalyst">
-              <span className="node-mark">I</span>
-              <div>
-                <strong>Incaty</strong>
-                <small>Approval synced</small>
-              </div>
-            </div>
-            <div className="product-node node-learning">
-              <span className="node-mark">A</span>
-              <div>
-                <strong>AlgoDesk</strong>
-                <small>Progress saved</small>
-              </div>
-            </div>
-            <div className="product-node node-chat">
-              <span className="node-mark">T</span>
-              <div>
-                <strong>Turn Q → Text</strong>
-                <small>Guidance sent</small>
-              </div>
-            </div>
-            <div className="product-node node-whisper">
-              <span className="node-mark">W</span>
-              <div>
-                <strong>Whisper</strong>
-                <small>Message secured</small>
-              </div>
-            </div>
-
-            <div className="handoff-toast">
-              <span>✓</span>
-              <div>
-                <strong>Live handoff complete</strong>
-                <small>Neatve → product workspace</small>
-              </div>
-            </div>
-          </div>
-
-          <div className="dashboard-cards">
-            {homeFeatured.slice(0, liveProductStates.length).map((product, index) => (
-              <Link
-                key={product.slug}
-                href={product.route}
-                className={`dashboard-card dashboard-card-${index + 1}`}
-              >
-                <span className="dashboard-card-signal" style={{ background: product.accent }} />
-                <div className="dashboard-card-copy">
-                  <strong>{product.name}</strong>
-                  <small>{product.category}</small>
-                </div>
-                <div className="dashboard-card-event">
-                  <strong>{liveProductStates[index]?.event}</strong>
-                  <small>{liveProductStates[index]?.time}</small>
-                </div>
-              </Link>
+        <nav className={styles.picker} aria-labelledby="picker-heading">
+          <h2 id="picker-heading">What do you want to do?</h2>
+          <ul>
+            {homeFeatured.map((product) => (
+              <li key={product.slug}>
+                <Link href={product.route}>
+                  <span>
+                    <strong>{product.plain.need}</strong>
+                    <small>{product.name}</small>
+                  </span>
+                  <i aria-hidden>→</i>
+                </Link>
+              </li>
             ))}
-          </div>
-
-          <div className="rating-strip">
-            <span className="stream-label"><i /> Product stream</span>
-            <div className="stream-track" aria-hidden>
-              <span>Prompt saved</span>
-              <b>→</b>
-              <span>Invoice cleared</span>
-              <b>→</b>
-              <span>Lesson passed</span>
-              <b>→</b>
-              <span>Question answered</span>
-              <b>→</b>
-              <span>Message secured</span>
-            </div>
-          </div>
-        </div>
+          </ul>
+        </nav>
       </section>
 
-      <section className="logo-strip" aria-label="Neatve product categories" data-reveal>
-        {["AI Workflow", "Finance Operations", "Modern Learning", "Conversation Intelligence", "Private Messaging", "Product Launch", "Commercial Clarity"].map((item) => (
-          <span key={item}>{item}</span>
-        ))}
+      <section
+        id="products"
+        className="section-block"
+        aria-labelledby="products-heading"
+      >
+        <h2 id="products-heading" className={styles.productsHeading}>What each product does</h2>
+        <div className="product-grid">
+          {homeFeatured.map((product) => (
+            <article key={product.slug} className={`product-card ${styles.card}`}>
+              <span className="product-signal" style={{ background: product.accent }} aria-hidden />
+              <h3>{product.name}</h3>
+              <p>{product.plain.does}</p>
+              <dl>
+                <div>
+                  <dt>For</dt>
+                  <dd>{product.plain.who}</dd>
+                </div>
+                <div>
+                  <dt>Price</dt>
+                  <dd>{product.plain.price}</dd>
+                </div>
+              </dl>
+              <div className="card-actions">
+                <Link
+                  className="button button-primary"
+                  href={product.route}
+                  aria-label={`Learn more about ${product.name}`}
+                >
+                  Learn more
+                </Link>
+                <a
+                  className="button button-secondary"
+                  href={product.launch.href}
+                  aria-label={`Open ${product.name}`}
+                >
+                  Open it
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section
@@ -253,13 +177,9 @@ export default function HomePage() {
         data-motion-scene
       >
         <div className="section-intro">
-          <span className="section-number">00</span>
-          <span className="section-kicker">Products in motion</span>
-          <h2>See useful work move from open to done.</h2>
+          <h2>See how they work</h2>
           <p>
-            Each scene mirrors a real product moment: an invoice becomes ready
-            for approval, a valuable prompt gets captured, and a learner sees
-            progress turn into confidence.
+            Short animations of five of the products, with made-up examples.
           </p>
         </div>
 
@@ -391,9 +311,9 @@ export default function HomePage() {
             <div className="cinema-caption">
               <div>
                 <span>Operational finance</span>
-                <h3>From document to decision.</h3>
+                <h3>Incaty: approve invoices</h3>
               </div>
-              <p>Details surface, checks resolve, and approval lands in one calm flow.</p>
+              <p>Upload an invoice, check the details and approve it.</p>
             </div>
           </article>
 
@@ -474,7 +394,7 @@ export default function HomePage() {
             <div className="cinema-caption compact">
               <div>
                 <span>AI workflow</span>
-                <h3>Keep the work worth repeating.</h3>
+                <h3>Prompt Saver Pro: keep good prompts</h3>
               </div>
             </div>
           </article>
@@ -553,7 +473,7 @@ export default function HomePage() {
             <div className="cinema-caption compact">
               <div>
                 <span>Modern learning</span>
-                <h3>Make progress feel visible.</h3>
+                <h3>AlgoDesk: practise for interviews</h3>
               </div>
             </div>
           </article>
@@ -635,9 +555,9 @@ export default function HomePage() {
             <div className="cinema-caption">
               <div>
                 <span>Conversation intelligence</span>
-                <h3>Stay present. Never lose the thread.</h3>
+                <h3>Turn questions to Text: get help as you talk</h3>
               </div>
-              <p>Live speech becomes grounded text guidance while attention stays on the conversation.</p>
+              <p>It hears a question and suggests an answer in text.</p>
             </div>
           </article>
 
@@ -715,135 +635,17 @@ export default function HomePage() {
             <div className="cinema-caption">
               <div>
                 <span>Private messaging</span>
-                <h3>Say it once. Keep it private.</h3>
+                <h3>Whisper: chat privately</h3>
               </div>
-              <p>End-to-end encrypted conversations with a calm, minimal interface built for people who already trust each other.</p>
+              <p>A quiet chat for people who already know each other.</p>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="features" className="section-block split-section" data-reveal>
-        <div className="section-intro">
-          <span className="section-number">01</span>
-          <span className="section-kicker">Features</span>
-          <h2>Everything feels organized before the visitor ever leaves Neatve.</h2>
-          <p>
-            The company site works like a central product command layer: simple
-            enough to understand quickly, polished enough to trust, and direct
-            enough to move visitors into action.
-          </p>
-        </div>
-        <div className="feature-grid">
-          {featureCards.map((card) => (
-            <article key={card.title} className="feature-card">
-              <span>{card.number}</span>
-              <h3>{card.title}</h3>
-              <p>{card.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="benefits" className="section-block benefits-section" data-reveal>
-        <div className="section-head">
-          <div>
-            <span className="section-number">02</span>
-            <span className="section-kicker">Benefits</span>
-            <h2>Why the Neatve layer matters.</h2>
-          </div>
-          <Link className="button button-ghost" href="/company">
-            Read company profile
-          </Link>
-        </div>
-        <div className="benefit-grid">
-          {benefitCards.map((benefit) => (
-            <article key={benefit.label} className="benefit-card">
-              <strong>
-                <CountUpNumber end={benefit.value} suffix={benefit.suffix} />
-              </strong>
-              <span>{benefit.label}</span>
-              <p>{benefit.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="products" className="section-block products-showcase" data-reveal>
-        <div className="section-intro centered">
-          <span className="section-number">03</span>
-          <span className="section-kicker">Products</span>
-          <h2>Six product routes. One coherent house.</h2>
-          <p>
-            Browse the collection here, then continue into the live product
-            environment when the use case matches the work in front of you.
-          </p>
-        </div>
-        <div className="product-grid">
-          {homeFeatured.map((product) => (
-            <article key={product.slug} className="product-card">
-              <span className="product-signal" style={{ background: product.accent }} aria-hidden />
-              <p className="product-meta">
-                {product.category} <span>{product.status}</span>
-              </p>
-              <h3>{product.name}</h3>
-              <p className="product-label">{product.label}</p>
-              <p className="product-summary">{product.summary}</p>
-              <ul className="chip-row">
-                {product.metrics.map((metric) => (
-                  <li key={metric.label}>
-                    <strong>{metric.value}</strong>
-                    <span>{metric.label}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="card-actions">
-                <Link className="button button-primary" href={product.route}>
-                  View brief
-                </Link>
-                <a className="button button-secondary" href={product.launch.href} target="_blank" rel="noreferrer">
-                  Open product
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section-block why-section" data-reveal>
-        <div className="why-panel">
-          <span className="section-number">04</span>
-          <span className="section-kicker">Why Neatve</span>
-          <h2>More clarity. Less friction. Better product handoffs.</h2>
-          <p>
-            Neatve exists to make commercial software feel easier to evaluate.
-            The site does not overload visitors with noise; it frames each
-            product, explains the promise, and hands off to the real app.
-          </p>
-          <div className="check-list">
-            <span>Premium first impression</span>
-            <span>Clear collection structure</span>
-            <span>Direct live product access</span>
-          </div>
-        </div>
-        <div className="story-panel">
-          <h3>Designed for focused commercial products</h3>
-          <p>
-            The portfolio can grow without losing trust because every product
-            inherits the same company-level language, design discipline, and
-            route into action.
-          </p>
-          <Link className="button button-secondary" href="/app">
-            Browse collection
-          </Link>
-        </div>
-      </section>
-
       <section className="section-block faq-section" data-reveal>
         <div className="section-intro">
-          <span className="section-number">05</span>
-          <span className="section-kicker">FAQ</span>
-          <h2>Everything you need to know upfront.</h2>
+          <h2>Questions</h2>
         </div>
         <div className="faq-list">
           {faqItems.map((item) => (
@@ -855,28 +657,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section-block cta-band" data-reveal>
-        <div>
-          <span className="section-kicker">Get started</span>
-          <h2>Ready to choose the product that matches your next move?</h2>
-          <p>
-            Start from the collection, evaluate the brief, then enter the live
-            product when the fit is obvious.
-          </p>
-        </div>
-        <Link className="button button-primary" href="/app">
-          Enter the collection
-        </Link>
-      </section>
-
       <section className="section-block developer-guide-band" data-reveal>
         <div>
-          <span className="section-kicker">Developer Guide</span>
-          <h2>Free APIs and clean developer starting points.</h2>
+          <h2>For developers: free APIs</h2>
           <p>
-            Open the developer documentation for the Neatve CLI, animated API
-            picker, live JSON fetching, and a curated shelf of free public data
-            sources developers can use in demos and product experiments.
+            A list of free public APIs you can use in your own projects, and a
+            small command-line tool to try them.
           </p>
         </div>
         <div className="developer-mini-console" aria-hidden>
