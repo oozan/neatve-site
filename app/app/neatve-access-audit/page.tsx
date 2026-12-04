@@ -38,13 +38,6 @@ export const metadata: Metadata = {
   },
 };
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/app", label: "Collection" },
-  { href: "/blogs", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-];
-
 const tour = [
   {
     heading: "See the whole site in one report",
@@ -185,7 +178,7 @@ export default function AccessAuditPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <SiteHeader tag="Access Audit" navLinks={navLinks} />
+      <SiteHeader tag="Access Audit" />
 
       <section className={styles.hero}>
         <div>

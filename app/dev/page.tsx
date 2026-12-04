@@ -11,14 +11,6 @@ export const metadata: Metadata = {
   },
 };
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "#quick-start", label: "Install CLI" },
-  { href: "#api-catalog", label: "Free APIs" },
-  { href: "#troubleshooting", label: "Help" },
-  { href: "/contact", label: "Inquiries" },
-];
-
 const docsNav = [
   { href: "#overview", label: "Overview" },
   { href: "#quick-start", label: "Quick Start" },
@@ -201,7 +193,7 @@ const freeKeyCount = freeApis.length - noKeyCount;
 export default function DeveloperGuidePage() {
   return (
     <main className="brand-shell developer-docs">
-      <SiteHeader tag="Developer guide" navLinks={navLinks} />
+      <SiteHeader tag="Developer guide" />
 
       <section id="overview" className="developer-hero docs-hero" data-reveal>
         <div>

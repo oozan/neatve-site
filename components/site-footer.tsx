@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AgenticViewButton } from "@/components/experience-toggle";
 
 const footerLinks = [
   { href: "/company", label: "Company" },
@@ -39,6 +40,7 @@ export function SiteFooter() {
             {link.label}
           </Link>
         ))}
+        <AgenticViewButton />
       </nav>
     </footer>
   );

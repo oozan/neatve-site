@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AgenticDesktop } from "@/components/agentic-desktop";
 import { Mascot } from "@/components/mascot";
 import { MotionObserver } from "@/components/motion-observer";
+import { ProductCards } from "@/components/product-cards";
 import { SiteHeader } from "@/components/site-header";
 import { freeApis } from "@/lib/free-apis";
 import { homeFeatured } from "@/lib/products";
@@ -61,17 +62,10 @@ const faqItems = [
 ];
 
 export default function HomePage() {
-  const navLinks = [
-    { href: "#products", label: "Products" },
-    { href: "/blogs", label: "Blog" },
-    { href: "/company", label: "Company" },
-    { href: "/contact", label: "Contact" },
-  ];
-
   return (
     <main className="brand-shell">
       <MotionObserver />
-      <SiteHeader tag="Software company" navLinks={navLinks} />
+      <SiteHeader tag="Software company" />
       <AgenticDesktop />
 
       <div className="normal-homepage">
@@ -213,41 +207,7 @@ export default function HomePage() {
         data-reveal
       >
         <h2 id="products-heading" className={styles.productsHeading}>What each product does</h2>
-        <div className="product-grid">
-          {homeFeatured.map((product) => (
-            <article key={product.slug} className={`product-card ${styles.card}`}>
-              <span className="product-signal" style={{ background: product.accent }} aria-hidden />
-              <h3>{product.name}</h3>
-              <p>{product.plain.does}</p>
-              <dl>
-                <div>
-                  <dt>For</dt>
-                  <dd>{product.plain.who}</dd>
-                </div>
-                <div>
-                  <dt>Price</dt>
-                  <dd>{product.plain.price}</dd>
-                </div>
-              </dl>
-              <div className="card-actions">
-                <Link
-                  className="button button-primary"
-                  href={product.route}
-                  aria-label={`Learn more about ${product.name}`}
-                >
-                  Learn more
-                </Link>
-                <a
-                  className="button button-secondary"
-                  href={product.launch.href}
-                  aria-label={`Open ${product.name}`}
-                >
-                  Open it
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProductCards />
       </section>
 
       <section

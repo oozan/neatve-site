@@ -6,12 +6,6 @@ import { createDownloadToken } from "@/lib/library-download-token";
 
 export const dynamic = "force-dynamic";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/libraries", label: "Libraries" },
-  { href: "/contact", label: "Inquiries" },
-];
-
 export default async function LibrarySuccessPage({
   searchParams,
 }: {
@@ -75,7 +69,7 @@ export default async function LibrarySuccessPage({
 
   return (
     <main className="brand-shell">
-      <SiteHeader tag="Libraries" navLinks={navLinks} />
+      <SiteHeader tag="Libraries" />
       <section className="legal-hero">
         <span className="eyebrow">Order confirmed</span>
         <h1>Thanks for the support.</h1>

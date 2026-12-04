@@ -323,6 +323,10 @@ textarea {
   color: var(--ink);
   background: var(--surface-soft);
   transform: translateY(-1px);
+}.topnav a[aria-current] {
+  color: var(--ink);
+  background: var(--surface-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
 }.topbar-actions {
   display: flex;
   align-items: center;
@@ -2682,6 +2686,7 @@ h3 {
   line-height: 1.55;
 }.docs-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 26px;
   min-width: 0;
 }.docs-section {
@@ -3149,11 +3154,10 @@ h3 {
   font-style: normal;
   font-weight: 900;
 }.not-found-shell {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
+  min-height: 80vh;
 }.not-found-card {
   max-width: 720px;
+  margin: 10vh auto 0;
 }@keyframes dashboardBeacon {
   0% {
     opacity: 0.8;
@@ -4168,24 +4172,14 @@ html[data-experience="agentic"] .topnav {
     overflow-x: auto;
   }}html[data-experience="agentic"] .theme-toggle {
   display: none;
-}.experience-toggle {
-  display: inline-flex;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface-soft);
-}.experience-toggle button {
+}.agentic-view-button {
+  padding: 0;
   border: 0;
-  border-radius: 999px;
   background: transparent;
-  color: var(--muted-strong);
+  color: var(--ink);
   cursor: pointer;
-  padding: 8px 11px;
-  font-size: 0.78rem;
+  font: inherit;
   font-weight: 900;
-}.experience-toggle button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--surface);
 }html[data-experience="agentic"] :is(.topbar-shell, .topbar, .saas-hero, .hero-frame, .product-hero, .legal-hero, .section-block, .detail-card, .feature-card, .benefit-card, .product-card, .contact-intro-card, .contact-form-card, .contact-success-card, .contact-mini-card, .legal-note, .docs-panel, .api-card, .cli-step-card, .docs-sidebar, .installer-stage-card, .command-reference-card, .generated-file-card, .live-json-panel > div, .docs-table-row, .api-category-strip span, .recipe-list span) {
   border: 2px solid var(--agent-line);
   background: var(--agent-card);
@@ -4231,21 +4225,6 @@ html[data-experience="agentic"] .topnav {
   background: rgba(255, 253, 250, 0.72);
   box-shadow: 0 18px 48px rgba(36, 74, 104, 0.08);
   backdrop-filter: blur(18px);
- ; }html[data-experience="agentic"] .experience-toggle {
-  border: 2px solid var(--agent-line);
-  background: #ffffff;
-  box-shadow: 3px 3px 0 var(--agent-line);
- ; 
-  border: 1px solid rgba(36, 74, 104, 0.14);
-  background: rgba(255, 255, 255, 0.62);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 12px 28px rgba(36, 74, 104, 0.1);
- ; }html[data-experience="agentic"] .experience-toggle button[aria-pressed="true"] {
-  background: var(--agent-orange);
-  color: var(--agent-ink);
- ; 
-  background: linear-gradient(135deg, #d8ecfb, #cfe3f2);
-  color: #162838;
-  box-shadow: 0 8px 20px rgba(36, 92, 132, 0.14);
  ; }html[data-experience="agentic"] .agentic-desktop::before {
   position: absolute;
   inset: 16px;
@@ -5269,7 +5248,7 @@ html[data-experience="agentic"] .site-footer {
   }}@media (max-width: 1040px) {:root {
     --anchor-offset: 162px;
   }.saas-hero, .hero-frame, .product-hero, .product-cinema, .developer-hero, .developer-guide-band, .docs-layout, .docs-recipes, .docs-command-grid, .installer-stage-grid, .generated-file-grid, .command-reference-list, .live-json-panel, .split-section, .why-section, .faq-section, .product-grid, .cli-step-grid, .detail-grid, .legal-grid, .contact-shell{
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }.cinema-card-featured {
     grid-row: auto;
   }.section-head,
@@ -5288,15 +5267,19 @@ html[data-experience="agentic"] .site-footer {
   }.docs-sidebar nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }.topbar {
-    align-items: start;
     border-radius: 30px;
-    flex-direction: column;
-  }.topbar-actions {
-    width: 100%;
-    justify-content: space-between;
     flex-wrap: wrap;
+    gap: 8px 12px;
+  }.topbar-actions {
+    display: contents;
   }.topnav {
-    justify-content: flex-start;
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    gap: 2px;
+    justify-content: space-between;
+  }.topnav a {
+    padding: 10px clamp(6px, 3vw, 14px);
   }}@media (max-width: 760px) {:root {
     --font-size-hero: clamp(2.9rem, 14vw, 4.5rem);
     --anchor-offset: 210px;
@@ -5464,4 +5447,26 @@ html[data-experience="agentic"] .site-footer {
   width: 100%;
   height: auto;
   border-radius: 24px;
+}
+
+@media (max-width: 360px) {
+  .header-mascot {
+    display: none;
+  }
+}
+
+/* On small screens the mascot sits above the heading instead of over the text. */
+@media (max-width: 980px) {
+  .hub-hero-mascot,
+  .legal-hero-mascot {
+    position: static;
+    order: -1;
+    justify-self: start;
+    zoom: 0.5;
+  }
+
+  .hero-frame:has(> .hub-hero-mascot),
+  .legal-hero:has(> .legal-hero-mascot) {
+    gap: 20px;
+  }
 }

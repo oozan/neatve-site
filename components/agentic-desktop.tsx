@@ -523,7 +523,6 @@ export function AgenticDesktop() {
   function returnToNormalView() {
     document.documentElement.dataset.experience = "normal";
     window.localStorage.setItem("neatve-experience", "normal");
-    window.dispatchEvent(new CustomEvent("neatve-experience-change", { detail: "normal" }));
   }
 
   return (

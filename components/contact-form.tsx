@@ -19,11 +19,11 @@ export function ContactForm() {
   const submitLabel = useMemo(() => {
     switch (state) {
       case "submitting":
-        return "Sending inquiry...";
+        return "Sending...";
       case "success":
-        return "Inquiry sent";
+        return "Message sent";
       default:
-        return "Send inquiry";
+        return "Send message";
     }
   }, [state]);
 
@@ -63,18 +63,16 @@ export function ContactForm() {
   if (state === "success") {
     return (
       <div className="contact-success-card" role="status" aria-live="polite">
-        <span className="section-kicker">Inquiry received</span>
-        <h2>Your brief has arrived.</h2>
+        <h2>Your message was sent</h2>
         <p>
-          Your message has reached Neatve. If the fit is right, the reply will
-          come back with clarity, direction, and useful next steps.
+          Thank you. We will reply to the email address you gave.
         </p>
         <button
           type="button"
           className="button button-secondary"
           onClick={() => setState("idle")}
         >
-          Send another inquiry
+          Send another message
         </button>
       </div>
     );
@@ -137,7 +135,7 @@ export function ContactForm() {
           onChange={(event) =>
             setForm((current) => ({ ...current, message: event.target.value }))
           }
-          placeholder="Tell us what you are building, what matters commercially, and what an excellent outcome should feel like."
+          placeholder="How can we help?"
           minLength={12}
           maxLength={4000}
           rows={8}
@@ -147,8 +145,7 @@ export function ContactForm() {
 
       <div className="contact-form-footer">
         <p className="contact-form-note">
-          Your message is sent privately to Neatve and delivered to the company
-          inquiry line.
+          Only Neatve gets your message. We use it to reply to you.
         </p>
 
         <button

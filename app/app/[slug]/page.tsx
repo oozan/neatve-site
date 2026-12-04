@@ -68,16 +68,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/app", label: "Collection" },
-    { href: "/company", label: "Company" },
-    { href: "/contact", label: "Inquiries" },
-  ];
-
   return (
     <main className="brand-shell">
-      <SiteHeader tag={product.name} navLinks={navLinks} />
+      <SiteHeader tag={product.name} />
 
       <section className="product-hero">
         <div className="product-hero-copy">
@@ -96,7 +89,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.launch.label}
             </a>
             <Link className="button button-secondary" href="/app">
-              Return to collection
+              See all products
             </Link>
           </div>
 

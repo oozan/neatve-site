@@ -13,20 +13,12 @@ export const metadata: Metadata = {
   },
 };
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/app", label: "Collection" },
-  { href: "/company", label: "Company" },
-  { href: "/blogs", label: "Blog" },
-  { href: "/contact", label: "Inquiries" },
-];
-
 export default function BlogIndexPage() {
   const posts = getAllBlogPosts();
 
   return (
     <main className="brand-shell archive-page">
-      <SiteHeader tag="Blog" navLinks={navLinks} />
+      <SiteHeader tag="Blog" />
 
       <section className="legal-hero">
         <span className="eyebrow">Neatve blog</span>

@@ -5,62 +5,46 @@ import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Send a private inquiry to Neatve about product work, launches, or collaborations.",
+    "Send Neatve a message: ask about a product, report a problem or talk about a project.",
   alternates: {
     canonical: "/contact",
   },
 };
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/app", label: "Collection" },
-  { href: "/company", label: "Company" },
-  { href: "/contact", label: "Inquiries" },
-];
-
-const contactSignals = [
-  "Premium product positioning and launch presentation",
-  "AI workflow tools, browser products, and private software",
-  "Operational software with commercial clarity and stronger buyer trust",
+const reasons = [
+  "Ask a question about a product",
+  "Report a problem or suggest an idea",
+  "Talk about a project or working together",
 ];
 
 export default function ContactPage() {
   return (
     <main className="brand-shell">
-      <SiteHeader tag="Private line" navLinks={navLinks} />
+      <SiteHeader tag="Contact" />
 
       <section className="contact-shell">
         <section className="contact-intro-card">
-          <span className="eyebrow">Private inquiries</span>
-          <h1>If the brief matters, send it here.</h1>
+          <h1>Send us a message</h1>
           <p className="lead">
-            Use this line for product collaborations, launch direction, custom
-            software, or collection-level conversations. The more specific the
-            ambition, the stronger and faster the reply will be.
+            Write what you need in the form. We reply by email.
           </p>
 
-          <div className="contact-signal-list">
-            {contactSignals.map((signal) => (
-              <div key={signal} className="contact-signal-item">
-                {signal}
-              </div>
+          <ul className="contact-signal-list">
+            {reasons.map((reason) => (
+              <li key={reason} className="contact-signal-item">
+                {reason}
+              </li>
             ))}
-          </div>
+          </ul>
 
           <div className="contact-micro-grid">
             <article className="contact-mini-card">
-              <span className="panel-label">Reply style</span>
-              <strong>Measured, direct, and actionable</strong>
-              <span>
-                Expect honest fit assessment, useful next steps, and no vague loops.
-              </span>
+              <strong>About a product?</strong>
+              <span>Tell us which one, and what you were trying to do.</span>
             </article>
             <article className="contact-mini-card">
-              <span className="panel-label">Best briefs</span>
-              <strong>Scope, stakes, and timeline</strong>
-              <span>
-                Include the commercial goal, constraints, timing, and what a finished result should feel like.
-              </span>
+              <strong>About a project?</strong>
+              <span>Tell us what you want to make and when you need it.</span>
             </article>
           </div>
         </section>

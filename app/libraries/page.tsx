@@ -13,13 +13,6 @@ export const metadata: Metadata = {
   },
 };
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/app", label: "Collection" },
-  { href: "/libraries", label: "Libraries" },
-  { href: "/contact", label: "Inquiries" },
-];
-
 function BookAction({ book, withPrice }: { book: LibraryBook; withPrice?: boolean }) {
   if (book.freeDownloadPath) {
     return (
@@ -81,7 +74,7 @@ export default function LibrariesPage() {
 
   return (
     <main className="brand-shell archive-page">
-      <SiteHeader tag="Libraries" navLinks={navLinks} />
+      <SiteHeader tag="Libraries" />
 
       <section className="legal-hero archive-hero">
         <div>

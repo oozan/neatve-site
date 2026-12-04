@@ -50,14 +50,6 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   };
 }
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/app", label: "Collection" },
-  { href: "/company", label: "Company" },
-  { href: "/blogs", label: "Blog" },
-  { href: "/contact", label: "Inquiries" },
-];
-
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
@@ -68,7 +60,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <main className="brand-shell archive-page">
-      <SiteHeader tag="Blog" navLinks={navLinks} />
+      <SiteHeader tag="Blog" />
 
       <article className="legal-hero">
         <span className="eyebrow">

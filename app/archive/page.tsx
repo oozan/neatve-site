@@ -11,20 +11,12 @@ export const metadata: Metadata = {
   },
 };
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/app", label: "Collection" },
-  { href: "/dev", label: "Developer Guide" },
-  { href: "/archive", label: "Archive" },
-  { href: "/contact", label: "Inquiries" },
-];
-
 const [featuredDocument] = archiveDocuments;
 
 export default function ArchivePage() {
   return (
     <main className="brand-shell archive-page">
-      <SiteHeader tag="Archive" navLinks={navLinks} />
+      <SiteHeader tag="Archive" />
 
       <section className="legal-hero archive-hero">
         <div>

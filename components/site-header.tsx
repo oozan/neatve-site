@@ -1,20 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExperienceToggle } from "@/components/experience-toggle";
 import { Mascot } from "@/components/mascot";
+import { SiteNav } from "@/components/site-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
-
-type SiteHeaderLink = {
-  href: string;
-  label: string;
-};
 
 type SiteHeaderProps = {
   tag: string;
-  navLinks: SiteHeaderLink[];
 };
 
-export function SiteHeader({ tag, navLinks }: SiteHeaderProps) {
+export function SiteHeader({ tag }: SiteHeaderProps) {
   return (
     <div className="topbar-shell">
       <header className="topbar">
@@ -34,14 +28,7 @@ export function SiteHeader({ tag, navLinks }: SiteHeaderProps) {
         </Link>
 
         <div className="topbar-actions">
-          <nav className="topnav" aria-label="Primary">
-            {navLinks.map((link) => (
-              <Link key={`${link.href}-${link.label}`} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <ExperienceToggle />
+          <SiteNav />
           <ThemeToggle />
         </div>
       </header>

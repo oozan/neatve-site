@@ -1,76 +1,57 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 type Experience = "normal" | "agentic";
 
 const storageKey = "neatve-experience";
-const agenticPath = "/";
 
 function applyExperience(experience: Experience) {
   document.documentElement.dataset.experience = experience;
-  window.localStorage.setItem(storageKey, experience);
 }
 
-function shouldOpenAgenticHome(experience: Experience) {
-  return experience === "agentic" && window.location.pathname !== agenticPath;
-}
-
-function openAgenticHome(method: "assign" | "replace") {
-  window.location[method](agenticPath);
-}
-
-export function ExperienceToggle() {
-  const [experience, setExperience] = useState<Experience>("normal");
+// The agentic view only exists on the home page. Every other page stays normal,
+// even for someone who left the agentic view on.
+export function ExperienceSync() {
+  const pathname = usePathname();
 
   useEffect(() => {
-    const savedExperience = window.localStorage.getItem(storageKey) as Experience | null;
-    const activeExperience = savedExperience === "agentic" ? "agentic" : "normal";
-    document.documentElement.dataset.experience = activeExperience;
-    setExperience(activeExperience);
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem(storageKey);
+    } catch {
+      // Storage can be blocked. The normal site still works.
+    }
+    applyExperience(pathname === "/" && saved === "agentic" ? "agentic" : "normal");
+  }, [pathname]);
 
-    if (shouldOpenAgenticHome(activeExperience)) {
-      openAgenticHome("replace");
-      return;
+  return null;
+}
+
+// The agentic view has its own "Normal view" button to come back.
+export function AgenticViewButton() {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  function openAgenticView() {
+    try {
+      window.localStorage.setItem(storageKey, "agentic");
+    } catch {
+      // Without storage the view can only open from the home page.
     }
 
-    function handleExternalChange(event: Event) {
-      const nextExperience = (event as CustomEvent<Experience>).detail;
-      if (nextExperience === "agentic" || nextExperience === "normal") {
-        setExperience(nextExperience);
-      }
-    }
-
-    window.addEventListener("neatve-experience-change", handleExternalChange);
-    return () => window.removeEventListener("neatve-experience-change", handleExternalChange);
-  }, []);
-
-  function chooseExperience(nextExperience: Experience) {
-    setExperience(nextExperience);
-    applyExperience(nextExperience);
-    window.dispatchEvent(new CustomEvent("neatve-experience-change", { detail: nextExperience }));
-
-    if (shouldOpenAgenticHome(nextExperience)) {
-      openAgenticHome("assign");
+    if (pathname === "/") {
+      applyExperience("agentic");
+      window.scrollTo(0, 0);
+    } else {
+      router.push("/");
     }
   }
 
   return (
-    <div className="experience-toggle" aria-label="Website experience mode">
-      <button
-        type="button"
-        aria-pressed={experience === "normal"}
-        onClick={() => chooseExperience("normal")}
-      >
-        Normal
-      </button>
-      <button
-        type="button"
-        aria-pressed={experience === "agentic"}
-        onClick={() => chooseExperience("agentic")}
-      >
-        Agentic
-      </button>
-    </div>
+    <button type="button" className="agentic-view-button" onClick={openAgenticView}>
+      Agentic view
+    </button>
   );
 }

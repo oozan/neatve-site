@@ -11,13 +11,6 @@ export const metadata: Metadata = {
   },
 };
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/app", label: "Collection" },
-  { href: "/company", label: "Company" },
-  { href: "/contact", label: "Inquiries" },
-];
-
 const sections = [
   {
     title: "Information we collect",
@@ -40,7 +33,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <main className="brand-shell">
-      <SiteHeader tag="Privacy" navLinks={navLinks} />
+      <SiteHeader tag="Privacy" />
 
       <section className="legal-hero">
         <span className="eyebrow">Privacy notice</span>

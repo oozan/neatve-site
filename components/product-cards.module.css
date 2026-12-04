@@ -1,0 +1,37 @@
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card > p {
+  margin: 12px 0 0;
+  color: var(--muted-strong);
+  line-height: 1.6;
+}
+
+.card dl {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  line-height: 1.5;
+}
+
+.card dl div {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+}
+
+.card dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.card dd {
+  margin: 0;
+  color: var(--muted-strong);
+}
+
+.card :global(.card-actions) {
+  margin-top: auto;
+  padding-top: 24px;
+}

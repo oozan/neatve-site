@@ -11,13 +11,6 @@ export const metadata: Metadata = {
   },
 };
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/app", label: "Collection" },
-  { href: "/company", label: "Company" },
-  { href: "/contact", label: "Inquiries" },
-];
-
 const sections = [
   {
     title: "Website use",
@@ -40,7 +33,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <main className="brand-shell">
-      <SiteHeader tag="Terms" navLinks={navLinks} />
+      <SiteHeader tag="Terms" />
 
       <section className="legal-hero">
         <span className="eyebrow">Website terms</span>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Sans } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
+import { ExperienceSync } from "@/components/experience-toggle";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
@@ -21,19 +22,19 @@ const sans = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://neatve.com"),
   title: {
-    default: "Neatve | Premium software house",
+    default: "Neatve | Simple software for everyday jobs",
     template: "%s | Neatve",
   },
   description:
-    "Neatve presents a tightly curated collection of premium software with editorial launch pages and direct live destinations.",
+    "Neatve makes six small products that each do one job. You can start with all of them for free.",
   applicationName: "Neatve",
   authors: [{ name: "Neatve" }],
   creator: "Neatve",
   publisher: "Neatve",
   openGraph: {
-    title: "Neatve | Premium software house",
+    title: "Neatve | Simple software for everyday jobs",
     description:
-      "A private software house building focused products for AI workflow, operational finance, modern learning, real-time conversation guidance, and private encrypted messaging.",
+      "Neatve makes six small products that each do one job. You can start with all of them for free.",
     url: "https://neatve.com",
     siteName: "Neatve",
     images: [
@@ -49,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Neatve | Premium software house",
+    title: "Neatve | Simple software for everyday jobs",
     description:
-      "Focused software products for AI workflow, operational finance, modern learning, conversation guidance, and private messaging.",
+      "Neatve makes six small products that each do one job. You can start with all of them for free.",
     images: ["/brand/neatve-mark.png"],
   },
   icons: {
@@ -71,8 +72,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${display.variable} ${sans.variable}`}>
         <Script id="theme-init" strategy="beforeInteractive">
-          {`try{var t=localStorage.getItem('neatve-theme');var e=localStorage.getItem('neatve-experience');document.documentElement.dataset.theme=t==='dark'?'dark':'light';document.documentElement.dataset.experience=e==='agentic'?'agentic':'normal'}catch(err){}`}
+          {`try{var t=localStorage.getItem('neatve-theme');var e=localStorage.getItem('neatve-experience');document.documentElement.dataset.theme=t==='dark'?'dark':'light';document.documentElement.dataset.experience=e==='agentic'&&location.pathname==='/'?'agentic':'normal'}catch(err){}`}
         </Script>
+        <ExperienceSync />
         {children}
         <SiteFooter />
         <Analytics />

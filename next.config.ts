@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/library/download": ["./private/library/**/*"],
   },
+  // People guess /blog, but the blog lives at /blogs.
+  async redirects() {
+    return [
+      { source: "/blog", destination: "/blogs", permanent: true },
+      { source: "/blog/:slug", destination: "/blogs/:slug", permanent: true },
+    ];
+  },
   // WordPress Playground fetches the plugin demo from another origin.
   async headers() {
     return [
