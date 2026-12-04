@@ -91,7 +91,7 @@ export default function HomePage() {
           <span className="cinema-bubble cinema-bubble-11"><Mascot size={36} /></span>
           <span className="cinema-bubble cinema-bubble-12"><Mascot size={22} /></span>
         </div>
-      <section className={`saas-hero ${styles.hero}`} data-reveal>
+      <section className={`saas-hero ${styles.hero}`} data-reveal data-motion-scene>
         <div className="hero-copy">
           <Mascot size={56} className="hero-mascot" />
           <h1>Simple software for everyday jobs</h1>
@@ -109,13 +109,92 @@ export default function HomePage() {
           </div>
         </div>
 
-        <nav className={styles.picker} aria-labelledby="picker-heading">
-          <h2 id="picker-heading">What do you want to do?</h2>
-          <ul>
+        <nav
+          className={`dashboard-preview ${styles.picker}`}
+          aria-labelledby="picker-heading"
+        >
+          <div className="dashboard-topline">
+            <div className="dashboard-identity">
+              <span className="dashboard-beacon" aria-hidden />
+              <h2 id="picker-heading">What do you want to do?</h2>
+            </div>
+          </div>
+
+          <div className={`command-stage ${styles.stage}`} aria-hidden>
+            <span className="command-aurora" />
+            <span className={`signal-route ${styles.routeAccess}`}><i /></span>
+            <span className="signal-route route-prompt"><i /></span>
+            <span className="signal-route route-catalyst"><i /></span>
+            <span className="signal-route route-learning"><i /></span>
+            <span className="signal-route route-chat"><i /></span>
+            <span className="signal-route route-whisper"><i /></span>
+
+            <div className="command-core">
+              <i />
+              <b />
+              <span>N</span>
+              <small>Neatve</small>
+              <em className="core-sparkle core-sparkle-a" />
+              <em className="core-sparkle core-sparkle-b" />
+              <span className="core-wave-mascot">
+                <Mascot size={38} wave />
+              </span>
+            </div>
+
+            <div className={`product-node ${styles.nodeAccess}`}>
+              <span className="node-mark">A</span>
+              <div>
+                <strong>Access Audit</strong>
+                <small>Problem fixed</small>
+              </div>
+            </div>
+            <div className="product-node node-prompt">
+              <span className="node-mark">P</span>
+              <div>
+                <strong>Prompt Saver Pro</strong>
+                <small>Prompt saved</small>
+              </div>
+            </div>
+            <div className="product-node node-catalyst">
+              <span className="node-mark">I</span>
+              <div>
+                <strong>Incaty</strong>
+                <small>Invoice approved</small>
+              </div>
+            </div>
+            <div className="product-node node-learning">
+              <span className="node-mark">A</span>
+              <div>
+                <strong>AlgoDesk</strong>
+                <small>Lesson passed</small>
+              </div>
+            </div>
+            <div className="product-node node-chat">
+              <span className="node-mark">T</span>
+              <div>
+                <strong>Turn Q → Text</strong>
+                <small>Answer ready</small>
+              </div>
+            </div>
+            <div className="product-node node-whisper">
+              <span className="node-mark">W</span>
+              <div>
+                <strong>Whisper</strong>
+                <small>Message sent</small>
+              </div>
+            </div>
+          </div>
+
+          <ul className="dashboard-cards">
             {homeFeatured.map((product) => (
               <li key={product.slug}>
-                <Link href={product.route}>
-                  <span>
+                <Link href={product.route} className="dashboard-card">
+                  <span
+                    className="dashboard-card-signal"
+                    style={{ background: product.accent }}
+                    aria-hidden
+                  />
+                  <span className="dashboard-card-copy">
                     <strong>{product.plain.need}</strong>
                     <small>{product.name}</small>
                   </span>
@@ -131,6 +210,7 @@ export default function HomePage() {
         id="products"
         className="section-block"
         aria-labelledby="products-heading"
+        data-reveal
       >
         <h2 id="products-heading" className={styles.productsHeading}>What each product does</h2>
         <div className="product-grid">
@@ -179,11 +259,73 @@ export default function HomePage() {
         <div className="section-intro">
           <h2>See how they work</h2>
           <p>
-            Short animations of five of the products, with made-up examples.
+            A short animation of each product, with made-up examples.
           </p>
         </div>
 
         <div className="cinema-grid">
+          <article className={`cinema-card cinema-card-wide ${styles.auditCard}`}>
+            <div className="scene-window-bar">
+              <div className="scene-window-dots" aria-hidden>
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="scene-window-title">Neatve Access Audit · Page check</span>
+            </div>
+            <div className={styles.auditScene} aria-hidden>
+              <div className="scene-ambient-glow" />
+              <div className={styles.auditPage}>
+                <div className={styles.auditPhoto}>
+                  <span className={styles.auditAlt}>“Fern on a sunny table”</span>
+                  <b className={`${styles.auditMark} ${styles.fix1}`}>1</b>
+                </div>
+                <strong>Fern Café</strong>
+                <p className={styles.auditPale}>
+                  Fresh coffee and quiet tables, every day.
+                  <b className={`${styles.auditMark} ${styles.fix2}`}>2</b>
+                </p>
+                <p className={styles.auditLink}>
+                  <span className={styles.linkBefore}>Click here</span>
+                  <span className={styles.linkAfter}>See opening hours</span>
+                  <b className={`${styles.auditMark} ${styles.fix3}`}>3</b>
+                </p>
+                <i className={styles.auditScan} />
+              </div>
+              <div className={styles.auditPanel}>
+                <div className={styles.auditScore}>
+                  <span>Score</span>
+                  <span className={styles.scoreStack}>
+                    <b className={styles.scoreBefore}>77</b>
+                    <b className={styles.scoreAfter}>100</b>
+                  </span>
+                </div>
+                <div className={`${styles.auditRow} ${styles.row1}`}>
+                  <i />
+                  Describe the photo
+                </div>
+                <div className={`${styles.auditRow} ${styles.row2}`}>
+                  <i />
+                  Make pale text darker
+                </div>
+                <div className={`${styles.auditRow} ${styles.row3}`}>
+                  <i />
+                  Say where the link goes
+                </div>
+              </div>
+              <span className="mascot-cameo mascot-cheer-slot">
+                <Mascot size={42} wave />
+              </span>
+            </div>
+            <div className="cinema-caption">
+              <div>
+                <span>WordPress</span>
+                <h3>Access Audit: fix your site</h3>
+              </div>
+              <p>It finds what is hard to use on a page and helps you fix it.</p>
+            </div>
+          </article>
+
           <article className="cinema-card cinema-card-featured" aria-label="Animated invoice approval workflow">
             <div className="scene-window-bar">
               <div className="scene-window-dots" aria-hidden>
