@@ -94,6 +94,41 @@
   margin-top: 10px;
 }
 
+.pro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  scroll-margin-top: 110px;
+}
+
+.proText {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted-strong);
+  line-height: 1.65;
+}
+
+.proList {
+  margin: 24px 0;
+}
+
+.proList div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.proList dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.proList dd {
+  margin: 4px 0 0;
+  color: var(--muted-strong);
+  line-height: 1.6;
+}
+
 .faq {
   max-width: 78ch;
   border-bottom: 1px solid var(--line);
@@ -119,7 +154,8 @@
 
 @media (max-width: 900px) {
   .hero,
-  .tour {
+  .tour,
+  .pro {
     grid-template-columns: minmax(0, 1fr);
   }
 

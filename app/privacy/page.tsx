@@ -21,11 +21,11 @@ const navLinks = [
 const sections = [
   {
     title: "Information we collect",
-    body: "Neatve collects the details you choose to send through the inquiry form, including your name, email address, and message. Product destinations may collect separate account, payment, or usage information under their own product flows.",
+    body: "Neatve collects the details you choose to send through the inquiry form, including your name, email address, and message. If you join the list for a planned product, Neatve collects your email address and the answers you give. Product destinations may collect separate account, payment, or usage information under their own product flows.",
   },
   {
     title: "How we use it",
-    body: "Inquiry information is used to read, assess, and respond to your message. Neatve does not sell contact-form submissions or use them for unrelated advertising lists.",
+    body: "Inquiry information is used to read, assess, and respond to your message. Product list details are used only to write to you about that product, and you can ask to be removed at any time. Neatve does not sell contact-form submissions or use them for unrelated advertising lists.",
   },
   {
     title: "Service providers",

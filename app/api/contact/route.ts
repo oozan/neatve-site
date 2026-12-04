@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
-import { resolveMx } from "node:dns/promises";
-import nodemailer from "nodemailer";
+import {
+  escapeHtml,
+  getInquiryMailer,
+  getTrimmedValue,
+  hasDeliverableEmailDomain,
+  isValidEmail,
+} from "@/lib/inquiry-mail";
 
 type ContactPayload = {
   name?: string;
@@ -8,33 +13,6 @@ type ContactPayload = {
   message?: string;
   company?: string;
 };
-
-function getTrimmedValue(value: unknown) {
-  return typeof value === "string" ? value.trim() : "";
-}
-
-function isValidEmail(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-async function hasDeliverableEmailDomain(email: string) {
-  const domain = email.split("@")[1]?.toLowerCase();
-
-  if (!domain) {
-    return false;
-  }
-
-  try {
-    const records = await resolveMx(domain);
-
-    return records.some((record) => {
-      const exchange = record.exchange?.trim();
-      return Boolean(exchange);
-    });
-  } catch {
-    return false;
-  }
-}
 
 export async function POST(request: Request) {
   try {
@@ -76,47 +54,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const smtpUser = process.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASS;
+    const sendInquiry = getInquiryMailer();
 
-    if (!smtpUser || !smtpPass) {
-      console.error("Contact form is missing SMTP credentials.");
+    if (!sendInquiry) {
       return NextResponse.json(
         { error: "Contact form is not configured yet." },
         { status: 500 },
       );
     }
-
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || "smtp.gmail.com",
-      port: Number(process.env.SMTP_PORT || 465),
-      secure: process.env.SMTP_SECURE
-        ? process.env.SMTP_SECURE === "true"
-        : true,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
-
-    const recipient = process.env.CONTACT_FORM_TO;
-
-    if (!recipient) {
-      console.error("Contact form is missing CONTACT_FORM_TO.");
-      return NextResponse.json(
-        { error: "Contact form is not configured yet." },
-        { status: 500 },
-      );
-    }
-
-    const fromAddress =
-      process.env.CONTACT_FORM_FROM || `Neatve Contact <${smtpUser}>`;
 
     const safeMessage = message.replace(/\r\n/g, "\n");
 
-    await transporter.sendMail({
-      to: recipient,
-      from: fromAddress,
+    await sendInquiry({
       replyTo: `${name} <${email}>`,
       subject: `Neatve contact form | ${name}`,
       text: [
@@ -149,13 +98,4 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }

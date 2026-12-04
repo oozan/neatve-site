@@ -8,3 +8,11 @@ export const accessAudit = {
   demoUrl:
     "https://playground.wordpress.net/?blueprint-url=https://www.neatve.com/demo/access-audit.json",
 };
+
+// Answers offered in the Pro sign-up form, also checked on the server.
+export const proSiteCounts = [
+  "1 site",
+  "2 to 5 sites",
+  "6 to 25 sites",
+  "More than 25 sites",
+];

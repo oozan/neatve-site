@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { AccessAuditProForm } from "@/components/access-audit-pro-form";
 import { SiteHeader } from "@/components/site-header";
 import { accessAudit } from "@/lib/access-audit";
 import styles from "./page.module.css";
@@ -114,7 +115,22 @@ const faqs = [
   {
     question: "Does it work with page builders?",
     answer:
-      "The page inspector checks the finished page, so it works whatever built the page. The panel inside the editor is for the WordPress block editor.",
+      "The page inspector checks the finished page, so it works whatever built the page. The check inside the editor works in the block editor and the Classic Editor.",
+  },
+];
+
+const proFeatures = [
+  {
+    name: "Client reports",
+    text: "Your logo and colours, the score, what was fixed and what is left, in plain words.",
+  },
+  {
+    name: "Fix history",
+    text: "When each problem appeared and when it was fixed.",
+  },
+  {
+    name: "Manual test checklist",
+    text: "Step-by-step keyboard, screen reader and zoom tests, with a record of who tested what.",
   },
 ];
 
@@ -245,6 +261,35 @@ export default function AccessAuditPage() {
             <strong>Scan my site</strong>.
           </li>
         </ol>
+      </section>
+
+      <section
+        id="pro"
+        className={`section-block ${styles.pro}`}
+        aria-labelledby="pro-heading"
+      >
+        <div>
+          <h2 id="pro-heading" className={styles.heading}>
+            Planned: a Pro version for client work
+          </h2>
+          <p className={styles.proText}>
+            Pro would help agencies and freelancers show clients what was checked
+            and fixed. It isn’t built yet. If enough people want it, it will be.
+          </p>
+          <dl className={styles.proList}>
+            {proFeatures.map((feature) => (
+              <div key={feature.name}>
+                <dt>{feature.name}</dt>
+                <dd>{feature.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={styles.proText}>
+            Planned price per year: $59 for 1 site, $149 for 5 or $299 for 25.
+            This may change. Everything that is free today stays free.
+          </p>
+        </div>
+        <AccessAuditProForm />
       </section>
 
       <section className="section-block" aria-labelledby="questions">
