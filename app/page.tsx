@@ -22,7 +22,7 @@ const featureCards = [
   },
   {
     number: "02",
-    title: "Five active paths into useful software",
+    title: "Six active paths into useful software",
     body: "AI workflow, operational finance, early-career learning, real-time conversation guidance, and private encrypted messaging all stay connected through one premium company layer.",
   },
   {
@@ -110,7 +110,7 @@ export default function HomePage() {
           <p className="lead">
             Neatve builds focused software for work where a mistake costs
             money or trust: approving an invoice, prepping for a technical
-            interview, keeping a private conversation private. Five products,
+            interview, keeping a private conversation private. Six products,
             one small team, no bloat.
           </p>
           <div className="hero-actions">
@@ -204,7 +204,7 @@ export default function HomePage() {
           </div>
 
           <div className="dashboard-cards">
-            {homeFeatured.map((product, index) => (
+            {homeFeatured.slice(0, liveProductStates.length).map((product, index) => (
               <Link
                 key={product.slug}
                 href={product.route}
@@ -773,7 +773,7 @@ export default function HomePage() {
         <div className="section-intro centered">
           <span className="section-number">03</span>
           <span className="section-kicker">Products</span>
-          <h2>Five product routes. One coherent house.</h2>
+          <h2>Six product routes. One coherent house.</h2>
           <p>
             Browse the collection here, then continue into the live product
             environment when the use case matches the work in front of you.

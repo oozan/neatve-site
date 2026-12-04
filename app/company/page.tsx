@@ -20,7 +20,7 @@ const navLinks = [
 ];
 
 const trustSignals = [
-  "Product-led software house with five active commercial products",
+  "Product-led software house with six active products",
   "Focused on AI workflow, operational finance, modern learning, conversation intelligence, and private messaging",
   "Direct product handoffs instead of vague concept pages",
   "Private inquiries handled through a dedicated company line",

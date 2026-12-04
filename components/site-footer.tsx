@@ -3,6 +3,7 @@ import Link from "next/link";
 const footerLinks = [
   { href: "/company", label: "Company" },
   { href: "/app", label: "Products" },
+  { href: "/app/neatve-access-audit", label: "WordPress Plugin" },
   { href: "/dev", label: "Developer Guide" },
   { href: "/archive", label: "Archive" },
   { href: "/libraries", label: "Libraries" },

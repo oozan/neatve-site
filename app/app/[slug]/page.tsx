@@ -9,7 +9,10 @@ type ProductPageProps = {
 };
 
 export async function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+  // Access Audit has its own page in app/app/neatve-access-audit.
+  return products
+    .filter((product) => product.slug !== "neatve-access-audit")
+    .map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({

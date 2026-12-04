@@ -1,0 +1,38 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Neatve Access Audit demo",
+    "author": "oozan",
+    "description": "A small demo site with accessibility problems to find and fix."
+  },
+  "landingPage": "/plant-care/?nvaa-inspect=1",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "login": true,
+  "siteOptions": {
+    "blogname": "Fern & Field",
+    "blogdescription": "A demo plant shop",
+    "permalink_structure": "/%postname%/"
+  },
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "neatve-access-audit"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\nwp_set_current_user( 1 );\nkses_remove_filters();\nwp_delete_post( 1, true );\nwp_delete_post( 2, true );\n$img = get_theme_file_uri( 'assets/images/' );\n$garden = '<!-- wp:paragraph --><p>This demo shop page has mistakes on purpose. The panel lists them. Select one to jump to it, then try the Keyboard and Simulate tabs.</p><!-- /wp:paragraph -->'\n. '<!-- wp:image --><figure class=\"wp-block-image\"><img src=\"' . esc_url( $img . 'flower-meadow-square.webp' ) . '\" alt=\"\"/></figure><!-- /wp:image -->'\n. '<!-- wp:heading --><h2 class=\"wp-block-heading\">Choosing a plant</h2><!-- /wp:heading -->'\n. '<!-- wp:paragraph --><p>Start with the light in your room. Most flowering plants want a bright window and a little shade at noon.</p><!-- /wp:paragraph -->'\n. '<!-- wp:heading {\"level\":5} --><h5 class=\"wp-block-heading\">Light and water</h5><!-- /wp:heading -->'\n. '<!-- wp:paragraph {\"style\":{\"color\":{\"text\":\"#b5b5b5\"}}} --><p class=\"has-text-color\" style=\"color:#b5b5b5\">Tip: turn the pot a quarter each week so it grows evenly.</p><!-- /wp:paragraph -->'\n. '<!-- wp:paragraph --><p>Feed every two weeks from April. For amounts, <a href=\"/feeding/\">click here</a>.</p><!-- /wp:paragraph -->'\n. '<!-- wp:buttons --><div class=\"wp-block-buttons\"><!-- wp:button {\"style\":{\"color\":{\"text\":\"#ffffff\",\"background\":\"#f4a7a7\"}}} --><div class=\"wp-block-button\"><a class=\"wp-block-button__link has-text-color has-background wp-element-button\" href=\"/visit/\" style=\"color:#ffffff;background-color:#f4a7a7\">Shop plants</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';\n$garden = str_replace( ' alt=\"\"/>', '/>', $garden );\n$posts = array(\n\tarray( 'page', 'plant-care', 'Plant care guide', $garden ),\n\tarray( 'page', 'visit', 'Visit the shop', '<!-- wp:paragraph --><p>We are open Tuesday to Saturday. <a href=\"/map.pdf\">Read more</a></p><!-- /wp:paragraph --><!-- wp:html --><iframe src=\"about:blank\" width=\"400\" height=\"120\"></iframe><form><input type=\"email\" placeholder=\"Your email\"><button></button></form><!-- /wp:html -->' ),\n\tarray( 'post', 'feeding', 'Feeding through the year', '<!-- wp:heading --><h2 class=\"wp-block-heading\">Spring</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Begin with a half dose in April and move to a full dose in May, when new leaves appear.</p><!-- /wp:paragraph -->' ),\n);\nforeach ( $posts as $p ) {\n\twp_insert_post( wp_slash( array( 'post_type' => $p[0], 'post_name' => $p[1], 'post_title' => $p[2], 'post_content' => $p[3], 'post_status' => 'publish', 'post_author' => 1 ) ) );\n}\nif ( class_exists( 'NVAA_History' ) ) {\n\tNVAA_History::record();\n}\nflush_rewrite_rules();\n"
+    }
+  ]
+}

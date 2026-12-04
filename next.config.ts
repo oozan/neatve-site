@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/library/download": ["./private/library/**/*"],
   },
+  // WordPress Playground fetches the plugin demo from another origin.
+  async headers() {
+    return [
+      {
+        source: "/demo/:path*",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

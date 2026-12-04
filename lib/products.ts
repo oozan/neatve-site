@@ -1,3 +1,5 @@
+import { accessAudit } from "@/lib/access-audit";
+
 export type Product = {
   slug: string;
   name: string;
@@ -270,6 +272,40 @@ export const products: Product[] = [
       { label: "Neatve brief", href: "/app/whisper" },
       { label: "Open product", href: whisperUrl, external: true },
     ],
+  },
+  {
+    slug: "neatve-access-audit",
+    name: "Neatve Access Audit",
+    label: "Free accessibility checker for WordPress",
+    category: "WordPress",
+    route: accessAudit.route,
+    summary:
+      "Neatve Access Audit checks WordPress pages, posts and themes for more than 35 common WCAG 2.2 problems and shows how to fix each one.",
+    pitch:
+      "Find missing alt text, hard-to-read colours, unclear links and other accessibility problems, then fix them inside WordPress.",
+    audience: "WordPress site owners, freelancers and agencies",
+    price: "Free",
+    status: "Live on WordPress.org",
+    accent: "var(--accent-sky)",
+    availability: [
+      "Free on WordPress.org",
+      "Live demo in the browser",
+      "Full-site and scheduled scans",
+      "No overlay and no account",
+    ],
+    metrics: [
+      { label: "Product type", value: "WordPress plugin" },
+      { label: "Standard", value: "WCAG 2.2" },
+      { label: "Price", value: "Free" },
+    ],
+    highlights: [],
+    experience: [],
+    launch: {
+      label: "Get the plugin",
+      href: accessAudit.pluginUrl,
+      note: "Free on WordPress.org.",
+    },
+    links: [],
   },
 ];
 

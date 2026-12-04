@@ -1,0 +1,136 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 48px;
+  align-items: center;
+  padding: 40px 0 16px;
+}
+
+.hero h1 {
+  margin: 18px 0 0;
+  color: var(--ink);
+  font-family: var(--font-display), serif;
+  font-size: clamp(2.3rem, 4.6vw, 3.7rem);
+  font-weight: 600;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.note {
+  max-width: 62ch;
+  margin: 20px 0 0;
+  color: var(--muted-strong);
+  line-height: 1.65;
+}
+
+.note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.heading {
+  margin: 0 0 26px;
+  color: var(--ink);
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.tour {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 40px;
+}
+
+.step h3 {
+  margin: 20px 0 0;
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.step p {
+  max-width: 60ch;
+  margin: 8px 0 0;
+  color: var(--muted-strong);
+  line-height: 1.65;
+}
+
+.install {
+  max-width: 64ch;
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.install li + li {
+  margin-top: 10px;
+}
+
+.faq {
+  max-width: 78ch;
+  border-bottom: 1px solid var(--line);
+}
+
+.faq details {
+  border-top: 1px solid var(--line);
+}
+
+.faq summary {
+  padding: 18px 0;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq p {
+  margin: 0;
+  padding: 0 0 20px;
+  color: var(--muted-strong);
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .tour {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    gap: 32px;
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

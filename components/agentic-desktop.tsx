@@ -43,7 +43,7 @@ const desktopSegments: DesktopSegment[] = [
     icon: "▦",
     accent: "#d3eafa",
     eyebrow: "Live apps",
-    title: "Five focused products inside one calm system.",
+    title: "Six focused products inside one calm system.",
     body: "Prompt Saver Pro, Incaty, AlgoDesk, Turn questions to Text, and Whisper each get a desktop slot with a clear role, status, and view inside this workspace.",
     status: "5 rooms online",
     bullets: [

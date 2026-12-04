@@ -44,9 +44,9 @@ export default function AppHubPage() {
           </div>
         </div>
         <div className="hub-preview">
-          <span className="section-number">5</span>
+          <span className="section-number">{products.length}</span>
           <strong>Live product routes</strong>
-          <p>AI workflow, operational finance, modern learning, conversation intelligence, and private messaging.</p>
+          <p>AI workflow, operational finance, modern learning, conversation intelligence, private messaging, and WordPress accessibility.</p>
         </div>
 
         <span className="hub-hero-mascot" aria-hidden>

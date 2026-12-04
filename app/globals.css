@@ -5453,3 +5453,15 @@ html[data-experience="agentic"] .site-footer {
   display: block;
   height: auto;
 }
+
+
+.blog-cover {
+  margin: 28px 0 0;
+}
+
+.blog-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
