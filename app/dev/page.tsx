@@ -1,13 +1,31 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { freeApis, type FreeApi } from "@/lib/free-apis";
 
+const title = `${freeApis.length} Free & Free-Tier APIs for Developers`;
+const description =
+  `Explore ${freeApis.length} free or free-tier APIs. Browse data sources and use the Neatve CLI to generate API packs and fetch sample JSON for your projects.`;
+
 export const metadata: Metadata = {
-  title: "Developer Guide",
-  description:
-    "Install the Neatve CLI, use the animated API picker, generate API packs, fetch live JSON, and browse 150 free or free-tier APIs.",
+  title,
+  description,
   alternates: {
     canonical: "/dev",
+  },
+  openGraph: {
+    title: `${title} | Neatve`,
+    description,
+    url: "/dev",
+    siteName: "Neatve",
+    type: "website",
+    images: [{ url: "/brand/neatve-mark.png", width: 512, height: 512, alt: "Neatve" }],
+  },
+  twitter: {
+    card: "summary",
+    title: `${title} | Neatve`,
+    description,
+    images: ["/brand/neatve-mark.png"],
   },
 };
 
@@ -201,6 +219,12 @@ export default function DeveloperGuidePage() {
           <h1>Developer docs for the Neatve CLI and API shelf.</h1>
           <p className="lead">
             Install one global command, open a guided terminal picker, select all APIs or one exact data source, generate typed project files, and fetch real JSON samples from public endpoints.
+          </p>
+          <p>
+            New to the CLI?{" "}
+            <Link href="/blogs/fetch-public-api-json-from-terminal">
+              Fetch your first API response from the terminal
+            </Link>.
           </p>
           <div className="docs-hero-stats" aria-label="Developer guide statistics">
             <span><strong>{freeApis.length}</strong> APIs</span>

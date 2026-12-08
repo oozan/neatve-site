@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: `https://neatve.com${accessAudit.route}`,
+    url: `https://www.neatve.com${accessAudit.route}`,
     siteName: "Neatve",
     images: [
       {
@@ -136,15 +136,15 @@ const structuredData = [
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "WordPress plugin",
     operatingSystem: "WordPress 6.5 or newer",
-    url: `https://neatve.com${accessAudit.route}`,
+    url: `https://www.neatve.com${accessAudit.route}`,
     downloadUrl: accessAudit.pluginUrl,
-    image: "https://neatve.com/access-audit/icon.png",
-    screenshot: "https://neatve.com/access-audit/inspector.jpg",
+    image: "https://www.neatve.com/access-audit/icon.png",
+    screenshot: "https://www.neatve.com/access-audit/inspector.jpg",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: {
       "@type": "Organization",
       name: "Neatve",
-      url: "https://neatve.com",
+      url: "https://www.neatve.com",
     },
   },
   {

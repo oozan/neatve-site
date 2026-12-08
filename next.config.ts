@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
   // People guess /blog, but the blog lives at /blogs.
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "neatve.com" }],
+        destination: "https://www.neatve.com/:path*",
+        permanent: true,
+      },
       { source: "/blog", destination: "/blogs", permanent: true },
       { source: "/blog/:slug", destination: "/blogs/:slug", permanent: true },
     ];

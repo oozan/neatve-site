@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: "https://neatve.com",
+    url: "https://www.neatve.com",
     siteName: "Neatve",
     images: [
       { url: "/brand/neatve-mark.png", width: 512, height: 512, alt: "Neatve mark" },

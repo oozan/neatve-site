@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
 import { getAllBlogPosts } from "@/lib/blog";
 
-const baseUrl = "https://neatve.com";
+const baseUrl = "https://www.neatve.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/company",
     "/contact",
     "/dev",
+    "/libraries",
     "/archive",
     "/privacy",
     "/terms",
@@ -19,14 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const mainEntries = [...staticRoutes, ...productRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
   }));
 
   const blogEntries = [
-    { url: `${baseUrl}/blogs`, lastModified: new Date() },
+    { url: `${baseUrl}/blogs` },
     ...getAllBlogPosts().map((post) => ({
       url: `${baseUrl}/blogs/${post.slug}`,
-      lastModified: new Date(),
     })),
   ];
 

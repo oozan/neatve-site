@@ -4,12 +4,29 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { getAllBlogPosts, formatBlogDate } from "@/lib/blog";
 
+const title = "Product Updates & Practical Guides";
+const description =
+  "Practical guides and build notes from Neatve: public APIs, WordPress accessibility, AI prompt workflows and product updates.";
+
 export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Plain notes on building Neatve as a one-person software house: product updates, build notes, and honest state-of-the-product updates.",
+  title,
+  description,
   alternates: {
-    canonical: "https://neatve.com/blogs",
+    canonical: "https://www.neatve.com/blogs",
+  },
+  openGraph: {
+    title: `${title} | Neatve`,
+    description,
+    url: "/blogs",
+    siteName: "Neatve",
+    type: "website",
+    images: [{ url: "/brand/neatve-mark.png", width: 512, height: 512, alt: "Neatve" }],
+  },
+  twitter: {
+    card: "summary",
+    title: `${title} | Neatve`,
+    description,
+    images: ["/brand/neatve-mark.png"],
   },
 };
 

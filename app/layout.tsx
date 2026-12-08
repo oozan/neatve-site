@@ -20,7 +20,7 @@ const sans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://neatve.com"),
+  metadataBase: new URL("https://www.neatve.com"),
   title: {
     default: "Neatve | Simple software for everyday jobs",
     template: "%s | Neatve",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Neatve | Simple software for everyday jobs",
     description:
       "Neatve makes six small products that each do one job. Five are free to start.",
-    url: "https://neatve.com",
+    url: "https://www.neatve.com",
     siteName: "Neatve",
     images: [
       {
