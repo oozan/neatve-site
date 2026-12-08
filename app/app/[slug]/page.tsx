@@ -29,7 +29,7 @@ export async function generateMetadata({
     };
   }
 
-  const url = `https://neatve.com${product.route}`;
+  const url = `https://www.neatve.com${product.route}`;
 
   return {
     title: `${product.name}: ${product.page.title}`,
